@@ -1,0 +1,19 @@
+{
+  "id": "pattern-1",
+  "title": "Classic Granny Square",
+  "designer": "Jane Doe",
+  "designerUrl": "https://example.com",
+  "sourceUrl": "https://example.com/pattern",
+  "category": "Blanket",
+  "subStyle": "Granny Square",
+  "difficulty": "Beginner",
+  "yarnWeight": "DK",
+  "hookSize": "4.0mm",
+  "ageRange": "Baby",
+  "free": true,
+  "language": "English",
+  "hasVideo": false,
+  "videoEmbeddable": false,
+  "imageSource": "linked_only",
+  "lastChecked": "2023-10-25"
+}

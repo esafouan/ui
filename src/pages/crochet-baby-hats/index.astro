@@ -1,0 +1,22 @@
+---
+import ClusterLayout from "@/layouts/ClusterLayout.astro";
+import { getCollection } from 'astro:content';
+
+const title = "Crochet Baby Hats & Beanies";
+const description = "Protect delicate newborn heads with our favorite free crochet baby hat patterns, featuring simple beanies, earflap hats, and adorable animal bonnets.";
+
+// Fetch roundups and pattern articles that belong to this cluster
+const roundups = await getCollection('roundups', ({ data }) => data.cluster?.includes('hat'));
+const articles = await getCollection('patternArticles', ({ data }) => data.cluster?.includes('hat'));
+
+// Combine and sort by last reviewed date
+const allItems = [...roundups, ...(articles || [])].sort(
+  (a, b) => new Date(b.data.lastReviewed).getTime() - new Date(a.data.lastReviewed).getTime()
+);
+---
+<ClusterLayout 
+  title={title}
+  description={description}
+  categoryName="Baby Hats"
+  items={allItems}
+/>

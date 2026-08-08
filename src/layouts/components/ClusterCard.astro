@@ -1,0 +1,52 @@
+---
+interface Props {
+  item: any;
+}
+const { item } = Astro.props;
+
+// Use the image if available, otherwise a placeholder color based on the ID or something simple
+const image = item.data.image || '/images/placeholder.jpg';
+const isRoundup = item.collection === 'roundups';
+const collectionPath = item.collection === 'patternArticles' ? 'pattern-articles' : item.collection;
+const href = `/${collectionPath}/${item.id}`;
+---
+<a href={href} class="group block overflow-hidden rounded-2xl border border-border bg-white shadow-sm hover:shadow-lg transition-all focus:ring-4 focus:ring-primary/20 outline-none flex flex-col h-full">
+  <div class="aspect-[4/3] bg-light relative overflow-hidden border-b border-border">
+    {item.data.image ? (
+      <img src={image} alt={item.data.title} class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
+    ) : (
+      <div class="w-full h-full flex items-center justify-center text-text/40 font-mono text-sm bg-light group-hover:scale-105 transition-transform duration-500">
+        [Thumbnail]
+      </div>
+    )}
+    
+    <div class="absolute top-4 left-4 bg-dark/90 backdrop-blur-sm text-white px-3 py-1.5 rounded-full text-[10px] uppercase tracking-wider font-bold font-mono flex items-center shadow-md">
+      {item.data.cluster || "Category"}
+    </div>
+  </div>
+  
+  <div class="p-6 flex flex-col flex-grow">
+    <div class="flex items-center gap-3 mb-3 font-mono text-[10px] text-text/60 uppercase tracking-wider">
+      {item.data.readingTime && <span>{item.data.readingTime} read</span>}
+      {item.data.readingTime && item.data.lastReviewed && <span>&bull;</span>}
+      {item.data.lastReviewed && <span>{new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', year: 'numeric' }).format(new Date(item.data.lastReviewed))}</span>}
+    </div>
+    
+    <h3 class="font-display text-2xl font-bold text-dark leading-tight mb-4 group-hover:text-primary transition-colors line-clamp-3">
+      {item.data.title}
+    </h3>
+    
+    {item.data.description && (
+      <p class="text-text/80 text-sm line-clamp-2 mb-4 font-primary">
+        {item.data.description}
+      </p>
+    )}
+    
+    <div class="mt-auto pt-4 border-t border-border">
+      <span class="text-primary font-bold text-sm flex items-center group-hover:underline underline-offset-4">
+        {isRoundup ? "View Roundup" : "Read Review"} 
+        <svg class="w-4 h-4 ml-1 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
+      </span>
+    </div>
+  </div>
+</a>

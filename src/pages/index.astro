@@ -1,0 +1,299 @@
+---
+import Base from "@/layouts/Base.astro";
+import { getCollection } from 'astro:content';
+import NewsletterCard from "@/components/NewsletterCard.astro";
+import AboutSection from "@/components/AboutSection.astro";
+
+const allRoundups = await getCollection('roundups');
+const allArticles = await getCollection('patternArticles');
+const allPatterns = [...allRoundups, ...(allArticles || [])].sort(
+  (a, b) => new Date(b.data.lastReviewed).getTime() - new Date(a.data.lastReviewed).getTime()
+);
+
+const latestPatterns = allPatterns.slice(0, 5);
+const heroPost = latestPatterns[0];
+const miniPosts = latestPatterns.slice(1, 5);
+
+const blankets = allRoundups.filter(r => r.data.cluster && r.data.cluster.includes('blanket')).slice(0, 4);
+const clothes = allRoundups.filter(r => r.data.cluster && r.data.cluster.includes('clothes')).slice(0, 4);
+const shoes = allRoundups.filter(r => r.data.cluster && r.data.cluster.includes('shoes')).slice(0, 4);
+const hats = allRoundups.filter(r => r.data.cluster && r.data.cluster.includes('hat')).slice(0, 4);
+
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "Crochet Corner",
+  "url": "https://bookworm-light-astro.vercel.app/",
+  "publisher": {
+    "@type": "Organization",
+    "name": "Crochet Corner"
+  }
+};
+---
+<Base title="Home">
+  <script type="application/ld+json" is:inline set:html={JSON.stringify(schema)} />
+  
+  <main class="w-full overflow-hidden pb-20">
+    <div class="container mx-auto px-4">
+      <!-- 2. Hero -->
+    <section class="pt-20 pb-16 md:pt-32 md:pb-24 max-w-5xl mx-auto text-center relative z-10">
+      <div class="inline-flex items-center bg-safety/10 text-safety-dark px-5 py-2 rounded-full text-sm font-bold font-mono mb-8 border border-safety/20">
+        <svg class="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
+        Safety-checked patterns
+      </div>
+      
+      <h1 class="font-display text-5xl md:text-6xl lg:text-7xl text-dark font-bold leading-[1.1] mb-8 tracking-tight">
+        Free Crochet Patterns <br class="hidden md:block" />for <span class="text-primary relative inline-block">
+          Babies
+          <svg class="absolute -bottom-2 left-0 w-full h-3 text-secondary/40 -z-10" viewBox="0 0 100 10" preserveAspectRatio="none"><path d="M0 5 Q 50 10 100 5" stroke="currentColor" stroke-width="8" fill="none" stroke-linecap="round"/></svg>
+        </span>
+      </h1>
+      
+      <p class="text-xl md:text-2xl text-text/70 mb-12 max-w-3xl mx-auto font-primary leading-relaxed">
+        Discover expertly curated free baby blanket crochet patterns, adorable clothes, and easy step-by-step guides.
+      </p>
+      
+      <form class="max-w-2xl mx-auto relative group">
+        <div class="absolute inset-0 bg-gradient-to-r from-primary/20 to-secondary/20 rounded-full blur-xl opacity-50 group-hover:opacity-100 transition-opacity duration-500"></div>
+        <input type="text" placeholder="Search for blankets, booties, hats..." class="w-full relative border border-border/60 rounded-full pl-8 pr-32 py-5 text-lg font-primary text-dark placeholder:text-text/50 focus:outline-none focus:border-primary focus:ring-4 focus:ring-primary/10 transition-all bg-white shadow-xl shadow-border/10" />
+        <button type="submit" class="absolute right-2.5 top-1/2 -translate-y-1/2 bg-primary text-white font-bold rounded-full px-8 py-3.5 hover:bg-primary-dark transition-colors shadow-md text-lg">Search</button>
+      </form>
+    </section>
+
+    </div>
+    <AboutSection />
+    <div class="container mx-auto px-4">
+    <!-- 3. Category Pill Bar -->
+    <section class="mb-24 mt-12 relative z-20">
+      <h2 class="sr-only">Explore Free Crochet Patterns for Babies</h2>
+      <div class="flex flex-wrap justify-center gap-4 md:gap-6 max-w-4xl mx-auto px-4">
+        <a href="/crochet-baby-blankets" class="flex items-center gap-2.5 bg-white border-2 border-primary text-primary hover:bg-primary hover:text-white rounded-full px-8 py-3.5 font-bold text-lg transition-all shadow-[4px_4px_0_var(--color-primary)] hover:shadow-none hover:translate-y-1 hover:translate-x-1 outline-none focus:ring-4 focus:ring-primary/20">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="3" y1="9" x2="21" y2="9"></line><line x1="9" y1="21" x2="9" y2="9"></line></svg>
+          Blankets
+        </a>
+        <a href="/crochet-baby-clothes" class="flex items-center gap-2.5 bg-white border-2 border-secondary text-secondary-dark hover:bg-secondary hover:text-white rounded-full px-8 py-3.5 font-bold text-lg transition-all shadow-[4px_4px_0_var(--color-secondary)] hover:shadow-none hover:translate-y-1 hover:translate-x-1 outline-none focus:ring-4 focus:ring-secondary/20">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20.38 3.46L16 2a8 8 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"></path></svg>
+          Clothes
+        </a>
+        <a href="/crochet-baby-shoes" class="flex items-center gap-2.5 bg-white border-2 border-[#B388EB] text-[#8e61cb] hover:bg-[#B388EB] hover:text-white rounded-full px-8 py-3.5 font-bold text-lg transition-all shadow-[4px_4px_0_#B388EB] hover:shadow-none hover:translate-y-1 hover:translate-x-1 outline-none focus:ring-4 focus:ring-[#B388EB]/20">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16v-2.38C4 11.5 5.6 10 7.6 10h1.83c1.73 0 3.2 1.25 3.5 2.95l.4 2.15c.2 1.08 1.12 1.9 2.22 1.9H19c1.1 0 2 .9 2 2v1c0 1.1-.9 2-2 2H6c-1.1 0-2-.9-2-2z"></path><path d="M8 10V7c0-1.66 1.34-3 3-3h0c1.66 0 3 1.34 3 3v3"></path></svg>
+          Shoes
+        </a>
+        <a href="/crochet-baby-hats" class="flex items-center gap-2.5 bg-white border-2 border-safety text-safety-dark hover:bg-safety hover:text-white rounded-full px-8 py-3.5 font-bold text-lg transition-all shadow-[4px_4px_0_var(--color-safety)] hover:shadow-none hover:translate-y-1 hover:translate-x-1 outline-none focus:ring-4 focus:ring-safety/20">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4"></path><path d="M8 4h8"></path><path d="M20 14a8 8 0 1 0-16 0"></path><path d="M2 14h20v4a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-4z"></path></svg>
+          Hats
+        </a>
+      </div>
+    </section>
+
+    <!-- 4. Latest Patterns -->
+    <section class="mb-24">
+      <div class="flex items-center justify-between mb-8">
+        <div class="flex items-center">
+          <span class="w-2 h-2 rounded-full bg-primary mr-3"></span>
+          <span class="uppercase tracking-widest font-mono text-primary font-bold text-sm mr-4 hidden sm:inline">Fresh</span>
+          <h2 class="font-display text-3xl md:text-4xl font-bold text-dark m-0">Latest Free Patterns</h2>
+        </div>
+        <a href="/crochet-baby-blankets" class="border-2 border-border text-dark font-bold px-4 py-1 rounded hover:border-primary focus:ring-2 focus:ring-primary outline-none transition">View all</a>
+      </div>
+      
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        {heroPost ? (
+        <a href={`/${heroPost.collection === 'patternArticles' ? 'pattern-articles' : heroPost.collection}/${heroPost.id}`} class="block group relative overflow-hidden rounded-xl border border-border focus:ring-2 focus:ring-primary outline-none">
+            <div class="aspect-[4/5] bg-white w-full relative">
+               <div class="absolute inset-0 flex items-center justify-center text-text/50 font-mono">[Image Area 4:5]</div>
+            </div>
+            <div class="absolute bottom-0 left-0 right-0 p-6 bg-gradient-to-t from-dark/90 to-transparent pt-12">
+              <span class="inline-block bg-dark text-secondary px-3 py-1 rounded-full text-xs font-bold font-mono mb-3">{heroPost.data.cluster || 'Pattern'}</span>
+              <h3 class="font-display text-2xl font-bold text-white group-hover:text-secondary transition">{heroPost.data.title}</h3>
+            </div>
+          </a>
+        ) : (
+          <div class="aspect-[4/5] bg-white rounded-xl border border-border flex items-center justify-center text-text/50 font-mono">No patterns yet</div>
+        )}
+        
+        <div class="grid grid-cols-2 gap-4">
+          {miniPosts.map(post => (
+            <a href={`/${post.collection === 'patternArticles' ? 'pattern-articles' : post.collection}/${post.id}`} class="block group relative overflow-hidden rounded-xl border border-border aspect-square focus:ring-2 focus:ring-primary outline-none">
+              <div class="absolute inset-0 bg-white flex items-center justify-center text-text/50 font-mono text-xs">[Image]</div>
+              <div class="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-dark/90 to-transparent pt-12">
+                <span class="inline-block bg-dark text-secondary px-2 py-0.5 rounded-full text-[10px] font-bold font-mono mb-2">{post.data.cluster || 'Pattern'}</span>
+                <h3 class="font-display text-base font-bold text-white group-hover:text-secondary leading-tight transition">{post.data.title}</h3>
+              </div>
+            </a>
+          ))}
+          {Array.from({ length: Math.max(0, 4 - miniPosts.length) }).map(() => (
+            <div class="aspect-square bg-white rounded-xl border border-border flex items-center justify-center text-text/50 font-mono text-xs">Empty</div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Pillar sections -->
+    <!-- Blankets -->
+    <section class="mb-24">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+        <div>
+          <div class="flex items-center mb-2">
+            <span class="w-2 h-2 rounded-full bg-primary mr-3"></span>
+            <span class="uppercase tracking-widest font-mono text-primary font-bold text-sm">Free & Easy</span>
+          </div>
+          <h2 class="font-display text-3xl md:text-4xl font-bold text-dark m-0">Crochet Baby Blanket Patterns</h2>
+        </div>
+        <a href="/crochet-baby-blankets" class="shrink-0 border-2 border-border text-dark font-bold px-4 py-1.5 rounded hover:border-primary focus:ring-2 focus:ring-primary outline-none transition inline-block">View all</a>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        {blankets.map(post => (
+          <a href={`/${post.collection === 'patternArticles' ? 'pattern-articles' : post.collection}/${post.id}`} class="block border border-border rounded-lg overflow-hidden group focus:ring-2 focus:ring-primary outline-none hover:shadow-md transition">
+            <div class="aspect-square bg-light flex items-center justify-center text-text/50 font-mono text-xs overflow-hidden">
+              <img src={post.data.image || "/images/image-placeholder.png"} alt={post.data.title} class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+            </div>
+            <div class="p-4 bg-white border-t border-border">
+              <h3 class="font-display font-bold text-lg text-dark group-hover:text-primary transition line-clamp-2">{post.data.title}</h3>
+            </div>
+          </a>
+        ))}
+        {Array.from({ length: Math.max(0, 4 - blankets.length) }).map(() => (
+          <div class="aspect-square bg-light rounded-lg border-2 border-dashed border-border/50 flex flex-col items-center justify-center text-text/50 p-6 text-center">
+            <span class="text-2xl mb-2 opacity-50">✨</span>
+            <span class="font-mono text-xs uppercase tracking-wider">New pattern<br/>coming soon</span>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- Clothes -->
+    <section class="mb-24">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+        <div>
+          <div class="flex items-center mb-2">
+            <span class="w-2 h-2 rounded-full bg-primary mr-3"></span>
+            <span class="uppercase tracking-widest font-mono text-primary font-bold text-sm">Wearables</span>
+          </div>
+          <h2 class="font-display text-3xl md:text-4xl font-bold text-dark m-0">Free Crochet Baby Clothes Patterns</h2>
+        </div>
+        <a href="/crochet-baby-clothes" class="shrink-0 border-2 border-border text-dark font-bold px-4 py-1.5 rounded hover:border-primary focus:ring-2 focus:ring-primary outline-none transition inline-block">View all</a>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        {clothes.map(post => (
+          <a href={`/${post.collection === 'patternArticles' ? 'pattern-articles' : post.collection}/${post.id}`} class="block border border-border rounded-lg overflow-hidden group focus:ring-2 focus:ring-primary outline-none hover:shadow-md transition">
+            <div class="aspect-square bg-light flex items-center justify-center text-text/50 font-mono text-xs overflow-hidden">
+              <img src={post.data.image || "/images/image-placeholder.png"} alt={post.data.title} class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+            </div>
+            <div class="p-4 bg-white border-t border-border">
+              <h3 class="font-display font-bold text-lg text-dark group-hover:text-primary transition line-clamp-2">{post.data.title}</h3>
+            </div>
+          </a>
+        ))}
+        {Array.from({ length: Math.max(0, 4 - clothes.length) }).map(() => (
+          <div class="aspect-square bg-light rounded-lg border-2 border-dashed border-border/50 flex flex-col items-center justify-center text-text/50 p-6 text-center">
+            <span class="text-2xl mb-2 opacity-50">✨</span>
+            <span class="font-mono text-xs uppercase tracking-wider">New pattern<br/>coming soon</span>
+          </div>
+        ))}
+      </div>
+    </section>
+    </div>
+
+   <NewsletterCard />
+
+    <div class="container mx-auto px-4">
+    <!-- Shoes -->
+    <section class="mb-24">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+        <div>
+          <div class="flex items-center mb-2">
+            <span class="w-2 h-2 rounded-full bg-primary mr-3"></span>
+            <span class="uppercase tracking-widest font-mono text-primary font-bold text-sm">Tiny Toes</span>
+          </div>
+          <h2 class="font-display text-3xl md:text-4xl font-bold text-dark m-0">Crochet Baby Booties Patterns Free</h2>
+        </div>
+        <a href="/crochet-baby-shoes" class="shrink-0 border-2 border-border text-dark font-bold px-4 py-1.5 rounded hover:border-primary focus:ring-2 focus:ring-primary outline-none transition inline-block">View all</a>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        {shoes.map(post => (
+          <a href={`/${post.collection === 'patternArticles' ? 'pattern-articles' : post.collection}/${post.id}`} class="block border border-border rounded-lg overflow-hidden group focus:ring-2 focus:ring-primary outline-none hover:shadow-md transition">
+            <div class="aspect-square bg-light flex items-center justify-center text-text/50 font-mono text-xs overflow-hidden">
+              <img src={post.data.image || "/images/image-placeholder.png"} alt={post.data.title} class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+            </div>
+            <div class="p-4 bg-white border-t border-border">
+              <h3 class="font-display font-bold text-lg text-dark group-hover:text-primary transition line-clamp-2">{post.data.title}</h3>
+            </div>
+          </a>
+        ))}
+        {Array.from({ length: Math.max(0, 4 - shoes.length) }).map(() => (
+          <div class="aspect-square bg-light rounded-lg border-2 border-dashed border-border/50 flex flex-col items-center justify-center text-text/50 p-6 text-center">
+            <span class="text-2xl mb-2 opacity-50">✨</span>
+            <span class="font-mono text-xs uppercase tracking-wider">New pattern<br/>coming soon</span>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- Hats -->
+    <section class="mb-24">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+        <div>
+          <div class="flex items-center mb-2">
+            <span class="w-2 h-2 rounded-full bg-primary mr-3"></span>
+            <span class="uppercase tracking-widest font-mono text-primary font-bold text-sm">Warm Heads</span>
+          </div>
+          <h2 class="font-display text-3xl md:text-4xl font-bold text-dark m-0">Free Crochet Baby Hat Patterns</h2>
+        </div>
+        <a href="/crochet-baby-hats" class="shrink-0 border-2 border-border text-dark font-bold px-4 py-1.5 rounded hover:border-primary focus:ring-2 focus:ring-primary outline-none transition inline-block">View all</a>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        {hats.map(post => (
+          <a href={`/${post.collection === 'patternArticles' ? 'pattern-articles' : post.collection}/${post.id}`} class="block border border-border rounded-lg overflow-hidden group focus:ring-2 focus:ring-primary outline-none hover:shadow-md transition">
+            <div class="aspect-square bg-light flex items-center justify-center text-text/50 font-mono text-xs overflow-hidden">
+              <img src={post.data.image || "/images/image-placeholder.png"} alt={post.data.title} class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+            </div>
+            <div class="p-4 bg-white border-t border-border">
+              <h3 class="font-display font-bold text-lg text-dark group-hover:text-primary transition line-clamp-2">{post.data.title}</h3>
+            </div>
+          </a>
+        ))}
+        {Array.from({ length: Math.max(0, 4 - hats.length) }).map(() => (
+          <div class="aspect-square bg-light rounded-lg border-2 border-dashed border-border/50 flex flex-col items-center justify-center text-text/50 p-6 text-center">
+            <span class="text-2xl mb-2 opacity-50">✨</span>
+            <span class="font-mono text-xs uppercase tracking-wider">New pattern<br/>coming soon</span>
+          </div>
+        ))}
+      </div>
+    </section>
+
+
+    <!-- 7. Trust/safety strip -->
+    <section class="mb-24">
+      <div class="bg-safety rounded-xl p-8 text-center shadow-sm">
+        <p class="text-white text-lg font-bold flex items-center justify-center flex-wrap gap-2">
+          <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+          <span>Our safety recommendations are strictly based on guidelines from the AAP and CPSC.</span>
+          <a href="/about" class="underline decoration-2 underline-offset-2 hover:text-white/80 focus:ring-2 focus:ring-white rounded px-1 transition outline-none">Read our full safety guide &rarr;</a>
+        </p>
+      </div>
+    </section>
+    
+    <!-- 6. Roundup spotlight strip -->
+    <section class="mb-24 bg-border/10 p-8 md:p-12 rounded-2xl border border-border">
+      <div class="flex items-center mb-8">
+        <span class="uppercase tracking-widest font-mono text-primary font-bold text-sm mr-4">Hand-Picked</span>
+        <h2 class="font-display text-3xl md:text-4xl font-bold text-dark m-0">Best Free Pattern Collections</h2>
+      </div>
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        {allRoundups.slice(0, 4).map(post => (
+          <a href={`/roundups/${post.id}`} class="flex bg-white rounded-lg overflow-hidden border border-border group hover:border-primary focus:ring-2 focus:ring-primary outline-none transition items-center">
+            <div class="w-32 h-full shrink-0 bg-light flex items-center justify-center text-text/50 font-mono text-xs min-h-[100px] border-r border-border">[Thumb]</div>
+            <div class="p-6">
+              <h3 class="font-display font-bold text-lg text-dark group-hover:text-primary transition">{post.data.title}</h3>
+            </div>
+          </a>
+        ))}
+      </div>
+    </section>
+    </div>
+
+  </main>
+  
+
+</Base>

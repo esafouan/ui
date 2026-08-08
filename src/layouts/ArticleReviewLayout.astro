@@ -1,0 +1,139 @@
+---
+import Base from "./Base.astro";
+import SeoReviewSchema from "./components/SeoReviewSchema.astro";
+import Breadcrumb from "./components/Breadcrumb.astro";
+import HeroArticle from "./components/HeroArticle.astro";
+import QuickFactsBox from "./components/QuickFactsBox.astro";
+import Gallery from "./components/Gallery.astro";
+import MaterialsTable from "./components/MaterialsTable.astro";
+import VideoEmbed from "./components/VideoEmbed.astro";
+import CTABox from "./components/CTABox.astro";
+import FaqAccordion from "./components/FaqAccordion.astro";
+import RelatedPatterns from "./components/RelatedPatterns.astro";
+import PinterestGallery from "./components/PinterestGallery.astro";
+import Disclosure from "./components/Disclosure.astro";
+import AuthorByline from "./components/AuthorByline.astro";
+import { getCategoryUrl, getCategoryName } from '@/lib/utils/categoryMap';
+
+interface Props {
+  article: any;
+  pattern: any;
+  url: URL;
+}
+
+const { article, pattern, url } = Astro.props;
+---
+<Base title={article.data.title} description={article.data.description} image={article.data.image}>
+  {/* Inject JSON-LD Schema */}
+  <SeoReviewSchema article={article} pattern={pattern} url={url} slot="head" />
+
+  <article class="container mx-auto my-8 md:my-16 px-4 max-w-4xl">
+    
+    {/* 1. Breadcrumb */}
+    <Breadcrumb 
+      collectionTitle={getCategoryName(article.data.cluster)} 
+      collectionUrl={getCategoryUrl(article.data.cluster)}
+      articleTitle={article.data.title}
+    />
+
+    {/* 2. Hero */}
+    <HeroArticle 
+      title={article.data.title}
+      category={pattern.category}
+      difficulty={pattern.difficulty}
+      readingTime={article.data.readingTime}
+      lastReviewed={article.data.lastReviewed}
+      updatedDate={article.data.updatedDate}
+      image={article.data.image}
+      authorId={article.data.author}
+    />
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 md:gap-12 relative">
+      
+      {/* Main Content Area */}
+      <div class="lg:col-span-12">
+        
+        {/* 17. Disclosure (Top of content) */}
+        <Disclosure text={article.data.disclosureText} />
+
+        {/* 3. Quick Facts */}
+        <QuickFactsBox 
+          difficulty={pattern.difficulty}
+          category={pattern.category}
+          subStyle={pattern.subStyle}
+          yarnWeight={pattern.yarnWeight}
+          hookSize={pattern.hookSize}
+          finishedSize={pattern.finishedSize}
+          language={pattern.language}
+          hasVideo={pattern.hasVideo}
+          free={pattern.free}
+        />
+
+        {/* Introduction & MDX Body */}
+        <div class="prose max-w-none text-lg text-text
+                    prose-headings:font-display prose-headings:text-dark prose-headings:font-bold
+                    prose-h2:text-3xl prose-h2:mt-14 prose-h2:mb-6 prose-h2:pb-2 prose-h2:border-b prose-h2:border-border
+                    prose-h3:text-2xl prose-h3:mt-10 prose-h3:mb-4
+                    prose-a:text-primary prose-a:font-bold prose-a:underline hover:prose-a:text-primary-dark transition-colors
+                    prose-strong:text-dark
+                    prose-blockquote:border-l-4 prose-blockquote:border-secondary prose-blockquote:bg-secondary/5 prose-blockquote:pl-6 prose-blockquote:py-4 prose-blockquote:italic prose-blockquote:rounded-r-lg
+                    prose-img:rounded-2xl prose-img:border prose-img:border-border prose-img:shadow-md">
+          
+          {/* MDX Content Slot (4. Intro, 6. Overview, 8. Difficulty, 11. Tips) */}
+          <slot />
+        </div>
+
+        {/* 5. Pattern Gallery */}
+        {pattern.galleryImages && <Gallery images={pattern.galleryImages} />}
+
+        {/* 7. Materials Table */}
+        {pattern.materials && <MaterialsTable materials={pattern.materials} />}
+
+        {/* 10. Video Section */}
+        {pattern.hasVideo && pattern.videoUrl && (
+          <div class="my-16">
+            <h2 class="font-display text-3xl font-bold text-dark mb-6">Video Tutorial</h2>
+            <VideoEmbed 
+              videoId={pattern.videoUrl.split('v=')[1]?.split('&')[0] || pattern.videoUrl.split('/').pop()} 
+              creatorName={pattern.designer} 
+              creatorUrl={pattern.designerUrl} 
+            />
+          </div>
+        )}
+
+        {/* 12. CTA Box */}
+        <CTABox designer={pattern.designer} sourceUrl={pattern.sourceUrl} priceText={pattern.free ? "Free Pattern" : "Premium Pattern"} />
+
+        {/* 13. FAQ */}
+        {article.data.faq && article.data.faq.length > 0 && (
+          <div class="my-16">
+            <h2 class="font-display text-3xl font-bold text-dark mb-8">Frequently Asked Questions</h2>
+            <FaqAccordion faq={article.data.faq} />
+          </div>
+        )}
+
+        {/* 15. Pinterest Section */}
+        {pattern.pinterestPins && <PinterestGallery pins={pattern.pinterestPins} />}
+
+      </div>
+    </div>
+  </article>
+
+  {/* 16. Author Box (Footer Area) */}
+  <div class="bg-light/30 border-t border-border mt-16 pt-16 pb-8">
+    <div class="container mx-auto px-4 max-w-3xl">
+      <h2 class="font-display text-2xl font-bold text-dark mb-6 text-center">About the Reviewer</h2>
+      <AuthorByline authorId={article.data.author} />
+    </div>
+  </div>
+
+  {/* 14. Related Patterns */}
+  {pattern.relatedPatternIds && (
+    <div class="bg-white border-t border-border py-16">
+      <div class="container mx-auto px-4 max-w-5xl">
+        <RelatedPatterns patternIds={pattern.relatedPatternIds} />
+      </div>
+    </div>
+  )}
+
+</Base>

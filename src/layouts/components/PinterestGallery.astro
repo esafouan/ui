@@ -1,0 +1,28 @@
+---
+interface Props {
+  pins: string[];
+}
+const { pins } = Astro.props;
+
+if (!pins || pins.length === 0) return null;
+---
+<div class="pinterest-gallery my-16 bg-light p-8 rounded-2xl border border-border">
+  <div class="text-center mb-8">
+    <h2 class="font-display text-2xl font-bold text-dark mb-2">Save for Later</h2>
+    <p class="text-text text-sm">Pin this pattern to your crochet boards so you don't lose it!</p>
+  </div>
+  
+  <div class="flex flex-wrap justify-center gap-6">
+    {pins.map(pin => (
+      <div class="w-full max-w-[300px] relative group overflow-hidden rounded-xl shadow-md border border-border">
+        <img src={pin} alt="Pin this crochet pattern" loading="lazy" class="w-full h-auto object-cover group-hover:scale-105 transition-transform duration-500" />
+        <a href={`https://pinterest.com/pin/create/button/?url=${encodeURIComponent(Astro.url.href)}&media=${encodeURIComponent(pin)}`} target="_blank" rel="noopener noreferrer" class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+          <span class="bg-[#E60023] text-white font-bold px-6 py-3 rounded-full flex items-center shadow-lg hover:bg-[#c9001f] transition-colors">
+            <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 24 24"><path d="M12.017 0C5.396 0 .029 5.367.029 11.987c0 5.079 3.158 9.417 7.618 11.162-.105-.949-.199-2.403.041-3.439.219-.937 1.406-5.957 1.406-5.957s-.359-.72-.359-1.781c0-1.663.967-2.911 2.168-2.911 1.024 0 1.518.769 1.518 1.688 0 1.029-.653 2.567-.992 3.992-.285 1.193.6 2.165 1.775 2.165 2.128 0 3.768-2.245 3.768-5.487 0-2.861-2.063-4.869-5.008-4.869-3.41 0-5.409 2.562-5.409 5.199 0 1.033.394 2.143.889 2.741.099.12.112.225.085.345-.09.375-.293 1.199-.334 1.363-.053.225-.172.271-.401.165-1.495-.69-2.433-2.878-2.433-4.646 0-3.776 2.748-7.252 7.951-7.252 4.195 0 7.458 2.99 7.458 6.98 0 4.17-2.626 7.531-6.273 7.531-1.225 0-2.378-.636-2.775-1.39l-.754 2.876c-.274 1.054-1.018 2.372-1.519 3.177 1.157.327 2.385.503 3.655.503 6.62 0 11.985-5.365 11.985-11.987C24.004 5.367 18.638 0 12.017 0z"/></svg>
+            Save
+          </span>
+        </a>
+      </div>
+    ))}
+  </div>
+</div>

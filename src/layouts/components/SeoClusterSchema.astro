@@ -1,0 +1,69 @@
+---
+interface Props {
+  title: string;
+  description: string;
+  categoryName: string;
+  items: any[];
+  url: URL;
+}
+
+const { title, description, categoryName, items, url } = Astro.props;
+const siteUrl = Astro.site ? new URL(Astro.site).origin : 'http://localhost:4321';
+const currentUrl = url.href;
+
+// 1. CollectionPage Schema
+const collectionSchema = {
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "name": title,
+  "description": description,
+  "url": currentUrl,
+  "publisher": {
+    "@type": "Organization",
+    "name": "Crochet Corner",
+    "logo": {
+      "@type": "ImageObject",
+      "url": new URL("/images/logo.png", siteUrl).href
+    }
+  }
+};
+
+// 2. Breadcrumb Schema
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": siteUrl
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": categoryName,
+      "item": currentUrl
+    }
+  ]
+};
+
+// 3. ItemList Schema (The roundups/articles in this category)
+const itemListSchema = {
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "itemListElement": items.map((item, index) => {
+    const collectionPath = item.collection === 'patternArticles' ? 'pattern-articles' : item.collection;
+    return {
+      "@type": "ListItem",
+      "position": index + 1,
+      "url": new URL(`/${collectionPath}/${item.id}`, siteUrl).href,
+      "name": item.data.title
+    };
+  })
+};
+
+const schemas = [collectionSchema, breadcrumbSchema, itemListSchema];
+const jsonLdString = JSON.stringify(schemas);
+---
+<script type="application/ld+json" set:html={jsonLdString} is:inline />

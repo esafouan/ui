@@ -1,0 +1,33 @@
+---
+import { getEntries } from 'astro:content';
+
+interface Props {
+  roundupIds: string[];
+}
+const { roundupIds } = Astro.props;
+
+if (!roundupIds || roundupIds.length === 0) return null;
+
+const roundups = await getEntries(roundupIds.map(id => ({ collection: 'roundups', id })));
+---
+<div class="related-roundups my-16 border-t border-border pt-12">
+  <h2 class="font-display text-3xl font-bold text-dark mb-8">More Pattern Collections</h2>
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+    {roundups.map(r => (
+      <a href={`/roundups/${r.id}`} class="group block overflow-hidden rounded-xl border border-border bg-white shadow-sm hover:shadow-md transition-all">
+        <div class="aspect-video bg-light relative overflow-hidden border-b border-border">
+          {r.data.image && (
+            <img src={r.data.image} alt={r.data.title} class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
+          )}
+          <div class="absolute inset-0 bg-dark/20 group-hover:bg-transparent transition-colors"></div>
+        </div>
+        <div class="p-5">
+          <span class="text-xs font-mono font-bold uppercase tracking-wider text-primary mb-2 block">{r.data.cluster}</span>
+          <h3 class="font-display text-xl font-bold text-dark leading-tight group-hover:text-primary transition-colors">
+            {r.data.title}
+          </h3>
+        </div>
+      </a>
+    ))}
+  </div>
+</div>

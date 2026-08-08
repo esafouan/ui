@@ -1,0 +1,28 @@
+---
+interface Props {
+  images: string[];
+}
+const { images } = Astro.props;
+
+if (!images || images.length === 0) return null;
+---
+<div class="pattern-gallery my-12">
+  <h2 class="font-display text-3xl font-bold text-dark mb-6">Pattern Gallery</h2>
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+    {images.map((img, index) => (
+      <a href={img} class="block overflow-hidden rounded-xl border border-border shadow-sm hover:shadow-md transition-shadow focus:outline-none focus:ring-2 focus:ring-primary" data-lightbox="gallery">
+        <img 
+          src={img} 
+          alt={`Pattern gallery image ${index + 1}`} 
+          loading="lazy" 
+          class="w-full h-64 object-cover hover:scale-105 transition-transform duration-300" 
+        />
+      </a>
+    ))}
+  </div>
+</div>
+
+<script>
+  // Simple lightbox initialization logic would go here, 
+  // relying on an external library like PhotoSwipe or fslightbox if added to the project.
+</script>

@@ -1,0 +1,23 @@
+---
+interface Props {
+  videoId: string;
+  creatorName: string;
+  creatorUrl: string;
+}
+const { videoId, creatorName, creatorUrl } = Astro.props;
+---
+<div class="video-embed my-8">
+  <div class="relative pb-[56.25%] h-0 overflow-hidden rounded-lg shadow-sm">
+    <iframe
+      src={`https://www.youtube.com/embed/${videoId}`}
+      title="YouTube video player"
+      frameborder="0"
+      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+      allowfullscreen
+      class="absolute top-0 left-0 w-full h-full"
+    ></iframe>
+  </div>
+  <p class="text-sm text-text mt-2 text-center">
+    Video by <a href={creatorUrl} target="_blank" rel="noopener noreferrer" class="font-bold text-primary hover:underline">{creatorName}</a>
+  </p>
+</div>

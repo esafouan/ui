@@ -1,0 +1,112 @@
+---
+import { getCategoryUrl, getCategoryName } from '@/lib/utils/categoryMap';
+
+interface Props {
+  article: any;
+  pattern: any;
+  url: URL;
+}
+
+const { article, pattern, url } = Astro.props;
+
+const siteUrl = Astro.site ? new URL(Astro.site).origin : 'http://localhost:4321';
+const currentUrl = url.href;
+
+// 1. Article Schema (Product Review)
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": article.data.title,
+  "description": article.data.description,
+  "image": article.data.image ? [new URL(article.data.image, siteUrl).href] : [],
+  "author": {
+    "@type": "Person",
+    "name": "Crochet Corner Editorial"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Crochet Corner",
+    "logo": {
+      "@type": "ImageObject",
+      "url": new URL("/images/logo.png", siteUrl).href
+    }
+  },
+  "datePublished": article.data.lastReviewed,
+  "dateModified": article.data.updatedDate || article.data.lastReviewed,
+  "about": {
+    "@type": "Product",
+    "name": pattern.title,
+    "description": pattern.description,
+    "image": pattern.galleryImages ? pattern.galleryImages.map((img: string) => new URL(img, siteUrl).href) : [],
+    "brand": {
+      "@type": "Brand",
+      "name": pattern.designer
+    }
+  }
+};
+
+// 2. Breadcrumb Schema
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": siteUrl
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": getCategoryName(article.data.cluster),
+      "item": new URL(getCategoryUrl(article.data.cluster), siteUrl).href
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": article.data.title,
+      "item": currentUrl
+    }
+  ]
+};
+
+// 3. FAQ Schema
+let faqSchema = null;
+if (article.data.faq && article.data.faq.length > 0) {
+  faqSchema = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": article.data.faq.map((item: any) => ({
+      "@type": "Question",
+      "name": item.q,
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": item.a
+      }
+    }))
+  };
+}
+
+// 4. Video Schema (if video exists on pattern)
+let videoSchema = null;
+if (pattern.data.hasVideo && pattern.data.videoUrl) {
+  videoSchema = {
+    "@context": "https://schema.org",
+    "@type": "VideoObject",
+    "name": `${pattern.data.title} Tutorial`,
+    "description": `Video tutorial for the ${pattern.data.title} crochet pattern.`,
+    "thumbnailUrl": article.data.image ? [new URL(article.data.image, siteUrl).href] : [],
+    "uploadDate": article.data.lastReviewed,
+    "embedUrl": pattern.data.videoUrl
+  };
+}
+
+// Assemble all schemas
+const schemas: any[] = [articleSchema, breadcrumbSchema];
+if (faqSchema) schemas.push(faqSchema);
+if (videoSchema) schemas.push(videoSchema);
+
+const jsonLdString = JSON.stringify(schemas);
+---
+<script type="application/ld+json" set:html={jsonLdString} is:inline />

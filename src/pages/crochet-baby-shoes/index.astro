@@ -1,0 +1,22 @@
+---
+import ClusterLayout from "@/layouts/ClusterLayout.astro";
+import { getCollection } from 'astro:content';
+
+const title = "Crochet Baby Shoes & Booties";
+const description = "Keep tiny toes warm with our curated selection of free crochet baby shoe and bootie patterns, from classic Mary Janes to modern high-tops.";
+
+// Fetch roundups and pattern articles that belong to this cluster
+const roundups = await getCollection('roundups', ({ data }) => data.cluster?.includes('shoes') || data.cluster?.includes('booties'));
+const articles = await getCollection('patternArticles', ({ data }) => data.cluster?.includes('shoes') || data.cluster?.includes('booties'));
+
+// Combine and sort by last reviewed date
+const allItems = [...roundups, ...(articles || [])].sort(
+  (a, b) => new Date(b.data.lastReviewed).getTime() - new Date(a.data.lastReviewed).getTime()
+);
+---
+<ClusterLayout 
+  title={title}
+  description={description}
+  categoryName="Baby Shoes"
+  items={allItems}
+/>

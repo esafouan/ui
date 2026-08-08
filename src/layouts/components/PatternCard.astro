@@ -1,0 +1,87 @@
+---
+import { getEntry } from 'astro:content';
+
+interface Props {
+  id: string;
+  bestFor?: string;
+  pros?: string[];
+  cons?: string[];
+}
+const { id, bestFor, pros = [], cons = [] } = Astro.props;
+
+const patternEntry = await getEntry('patterns', id);
+if (!patternEntry) return null;
+
+const pattern = patternEntry.data;
+const image = pattern.galleryImages?.[0] || '/images/placeholder.jpg'; // fallback
+---
+<div id={`pattern-${id}`} class="pattern-card my-16 bg-white border border-border rounded-2xl overflow-hidden shadow-md flex flex-col md:flex-row scroll-mt-24">
+  
+  {/* Left: Image */}
+  <div class="md:w-2/5 relative">
+    <img src={image} alt={pattern.title} class="w-full h-full object-cover min-h-[300px]" loading="lazy" />
+    {pattern.hasVideo && (
+      <div class="absolute top-4 left-4 bg-dark/90 backdrop-blur-sm text-white px-3 py-1.5 rounded-full text-xs font-bold flex items-center shadow-lg">
+        <svg class="w-4 h-4 mr-1.5 text-primary" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        Video Included
+      </div>
+    )}
+  </div>
+
+  {/* Right: Content */}
+  <div class="md:w-3/5 p-8 flex flex-col">
+    {bestFor && (
+      <div class="mb-3">
+        <span class="bg-primary/10 text-primary font-bold font-mono text-xs uppercase tracking-wider px-3 py-1 rounded-full border border-primary/20">
+          🏆 Best {bestFor}
+        </span>
+      </div>
+    )}
+    
+    <h3 class="font-display text-3xl font-bold text-dark mt-0 mb-2">{pattern.title}</h3>
+    <p class="text-sm text-text/60 font-mono mb-6 pb-6 border-b border-border">by {pattern.designer}</p>
+
+    {/* Quick Facts Mini */}
+    <div class="grid grid-cols-2 gap-4 mb-6 font-mono text-xs">
+      <div><span class="text-text/60 block uppercase tracking-wider mb-1">Difficulty</span><strong class="text-dark text-sm">{pattern.difficulty}</strong></div>
+      <div><span class="text-text/60 block uppercase tracking-wider mb-1">Yarn</span><strong class="text-dark text-sm">{pattern.yarnWeight}</strong></div>
+      <div><span class="text-text/60 block uppercase tracking-wider mb-1">Hook</span><strong class="text-dark text-sm">{pattern.hookSize}</strong></div>
+      <div><span class="text-text/60 block uppercase tracking-wider mb-1">Price</span><strong class={pattern.free ? "text-sage text-sm" : "text-dark text-sm"}>{pattern.free ? "Free" : "Premium"}</strong></div>
+    </div>
+
+    {/* Editorial Summary (MDX Content) */}
+    <div class="prose prose-sm max-w-none text-text mb-6">
+      <slot />
+    </div>
+
+    {/* Pros & Cons */}
+    {(pros.length > 0 || cons.length > 0) && (
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 bg-light/50 p-6 rounded-xl border border-border mb-8">
+        {pros.length > 0 && (
+          <div>
+            <strong class="flex items-center text-dark mb-3"><svg class="w-5 h-5 text-sage mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg> Pros</strong>
+            <ul class="m-0 p-0 list-none space-y-2 text-sm text-text">
+              {pros.map(pro => <li class="flex items-start"><span class="mr-2">•</span>{pro}</li>)}
+            </ul>
+          </div>
+        )}
+        {cons.length > 0 && (
+          <div>
+            <strong class="flex items-center text-dark mb-3"><svg class="w-5 h-5 text-dusty-rose mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg> Considerations</strong>
+            <ul class="m-0 p-0 list-none space-y-2 text-sm text-text">
+              {cons.map(con => <li class="flex items-start"><span class="mr-2">•</span>{con}</li>)}
+            </ul>
+          </div>
+        )}
+      </div>
+    )}
+
+    {/* CTA */}
+    <div class="mt-auto pt-4">
+      <a href={pattern.sourceUrl} target="_blank" rel="noopener noreferrer" class="inline-flex justify-center items-center bg-dark hover:bg-black text-white font-bold py-3 px-8 rounded-lg transition-colors w-full sm:w-auto text-center shadow-md">
+        View Pattern
+        <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+      </a>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,21 @@
+---
+import { getEntry } from 'astro:content';
+
+interface Props {
+  authorId: string;
+}
+
+const { authorId } = Astro.props;
+const author = await getEntry('authors', authorId);
+---
+{author && (
+  <div class="author-byline flex items-center p-4 bg-light rounded-lg border border-border my-8">
+    {author.data.image && (
+      <img src={author.data.image} alt={author.data.title} class="w-16 h-16 rounded-full object-cover mr-4" />
+    )}
+    <div>
+      <h4 class="m-0 text-lg font-bold text-dark">{author.data.title}</h4>
+      {author.data.description && <p class="text-sm text-text m-0 mt-1">{author.data.description}</p>}
+    </div>
+  </div>
+)}

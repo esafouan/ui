@@ -1,0 +1,100 @@
+---
+import { getEntries } from 'astro:content';
+import { getCategoryUrl, getCategoryName } from '@/lib/utils/categoryMap';
+
+interface Props {
+  roundup: any;
+  url: URL;
+}
+
+const { roundup, url } = Astro.props;
+const siteUrl = Astro.site ? new URL(Astro.site).origin : 'http://localhost:4321';
+const currentUrl = url.href;
+
+// Fetch patterns for ItemList schema
+const patterns = await getEntries(roundup.data.patternIds.map((id: string) => ({ collection: 'patterns', id })));
+
+// 1. CollectionPage (Article substitute for roundups)
+const collectionSchema = {
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "headline": roundup.data.title,
+  "description": roundup.data.description,
+  "image": roundup.data.image ? [new URL(roundup.data.image, siteUrl).href] : [],
+  "author": {
+    "@type": "Person",
+    "name": "Crochet Corner Editorial"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Crochet Corner",
+    "logo": {
+      "@type": "ImageObject",
+      "url": new URL("/images/logo.png", siteUrl).href
+    }
+  },
+  "datePublished": roundup.data.lastReviewed,
+  "dateModified": roundup.data.updatedDate || roundup.data.lastReviewed
+};
+
+// 2. ItemList Schema (For the patterns in the roundup)
+const itemListSchema = {
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "itemListElement": patterns.map((p, index) => ({
+    "@type": "ListItem",
+    "position": index + 1,
+    "url": new URL(`/pattern-articles/${p.id}`, siteUrl).href,
+    "name": p.data.title
+  }))
+};
+
+// 3. Breadcrumb Schema
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": siteUrl
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": getCategoryName(roundup.data.cluster),
+      "item": new URL(getCategoryUrl(roundup.data.cluster), siteUrl).href
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": roundup.data.title,
+      "item": currentUrl
+    }
+  ]
+};
+
+// 4. FAQ Schema
+let faqSchema = null;
+if (roundup.data.faq && roundup.data.faq.length > 0) {
+  faqSchema = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": roundup.data.faq.map((item: any) => ({
+      "@type": "Question",
+      "name": item.q,
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": item.a
+      }
+    }))
+  };
+}
+
+const schemas: any[] = [collectionSchema, itemListSchema, breadcrumbSchema];
+if (faqSchema) schemas.push(faqSchema);
+
+const jsonLdString = JSON.stringify(schemas);
+---
+<script type="application/ld+json" set:html={jsonLdString} is:inline />

@@ -1,0 +1,22 @@
+---
+import ClusterLayout from "@/layouts/ClusterLayout.astro";
+import { getCollection } from 'astro:content';
+
+const title = "Crochet Baby Blankets";
+const description = "Explore our collection of the best crochet baby blanket patterns, from quick and easy chunky designs to heirloom quality ripples and granny squares.";
+
+// Fetch roundups and pattern articles that belong to this cluster
+const roundups = await getCollection('roundups', ({ data }) => data.cluster?.includes('blanket'));
+const articles = await getCollection('patternArticles', ({ data }) => data.cluster?.includes('blanket'));
+
+// Combine and sort by last reviewed date
+const allItems = [...roundups, ...(articles || [])].sort(
+  (a, b) => new Date(b.data.lastReviewed).getTime() - new Date(a.data.lastReviewed).getTime()
+);
+---
+<ClusterLayout 
+  title={title}
+  description={description}
+  categoryName="Baby Blankets"
+  items={allItems}
+/>

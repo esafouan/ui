@@ -1,0 +1,49 @@
+---
+import { getEntries } from 'astro:content';
+
+interface Props {
+  patternIds: string[];
+  bestFor?: string[];
+}
+const { patternIds, bestFor = [] } = Astro.props;
+
+if (!patternIds || patternIds.length === 0) return null;
+
+const patterns = await getEntries(patternIds.map(id => ({ collection: 'patterns', id })));
+---
+<div class="overflow-x-auto my-12 rounded-xl border border-border shadow-sm">
+  <table class="w-full text-left border-collapse">
+    <thead class="bg-light font-display text-dark uppercase tracking-wider text-xs">
+      <tr>
+        <th class="p-5 border-b border-border w-1/4">Pattern</th>
+        <th class="p-5 border-b border-border">Difficulty</th>
+        <th class="p-5 border-b border-border">Yarn</th>
+        <th class="p-5 border-b border-border text-center">Video</th>
+        <th class="p-5 border-b border-border w-1/4">Best For</th>
+      </tr>
+    </thead>
+    <tbody class="font-mono text-text text-sm bg-white divide-y divide-border">
+      {patterns.map((p, index) => (
+        <tr class="hover:bg-light/30 transition-colors">
+          <td class="p-5 font-bold font-primary text-dark text-base">
+            <a href={`#pattern-${p.id}`} class="hover:text-primary transition-colors">{p.data.title}</a>
+          </td>
+          <td class="p-5">
+            <span class="bg-light px-2 py-1 rounded text-xs">{p.data.difficulty}</span>
+          </td>
+          <td class="p-5">{p.data.yarnWeight}</td>
+          <td class="p-5 text-center">
+            {p.data.hasVideo ? (
+              <span class="text-primary font-bold">Yes</span>
+            ) : (
+              <span class="text-text/40">No</span>
+            )}
+          </td>
+          <td class="p-5 font-primary italic text-dark/70">
+            {bestFor[index] || '—'}
+          </td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>
