@@ -1,0 +1,41 @@
+---
+interface Props {
+  title: string;
+  image: {
+    src: string;
+    alt: string;
+  };
+  steps: {
+    number: number;
+    instruction: string;
+  }[];
+}
+
+const { title, image, steps } = Astro.props;
+---
+
+<div class="step-group mb-12">
+  <h3 class="text-2xl font-bold mb-6 text-dark font-display">{title}</h3>
+  
+  <figure class="mb-8 rounded-xl overflow-hidden border border-border shadow-sm">
+    <img 
+      src={image.src} 
+      alt={image.alt} 
+      loading="lazy" 
+      class="w-full h-auto object-cover"
+    />
+  </figure>
+
+  <ol class="space-y-6 list-none pl-0">
+    {steps.map((step) => (
+      <li class="flex gap-4">
+        <span class="flex-shrink-0 flex items-center justify-center w-8 h-8 rounded-full bg-primary/10 text-primary font-bold text-sm">
+          {step.number}
+        </span>
+        <div class="prose prose-sm md:prose-base max-w-none text-text">
+          <p>{step.instruction}</p>
+        </div>
+      </li>
+    ))}
+  </ol>
+</div>

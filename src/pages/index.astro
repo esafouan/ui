@@ -1,32 +1,30 @@
 ---
 import Base from "@/layouts/Base.astro";
+import config from "@/config/config.json";
 import { getCollection } from 'astro:content';
 import NewsletterCard from "@/components/NewsletterCard.astro";
 import AboutSection from "@/components/AboutSection.astro";
+import { getCategoryUrl } from "@/lib/utils/categoryMap";
 
-const allRoundups = await getCollection('roundups');
-const allArticles = await getCollection('patternArticles');
-const allPatterns = [...allRoundups, ...(allArticles || [])].sort(
-  (a, b) => new Date(b.data.lastReviewed).getTime() - new Date(a.data.lastReviewed).getTime()
-);
+const allPatterns = await getCollection('patterns');
 
 const latestPatterns = allPatterns.slice(0, 5);
 const heroPost = latestPatterns[0];
 const miniPosts = latestPatterns.slice(1, 5);
 
-const blankets = allRoundups.filter(r => r.data.cluster && r.data.cluster.includes('blanket')).slice(0, 4);
-const clothes = allRoundups.filter(r => r.data.cluster && r.data.cluster.includes('clothes')).slice(0, 4);
-const shoes = allRoundups.filter(r => r.data.cluster && r.data.cluster.includes('shoes')).slice(0, 4);
-const hats = allRoundups.filter(r => r.data.cluster && r.data.cluster.includes('hat')).slice(0, 4);
+const blankets = allPatterns.filter(p => p.data.category === 'Baby Blankets').slice(0, 4);
+const clothes = allPatterns.filter(p => p.data.category === 'Baby Clothes').slice(0, 4);
+const shoes = allPatterns.filter(p => p.data.category === 'Baby Shoes').slice(0, 4);
+const hats = allPatterns.filter(p => p.data.category === 'Baby Hats').slice(0, 4);
 
 const schema = {
   "@context": "https://schema.org",
   "@type": "WebSite",
-  "name": "Crochet Corner",
-  "url": "https://bookworm-light-astro.vercel.app/",
+  "name": config.site.title,
+  "url": config.site.base_url,
   "publisher": {
     "@type": "Organization",
-    "name": "Crochet Corner"
+    "name": config.site.title
   }
 };
 ---
@@ -53,9 +51,9 @@ const schema = {
         Discover expertly curated free baby blanket crochet patterns, adorable clothes, and easy step-by-step guides.
       </p>
       
-      <form class="max-w-2xl mx-auto relative group">
+      <form action="/search" method="get" class="max-w-2xl mx-auto relative group">
         <div class="absolute inset-0 bg-gradient-to-r from-primary/20 to-secondary/20 rounded-full blur-xl opacity-50 group-hover:opacity-100 transition-opacity duration-500"></div>
-        <input type="text" placeholder="Search for blankets, booties, hats..." class="w-full relative border border-border/60 rounded-full pl-8 pr-32 py-5 text-lg font-primary text-dark placeholder:text-text/50 focus:outline-none focus:border-primary focus:ring-4 focus:ring-primary/10 transition-all bg-white shadow-xl shadow-border/10" />
+        <input type="text" name="q" placeholder="Search for blankets, booties, hats..." class="w-full relative border border-border/60 rounded-full pl-8 pr-32 py-5 text-lg font-primary text-dark placeholder:text-text/50 focus:outline-none focus:border-primary focus:ring-4 focus:ring-primary/10 transition-all bg-white shadow-xl shadow-border/10" />
         <button type="submit" class="absolute right-2.5 top-1/2 -translate-y-1/2 bg-primary text-white font-bold rounded-full px-8 py-3.5 hover:bg-primary-dark transition-colors shadow-md text-lg">Search</button>
       </form>
     </section>
@@ -99,12 +97,12 @@ const schema = {
       
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
         {heroPost ? (
-        <a href={`/${heroPost.collection === 'patternArticles' ? 'pattern-articles' : heroPost.collection}/${heroPost.id}`} class="block group relative overflow-hidden rounded-xl border border-border focus:ring-2 focus:ring-primary outline-none">
-            <div class="aspect-[4/5] bg-white w-full relative">
-               <div class="absolute inset-0 flex items-center justify-center text-text/50 font-mono">[Image Area 4:5]</div>
+        <a href={`${getCategoryUrl(heroPost.data.category)}/${heroPost.data.slug}`} class="block group relative overflow-hidden rounded-xl border border-border focus:ring-2 focus:ring-primary outline-none">
+            <div class="aspect-[4/5] bg-white w-full relative overflow-hidden">
+               <img src={heroPost.data.featuredImage?.src || "/images/image-placeholder.png"} alt={heroPost.data.title} class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition duration-700" />
             </div>
             <div class="absolute bottom-0 left-0 right-0 p-6 bg-gradient-to-t from-dark/90 to-transparent pt-12">
-              <span class="inline-block bg-dark text-secondary px-3 py-1 rounded-full text-xs font-bold font-mono mb-3">{heroPost.data.cluster || 'Pattern'}</span>
+              <span class="inline-block bg-dark text-secondary px-3 py-1 rounded-full text-xs font-bold font-mono mb-3">{heroPost.data.category}</span>
               <h3 class="font-display text-2xl font-bold text-white group-hover:text-secondary transition">{heroPost.data.title}</h3>
             </div>
           </a>
@@ -114,10 +112,12 @@ const schema = {
         
         <div class="grid grid-cols-2 gap-4">
           {miniPosts.map(post => (
-            <a href={`/${post.collection === 'patternArticles' ? 'pattern-articles' : post.collection}/${post.id}`} class="block group relative overflow-hidden rounded-xl border border-border aspect-square focus:ring-2 focus:ring-primary outline-none">
-              <div class="absolute inset-0 bg-white flex items-center justify-center text-text/50 font-mono text-xs">[Image]</div>
+            <a href={`${getCategoryUrl(post.data.category)}/${post.data.slug}`} class="block group relative overflow-hidden rounded-xl border border-border aspect-square focus:ring-2 focus:ring-primary outline-none">
+              <div class="absolute inset-0 bg-white overflow-hidden">
+                <img src={post.data.featuredImage?.src || "/images/image-placeholder.png"} alt={post.data.title} class="w-full h-full object-cover group-hover:scale-110 transition duration-500" />
+              </div>
               <div class="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-dark/90 to-transparent pt-12">
-                <span class="inline-block bg-dark text-secondary px-2 py-0.5 rounded-full text-[10px] font-bold font-mono mb-2">{post.data.cluster || 'Pattern'}</span>
+                <span class="inline-block bg-dark text-secondary px-2 py-0.5 rounded-full text-[10px] font-bold font-mono mb-2">{post.data.category}</span>
                 <h3 class="font-display text-base font-bold text-white group-hover:text-secondary leading-tight transition">{post.data.title}</h3>
               </div>
             </a>
@@ -144,9 +144,9 @@ const schema = {
       </div>
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
         {blankets.map(post => (
-          <a href={`/${post.collection === 'patternArticles' ? 'pattern-articles' : post.collection}/${post.id}`} class="block border border-border rounded-lg overflow-hidden group focus:ring-2 focus:ring-primary outline-none hover:shadow-md transition">
+          <a href={`${getCategoryUrl(post.data.category)}/${post.data.slug}`} class="block border border-border rounded-lg overflow-hidden group focus:ring-2 focus:ring-primary outline-none hover:shadow-md transition">
             <div class="aspect-square bg-light flex items-center justify-center text-text/50 font-mono text-xs overflow-hidden">
-              <img src={post.data.image || "/images/image-placeholder.png"} alt={post.data.title} class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+              <img src={post.data.featuredImage?.src || "/images/image-placeholder.png"} alt={post.data.title} class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
             </div>
             <div class="p-4 bg-white border-t border-border">
               <h3 class="font-display font-bold text-lg text-dark group-hover:text-primary transition line-clamp-2">{post.data.title}</h3>
@@ -176,9 +176,9 @@ const schema = {
       </div>
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
         {clothes.map(post => (
-          <a href={`/${post.collection === 'patternArticles' ? 'pattern-articles' : post.collection}/${post.id}`} class="block border border-border rounded-lg overflow-hidden group focus:ring-2 focus:ring-primary outline-none hover:shadow-md transition">
+          <a href={`${getCategoryUrl(post.data.category)}/${post.data.slug}`} class="block border border-border rounded-lg overflow-hidden group focus:ring-2 focus:ring-primary outline-none hover:shadow-md transition">
             <div class="aspect-square bg-light flex items-center justify-center text-text/50 font-mono text-xs overflow-hidden">
-              <img src={post.data.image || "/images/image-placeholder.png"} alt={post.data.title} class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+              <img src={post.data.featuredImage?.src || "/images/image-placeholder.png"} alt={post.data.title} class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
             </div>
             <div class="p-4 bg-white border-t border-border">
               <h3 class="font-display font-bold text-lg text-dark group-hover:text-primary transition line-clamp-2">{post.data.title}</h3>
@@ -212,9 +212,9 @@ const schema = {
       </div>
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
         {shoes.map(post => (
-          <a href={`/${post.collection === 'patternArticles' ? 'pattern-articles' : post.collection}/${post.id}`} class="block border border-border rounded-lg overflow-hidden group focus:ring-2 focus:ring-primary outline-none hover:shadow-md transition">
+          <a href={`${getCategoryUrl(post.data.category)}/${post.data.slug}`} class="block border border-border rounded-lg overflow-hidden group focus:ring-2 focus:ring-primary outline-none hover:shadow-md transition">
             <div class="aspect-square bg-light flex items-center justify-center text-text/50 font-mono text-xs overflow-hidden">
-              <img src={post.data.image || "/images/image-placeholder.png"} alt={post.data.title} class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+              <img src={post.data.featuredImage?.src || "/images/image-placeholder.png"} alt={post.data.title} class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
             </div>
             <div class="p-4 bg-white border-t border-border">
               <h3 class="font-display font-bold text-lg text-dark group-hover:text-primary transition line-clamp-2">{post.data.title}</h3>
@@ -244,9 +244,9 @@ const schema = {
       </div>
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
         {hats.map(post => (
-          <a href={`/${post.collection === 'patternArticles' ? 'pattern-articles' : post.collection}/${post.id}`} class="block border border-border rounded-lg overflow-hidden group focus:ring-2 focus:ring-primary outline-none hover:shadow-md transition">
+          <a href={`${getCategoryUrl(post.data.category)}/${post.data.slug}`} class="block border border-border rounded-lg overflow-hidden group focus:ring-2 focus:ring-primary outline-none hover:shadow-md transition">
             <div class="aspect-square bg-light flex items-center justify-center text-text/50 font-mono text-xs overflow-hidden">
-              <img src={post.data.image || "/images/image-placeholder.png"} alt={post.data.title} class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+              <img src={post.data.featuredImage?.src || "/images/image-placeholder.png"} alt={post.data.title} class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
             </div>
             <div class="p-4 bg-white border-t border-border">
               <h3 class="font-display font-bold text-lg text-dark group-hover:text-primary transition line-clamp-2">{post.data.title}</h3>
@@ -281,9 +281,11 @@ const schema = {
         <h2 class="font-display text-3xl md:text-4xl font-bold text-dark m-0">Best Free Pattern Collections</h2>
       </div>
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        {allRoundups.slice(0, 4).map(post => (
-          <a href={`/roundups/${post.id}`} class="flex bg-white rounded-lg overflow-hidden border border-border group hover:border-primary focus:ring-2 focus:ring-primary outline-none transition items-center">
-            <div class="w-32 h-full shrink-0 bg-light flex items-center justify-center text-text/50 font-mono text-xs min-h-[100px] border-r border-border">[Thumb]</div>
+        {allPatterns.slice(0, 4).map(post => (
+          <a href={`${getCategoryUrl(post.data.category)}/${post.data.slug}`} class="flex bg-white rounded-lg overflow-hidden border border-border group hover:border-primary focus:ring-2 focus:ring-primary outline-none transition items-center">
+            <div class="w-32 h-full shrink-0 bg-light relative min-h-[100px] border-r border-border overflow-hidden">
+              <img src={post.data.featuredImage?.src || "/images/image-placeholder.png"} alt={post.data.title} class="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition duration-500" />
+            </div>
             <div class="p-6">
               <h3 class="font-display font-bold text-lg text-dark group-hover:text-primary transition">{post.data.title}</h3>
             </div>

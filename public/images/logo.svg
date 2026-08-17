@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 250 42" width="100%" height="100%">
+  <defs>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;800&amp;display=swap');
+      .brand-text {
+        font-family: 'Outfit', -apple-system, sans-serif;
+      }
+      .brand-dark {
+        fill: #2B3A41;
+        font-weight: 800;
+      }
+      .brand-accent {
+        fill: #E27F99;
+        font-weight: 300;
+      }
+      .hook {
+        fill: #2B3A41;
+      }
+      .yarn {
+        fill: none;
+        stroke: #E27F99;
+        stroke-linecap: round;
+      }
+    </style>
+  </defs>
+
+  <!-- Elegant minimalist yarn & hook icon -->
+  <g transform="translate(4, 2) scale(0.8)">
+    <!-- Ball of Yarn -->
+    <circle cx="24" cy="24" r="18" class="yarn" stroke-width="2.5" />
+    <path d="M12,12 Q24,2 36,12" class="yarn" stroke-width="2" />
+    <path d="M8,24 Q24,12 40,24" class="yarn" stroke-width="2" />
+    <path d="M12,36 Q24,46 36,36" class="yarn" stroke-width="2" />
+    
+    <!-- Diagonal Crochet Hook -->
+    <path d="M6,42 L40,8 L44,12 L10,46 Z" class="hook" />
+    <!-- Hook curve at top -->
+    <path d="M40,8 C42,4 46,6 44,12" class="hook" />
+  </g>
+
+  <!-- Typography -->
+  <text x="54" y="32" class="brand-text brand-dark" font-size="28" letter-spacing="-0.5">Yarn</text>
+  <text x="117" y="32" class="brand-text brand-accent" font-size="28" letter-spacing="-0.5">Ideas</text>
+</svg>

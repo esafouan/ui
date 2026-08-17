@@ -1,0 +1,17 @@
+diff --git a/dist/cli/dev/index.js b/dist/cli/dev/index.js
+index e18921e9fcd14b8e01791b78ccc9b8a143825c03..74a7966230bea892287dda880f11b3cb3a6aadfb 100644
+--- a/dist/cli/dev/index.js
++++ b/dist/cli/dev/index.js
+@@ -95,10 +95,10 @@ Run \`astro dev --help\` to see available commands.`
+   }
+   const inlineConfig = flagsToAstroInlineConfig(flags);
+   const server = await devServer(inlineConfig);
+-  const serverUrl = new URL(server.resolvedUrls.local[0]).origin;
++  const serverUrl = server.resolvedUrls.local[0] ? new URL(server.resolvedUrls.local[0]).origin : "http://localhost:4321";
+   writeLockFile(root, {
+     pid: process.pid,
+-    port: server.address.port,
++    port: server.address?.port ?? 4321,
+     url: serverUrl,
+     urls: server.resolvedUrls,
+     background: !!process.env.ASTRO_DEV_BACKGROUND,

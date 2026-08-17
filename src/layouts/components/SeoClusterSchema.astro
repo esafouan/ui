@@ -1,4 +1,6 @@
 ---
+import { getCategoryUrl } from "@/lib/utils/categoryMap";
+import config from "@/config/config.json";
 interface Props {
   title: string;
   description: string;
@@ -20,7 +22,7 @@ const collectionSchema = {
   "url": currentUrl,
   "publisher": {
     "@type": "Organization",
-    "name": "Crochet Corner",
+    "name": config.site.title,
     "logo": {
       "@type": "ImageObject",
       "url": new URL("/images/logo.png", siteUrl).href
@@ -53,11 +55,12 @@ const itemListSchema = {
   "@context": "https://schema.org",
   "@type": "ItemList",
   "itemListElement": items.map((item, index) => {
-    const collectionPath = item.collection === 'patternArticles' ? 'pattern-articles' : item.collection;
+    const cleanSlug = item.data.slug || item.id.split('/').pop()?.replace('.mdx', '');
+    const categoryPath = getCategoryUrl(item.data.category);
     return {
       "@type": "ListItem",
       "position": index + 1,
-      "url": new URL(`/${collectionPath}/${item.id}`, siteUrl).href,
+      "url": new URL(`${categoryPath}/${cleanSlug}`, siteUrl).href,
       "name": item.data.title
     };
   })

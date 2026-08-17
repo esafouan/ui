@@ -1,0 +1,206 @@
+---
+import Base from "@/layouts/Base.astro";
+import Breadcrumb from "@/layouts/components/Breadcrumb.astro";
+import SidebarAuthor from "@/layouts/components/SidebarAuthor.astro";
+import SidebarNewsletter from "@/layouts/components/SidebarNewsletter.astro";
+import SidebarPopularPatterns from "@/layouts/components/SidebarPopularPatterns.astro";
+
+import { getCategoryUrl } from '@/lib/utils/categoryMap';
+import StepGroup from "@/components/patterns/StepGroup.astro";
+import PinterestPins from "@/components/patterns/PinterestPins.astro";
+import ArticleSchema from "@/components/seo/ArticleSchema.astro";
+import BreadcrumbSchema from "@/components/seo/BreadcrumbSchema.astro";
+
+const { item } = Astro.props;
+const { 
+  title, description, category, difficulty, 
+  author, publishedAt, ageRange, finishedSize, 
+  yarn, hook, additionalMaterials, gauge, abbreviations, specialStitches, 
+  featuredImage, middleImage, stepGroups, tips, notes, faq, pinterestPins,
+  seo
+} = item.data;
+
+const authorId = author?.name ? author.name.toLowerCase().replace(/\s+/g, '-') : "admin";
+const categoryUrl = getCategoryUrl(category) || `/crochet-${category.toLowerCase().replace(' ', '-')}`;
+
+const breadcrumbsData = [
+  { name: "Home", item: "/" },
+  { name: category, item: categoryUrl },
+  { name: title, item: Astro.url.pathname }
+];
+---
+<Base 
+  title={seo?.metaTitle || title} 
+  meta_title={seo?.metaTitle || title} 
+  description={seo?.metaDescription || description} 
+  image={featuredImage?.src}
+>
+  <ArticleSchema frontmatter={item} url={Astro.url} slot="head" />
+  <BreadcrumbSchema breadcrumbs={breadcrumbsData} slot="head" />
+
+  <article class="w-full bg-white">
+    <div class="w-full bg-primary/5 pt-10 pb-12 mb-12 border-b border-border/50">
+      <div class="w-[90%] lg:w-[70%] max-w-none mx-auto">
+        <Breadcrumb 
+          collectionTitle={category} 
+          collectionUrl={categoryUrl}
+          articleTitle={title}
+        />
+        
+        <h1 class="text-4xl md:text-5xl font-display font-bold text-dark mt-6 mb-6 leading-tight">{title}</h1>
+        <p class="text-xl text-text/80 leading-relaxed max-w-3xl mb-8">{description}</p>
+        
+        <div class="flex items-center gap-4 text-sm text-text/60">
+          <span class="font-medium text-primary">{author?.name}</span>
+          <span>•</span>
+          <span>{new Date(publishedAt).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="w-[90%] lg:w-[70%] max-w-none mx-auto mb-16">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 md:gap-12 items-start">
+        <div class="lg:col-span-8">
+          
+          {featuredImage && (
+            <figure class="mb-12 rounded-2xl overflow-hidden shadow-lg border border-border">
+              <img src={featuredImage.src} alt={featuredImage.alt} class="w-full h-auto object-cover" width={featuredImage.width} height={featuredImage.height} />
+            </figure>
+          )}
+          
+          <div class="bg-light rounded-2xl p-6 md:p-8 mb-12 grid grid-cols-2 md:grid-cols-4 gap-6 border border-border">
+             <div><span class="block text-sm text-text/60 mb-1">Difficulty</span><strong class="text-dark">{difficulty}</strong></div>
+             {yarn && <div><span class="block text-sm text-text/60 mb-1">Yarn Weight</span><strong class="text-dark">{yarn.weight}</strong></div>}
+             {hook && <div><span class="block text-sm text-text/60 mb-1">Hook</span><strong class="text-dark">{hook.size}</strong></div>}
+             {ageRange && <div><span class="block text-sm text-text/60 mb-1">Age Range</span><strong class="text-dark">{ageRange}</strong></div>}
+             {finishedSize && <div class="col-span-2 md:col-span-4 border-t border-border pt-4 mt-2"><span class="block text-sm text-text/60 mb-1">Finished Size</span><strong class="text-dark">{finishedSize}</strong></div>}
+          </div>
+
+          <div class="prose max-w-none mb-12 prose-headings:font-display prose-headings:font-bold prose-a:text-primary hover:prose-a:text-primary-dark">
+             <slot />
+          </div>
+
+          <!-- Materials Section -->
+          <h2 class="text-3xl font-display font-bold mb-6 text-dark border-b border-border pb-4">Materials</h2>
+          <div class="bg-primary/5 rounded-xl p-8 mb-12 border border-primary/10">
+            <h3 class="text-xl font-bold mb-4 text-dark">Yarn Information</h3>
+            <ul class="list-disc pl-5 mb-8 space-y-2 text-text/90">
+              {yarn?.name && <li><strong>Name:</strong> {yarn.name}</li>}
+              <li><strong>Weight:</strong> {yarn.weight}</li>
+              {yarn?.amount && <li><strong>Amount:</strong> {yarn.amount}</li>}
+              {yarn?.colors && <li><strong>Colors:</strong> {yarn.colors.join(', ')}</li>}
+            </ul>
+
+            <h3 class="text-xl font-bold mb-4 text-dark">Hook</h3>
+            <p class="mb-8 text-text/90">{hook?.size} {hook?.type ? `(${hook.type})` : ''}</p>
+
+            {additionalMaterials?.length > 0 && (
+              <>
+                <h3 class="text-xl font-bold mb-4 text-dark">Additional Materials</h3>
+                <ul class="list-disc pl-5 space-y-2 text-text/90">
+                  {additionalMaterials.map((m: string) => <li>{m}</li>)}
+                </ul>
+              </>
+            )}
+          </div>
+
+          <!-- Technical Information -->
+          {(gauge || abbreviations?.length > 0 || specialStitches?.length > 0) && (
+            <div class="mb-12">
+              {gauge && (
+                <>
+                  <h2 class="text-3xl font-display font-bold mb-4 text-dark">Gauge</h2>
+                  <p class="mb-8 bg-light p-6 rounded-xl border border-border text-text/90">{gauge}</p>
+                </>
+              )}
+
+              {abbreviations?.length > 0 && (
+                <>
+                  <h2 class="text-3xl font-display font-bold mb-4 text-dark">Abbreviations</h2>
+                  <ul class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-8 bg-light p-6 rounded-xl border border-border text-text/90">
+                    {abbreviations.map((a: any) => <li><strong>{a.abbreviation}:</strong> {a.meaning}</li>)}
+                  </ul>
+                </>
+              )}
+
+              {specialStitches?.length > 0 && (
+                <>
+                  <h2 class="text-3xl font-display font-bold mb-4 text-dark">Special Stitches</h2>
+                  <div class="space-y-4 mb-8">
+                    {specialStitches.map((s: any) => (
+                      <div class="bg-light p-6 rounded-xl border border-border">
+                        <h4 class="font-bold text-lg text-dark mb-2">{s.name} {s.abbreviation ? `(${s.abbreviation})` : ''}</h4>
+                        <p class="text-text/90 leading-relaxed">{s.instructions}</p>
+                      </div>
+                    ))}
+                  </div>
+                </>
+              )}
+            </div>
+          )}
+
+          {middleImage && (
+            <figure class="mb-12 rounded-2xl overflow-hidden shadow-md border border-border">
+              <img src={middleImage.src} alt={middleImage.alt} class="w-full h-auto object-cover" width={middleImage.width} height={middleImage.height} />
+            </figure>
+          )}
+
+          <h2 class="text-3xl font-display font-bold mb-8 text-dark border-b border-border pb-4">How to Crochet {title}</h2>
+          
+          {stepGroups?.map((group: any) => (
+            <StepGroup title={group.title} image={group.image} steps={group.steps} />
+          ))}
+
+          {tips?.length > 0 && (
+            <div class="mb-12 bg-yellow-50 p-8 rounded-2xl border border-yellow-200">
+              <h2 class="text-2xl font-display font-bold mb-4 text-yellow-800 flex items-center gap-2">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                Helpful Tips
+              </h2>
+              <ul class="list-disc pl-5 space-y-2 text-yellow-900/80">
+                {tips.map((tip: string) => <li>{tip}</li>)}
+              </ul>
+            </div>
+          )}
+
+          {notes?.length > 0 && (
+            <div class="mb-12 bg-light p-8 rounded-2xl border border-border">
+              <h2 class="text-2xl font-display font-bold mb-4 text-dark flex items-center gap-2">
+                <svg class="w-6 h-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path></svg>
+                Notes
+              </h2>
+              <ul class="list-disc pl-5 space-y-2 text-text/90">
+                {notes.map((note: string) => <li>{note}</li>)}
+              </ul>
+            </div>
+          )}
+
+          {faq?.length > 0 && (
+            <div class="mb-16">
+              <h2 class="text-3xl font-display font-bold mb-8 text-dark border-b border-border pb-4">Frequently Asked Questions</h2>
+              <div class="space-y-4">
+                {faq.map((f: any) => (
+                  <div class="border border-border rounded-xl p-6 bg-white hover:border-primary/30 transition-colors">
+                    <h3 class="text-xl font-bold mb-3 text-dark">{f.question}</h3>
+                    <p class="text-text/80 leading-relaxed">{f.answer}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {pinterestPins?.length === 2 && (
+            <PinterestPins pins={pinterestPins} />
+          )}
+
+        </div>
+        
+        <aside class="lg:col-span-4 space-y-10 hidden lg:block sticky top-8">
+          <SidebarAuthor authorId={authorId} />
+          <SidebarNewsletter />
+          <SidebarPopularPatterns currentPatternId={item.id} category={category} />
+        </aside>
+      </div>
+    </div>
+  </article>
+</Base>

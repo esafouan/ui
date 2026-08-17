@@ -2,13 +2,14 @@
 import SearchBar from "@/helpers/SearchBar";
 import Base from "@/layouts/Base.astro";
 import { getSinglePage } from "@/lib/contentParser.astro";
+import { getCategoryUrl } from "@/lib/utils/categoryMap";
 
-// Retrieve all articles
-const posts = await getSinglePage("posts");
+// Retrieve all patterns
+const posts = await getSinglePage("patterns");
 
 // List of items to search in
 const searchList = posts.map((item) => ({
-  slug: `blog/${item.id}`,
+  slug: `${getCategoryUrl(item.data.category)}/${item.data.slug}`,
   data: item.data,
   content: item.body,
 }));

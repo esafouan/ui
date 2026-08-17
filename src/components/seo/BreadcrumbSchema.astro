@@ -1,0 +1,17 @@
+---
+const { breadcrumbs } = Astro.props;
+// breadcrumbs is an array of { name: string, item: string (url) }
+
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": breadcrumbs.map((crumb: any, index: number) => ({
+    "@type": "ListItem",
+    "position": index + 1,
+    "name": crumb.name,
+    "item": new URL(crumb.item, Astro.site).href
+  }))
+};
+---
+
+<script is:inline type="application/ld+json" set:html={JSON.stringify(schema)} />

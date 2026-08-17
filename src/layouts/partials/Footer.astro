@@ -1,22 +1,23 @@
 ---
 import Logo from "@/components/Logo.astro";
+import menu from "@/config/menu.json";
+import social from "@/config/social.json";
+import config from "@/config/config.json";
+import Social from "@/components/Social.astro";
 ---
 
 <footer class="w-full bg-white flex flex-col font-primary">
   {/* CTA Bar */}
   <div class="w-full bg-white py-8 px-4 md:px-8 border-y border-border relative overflow-hidden">
     <div class="container mx-auto flex flex-col md:flex-row items-center justify-between gap-6 relative z-10">
-      <h2 class="font-display text-2xl md:text-3xl font-bold text-dark text-center md:text-left flex items-center gap-4">
+      <h2 class="font-display text-2xl md:text-3xl font-medium text-dark text-center md:text-left flex items-center gap-4">
         Let's Make Your Best Crochet Yet
       </h2>
-      <button onclick="window.openNewsletterModal()" class="bg-honey text-dark px-10 py-3 rounded font-display italic text-2xl hover:bg-honey-dark transition-colors shadow-sm">
+      <button onclick="window.openNewsletterModal()" class="bg-primary text-white px-8 py-3 rounded-sm font-primary font-medium text-lg hover:bg-primary-dark transition-colors">
         Sign Up
       </button>
     </div>
-    {/* Decorative background element */}
-    <div class="absolute -top-12 left-1/2 opacity-10 transform -translate-x-1/2 rotate-12">
-      <svg class="w-48 h-48 text-border" fill="currentColor" viewBox="0 0 24 24"><path d="M12,2C6.48,2 2,6.48 2,12C2,17.52 6.48,22 12,22C17.52,22 22,17.52 22,12C22,6.48 17.52,2 12,2M12,4C16.42,4 20,7.58 20,12C20,16.42 16.42,20 12,20C7.58,20 4,16.42 4,12C4,7.58 7.58,4 12,4M11,19.93C7.06,19.43 4,16.05 4,12C4,11.83 4,11.67 4.04,11.5L9,15.11V18L11,19.93M13,19.93L15,18V15.11L19.96,11.5C20,11.67 20,11.83 20,12C20,16.05 16.94,19.43 13,19.93M5.14,9.5L10,13.06V8.5L5.14,5C4.38,6.26 4,7.76 4,9.33C4,9.38 4,9.44 4,9.5M14,13.06L18.86,9.5C18.86,9.44 18.86,9.38 18.86,9.33C18.86,7.76 18.48,6.26 17.72,5L14,8.5V13.06M12,5V9L15,11.19L18.5,8.65C17.22,6.31 14.82,4.64 12,4.19C9.18,4.64 6.78,6.31 5.5,8.65L9,11.19L12,9Z"/></svg>
-    </div>
+    {/* Decorative background element removed for clean look */}
   </div>
 
   {/* Main Footer Links */}
@@ -25,42 +26,30 @@ import Logo from "@/components/Logo.astro";
       
       {/* Column 1: Connect */}
       <div class="flex flex-col items-center">
-        <h3 class="font-display italic text-3xl text-primary mb-6 tracking-wide">Let's Connect</h3>
-        <div class="flex items-center gap-3 mb-6">
-          <a href="javascript:void(0)" class="w-10 h-10 rounded-full bg-border flex items-center justify-center text-white hover:opacity-80 transition-opacity shadow-sm" aria-label="Facebook">
-            <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M22.675 0h-21.35c-.732 0-1.325.593-1.325 1.325v21.351c0 .731.593 1.324 1.325 1.324h11.495v-9.294h-3.128v-3.622h3.128v-2.671c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.312h3.587l-.467 3.622h-3.12v9.293h6.116c.73 0 1.323-.593 1.323-1.325v-21.35c0-.732-.593-1.325-1.325-1.325z"/></svg>
-          </a>
-          <a href="javascript:void(0)" class="w-10 h-10 rounded-full bg-primary flex items-center justify-center text-white hover:opacity-80 transition-opacity shadow-sm" aria-label="Pinterest">
-            <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12.017 0c-6.627 0-12 5.373-12 12 0 5.084 3.163 9.426 7.627 11.174-.105-.949-.2-2.406.042-3.439.219-.937 1.406-5.957 1.406-5.957s-.359-.72-.359-1.781c0-1.663.967-2.911 2.168-2.911 1.024 0 1.518.769 1.518 1.688 0 1.029-.653 2.567-.992 3.992-.285 1.193.6 2.165 1.775 2.165 2.128 0 3.768-2.245 3.768-5.487 0-2.861-2.063-4.869-5.008-4.869-3.41 0-5.409 2.562-5.409 5.199 0 1.033.394 2.143.889 2.741.099.12.112.225.085.345-.09.375-.293 1.199-.334 1.363-.053.225-.172.271-.401.165-1.495-.69-2.433-2.878-2.433-4.646 0-3.776 2.748-7.252 7.951-7.252 4.168 0 7.41 2.967 7.41 6.923 0 4.135-2.607 7.462-6.233 7.462-1.214 0-2.354-.629-2.758-1.379l-.749 2.848c-.269 1.045-1.004 2.352-1.498 3.146 1.123.345 2.306.535 3.55.535 6.627 0 12-5.373 12-12 0-6.627-5.373-12-12-12z"/></svg>
-          </a>
-          <a href="javascript:void(0)" class="w-10 h-10 rounded-full bg-[#B388EB] flex items-center justify-center text-white hover:opacity-80 transition-opacity shadow-sm" aria-label="Instagram">
-            <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
-          </a>
-          <a href="javascript:void(0)" class="w-10 h-10 rounded-full bg-secondary flex items-center justify-center text-white hover:opacity-80 transition-opacity shadow-sm" aria-label="Reddit">
-            <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0zm5.01 4.744c.688 0 1.25.561 1.25 1.249a1.25 1.25 0 0 1-2.498.056l-2.597-.547-.8 3.747c1.824.07 3.48.632 4.674 1.488.308-.309.73-.491 1.207-.491.968 0 1.754.786 1.754 1.754 0 .716-.435 1.333-1.01 1.614a3.111 3.111 0 0 1 .042.52c0 2.694-3.13 4.87-7.004 4.87-3.874 0-7.004-2.176-7.004-4.87 0-.183.015-.366.043-.534A1.748 1.748 0 0 1 4.028 12c0-.968.786-1.754 1.754-1.754.463 0 .898.196 1.207.508 1.207-.855 2.868-1.415 4.674-1.486l.894-4.181a.342.342 0 0 1 .14-.236.342.342 0 0 1 .271-.05l3.021.637a1.25 1.25 0 0 1 1.021-.694zM9.256 13.594c0-.771-.624-1.396-1.395-1.396-.771 0-1.396.625-1.396 1.396 0 .771.625 1.396 1.396 1.396.771 0 1.395-.625 1.395-1.396zm7.986-1.396c-.771 0-1.396.625-1.396 1.396 0 .771.625 1.396 1.396 1.396.771 0 1.396-.625 1.396-1.396 0-.771-.625-1.396-1.396-1.396zm-3.327 4.148c-1.369.001-2.738-.202-3.782-.606-.214-.083-.321-.324-.238-.538.083-.214.324-.321.538-.238.868.337 2.02.506 3.255.506h.454c1.235-.001 2.387-.17 3.255-.506.214-.083.455.024.538.238.083.214-.024.455-.238.538-1.044.404-2.413.606-3.782.606z"/></svg>
-          </a>
+        <h3 class="font-display text-2xl text-dark mb-6">Let's Connect</h3>
+        <div class="flex items-center gap-3 mb-6 footer-socials">
+          <Social source={social.main} className="flex gap-3" />
         </div>
-        <a href="mailto:contact@crochetcorner.com" class="flex items-center gap-2 text-dark font-bold font-mono text-[11px] hover:text-primary transition-colors border-b border-transparent hover:border-primary">
+        <a href={`mailto:${config.contactinfo.email}`} class="flex items-center gap-2 text-dark font-medium text-sm hover:text-primary transition-colors border-b border-transparent hover:border-primary">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
-          contact@crochetcorner.com
+          {config.contactinfo.email}
         </a>
       </div>
 
       {/* Column 2: Logo */}
       <div class="flex items-center justify-center">
-        <div class="transform scale-[1.3] md:scale-150 relative -mt-4">
+        <div class="transform scale-100">
           <Logo />
         </div>
       </div>
 
       {/* Column 3: Navigate */}
       <div class="flex flex-col items-center">
-        <h3 class="font-display italic text-3xl text-primary mb-6 tracking-wide">Navigate</h3>
-        <nav class="flex flex-col gap-3 text-text/80 font-mono text-xs">
-          <a href="/crochet-baby-blankets" class="hover:text-primary transition-colors">Blankets</a>
-          <a href="/crochet-baby-clothes" class="hover:text-primary transition-colors">Clothes</a>
-          <a href="/crochet-baby-shoes" class="hover:text-primary transition-colors">Shoes</a>
-          <a href="/crochet-baby-hats" class="hover:text-primary transition-colors">Hats</a>
+        <h3 class="font-display text-2xl text-dark mb-6">Navigate</h3>
+        <nav class="flex flex-col gap-3 text-text/80 font-primary font-medium text-base">
+          {menu.footer.map((item) => (
+            <a href={item.url} class="hover:text-primary transition-colors">{item.name}</a>
+          ))}
         </nav>
       </div>
 
@@ -71,12 +60,10 @@ import Logo from "@/components/Logo.astro";
   <div class="w-full bg-light py-5 px-4 md:px-8 border-t border-border relative">
     <div class="container mx-auto flex flex-col md:flex-row items-center justify-center text-[10px] md:text-xs text-text/70 gap-4 font-primary">
       <div class="flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
-        <span>© {new Date().getFullYear()} <strong class="text-primary">Crochet Corner</strong> All Rights Reserved.</span>
-        <a href="/privacy-policy" class="hover:text-primary transition-colors">Privacy Policy</a>
-        <a href="/terms" class="hover:text-primary transition-colors">Terms & condition</a>
-        <a href="/gdpr" class="hover:text-primary transition-colors">GDPR & CCPA</a>
-        <a href="/disclaimer" class="hover:text-primary transition-colors">Disclaimer</a>
-        <a href="/contact" class="hover:text-primary transition-colors">Contact us</a>
+        <span>{config.params.copyright} All Rights Reserved.</span>
+        {menu.legal.map((item) => (
+          <a href={item.url} class="hover:text-primary transition-colors">{item.name}</a>
+        ))}
         <button onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="font-bold text-dark hover:text-primary flex items-center gap-1 transition-colors">
           Back To Top
           <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 15l7-7 7 7"></path></svg>
@@ -84,4 +71,32 @@ import Logo from "@/components/Logo.astro";
       </div>
     </div>
   </div>
+
+  <style>
+    .footer-socials :global(li) {
+      display: inline-block;
+    }
+    .footer-socials :global(a) {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 2.5rem;
+      height: 2.5rem;
+      border-radius: 9999px;
+      background-color: #f7f7f7; /* bg-light */
+      border: 1px solid rgba(229, 231, 235, 0.5); /* border/50 */
+      color: #333333; /* text-dark */
+      transition: all 0.2s;
+    }
+    .footer-socials :global(a:hover) {
+      background-color: var(--theme-color, #707567); /* bg-primary */
+      color: white;
+      border-color: var(--theme-color, #707567);
+    }
+    .footer-socials :global(svg) {
+      width: 1rem;
+      height: 1rem;
+      fill: currentColor;
+    }
+  </style>
 </footer>

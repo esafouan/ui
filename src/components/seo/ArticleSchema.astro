@@ -1,0 +1,36 @@
+---
+import config from "@/config/config.json";
+const { frontmatter, url } = Astro.props;
+const { title, description, publishedAt, updatedAt, author, featuredImage, category } = frontmatter.data;
+
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": url.href
+  },
+  "headline": title,
+  "description": description,
+  "image": featuredImage ? new URL(featuredImage.src, Astro.site).href : "",
+  "author": {
+    "@type": "Person",
+    "name": author?.name || "Admin",
+    ...(author?.url && { "url": author.url })
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": config.site.title,
+    "logo": {
+      "@type": "ImageObject",
+      "url": new URL("/images/logo.png", Astro.site).href
+    }
+  },
+  "datePublished": publishedAt ? new Date(publishedAt).toISOString() : "",
+  ...(updatedAt && { "dateModified": new Date(updatedAt).toISOString() }),
+  "articleSection": category,
+  "inLanguage": frontmatter.data.language || "en-US"
+};
+---
+
+<script is:inline type="application/ld+json" set:html={JSON.stringify(schema)} />

@@ -1,12 +1,18 @@
 ---
 title: "Disclaimer"
 meta_title: "Site Disclaimer"
-description: "Disclaimer for Crochet Corner patterns and advice."
+description: "Disclaimer for YarnIdeas patterns and advice."
 draft: false
 ---
 
-#### General Disclaimer
+The information provided by YarnIdeas ("we," "us," or "our") on our website is for general informational and educational purposes only. All information on the Site is provided in good faith, however, we make no representation or warranty of any kind, express or implied, regarding the accuracy, adequacy, validity, reliability, availability, or completeness of any information on the Site.
 
-Lorem ipsum dolor sit amet, consectetur adipiscing elit. Purus, donec nunc eros, ullamcorper id feugiat quisque aliquam sagittis. Sem turpis sed viverra massa gravida pharetra. Non dui dolor potenti eu dignissim fusce. Ultrices amet, in curabitur a arcu a lectus morbi id. Iaculis erat sagittis in tortor cursus. Molestie urna eu tortor, erat scelerisque eget. Nunc hendrerit sed interdum lacus. Lorem quis viverra sed
+## Professional Disclaimer
 
-pretium, aliquam sit. Praesent elementum magna amet, tincidunt eros, nibh in leo. Malesuada purus, lacus, at aliquam suspendisse tempus. Quis tempus amet, velit nascetur sollicitudin. At sollicitudin eget amet in. Eu velit nascetur sollicitudin erhdfvssfvrgss eget viverra nec elementum. Lacus, facilisis tristique lectus in.
+The Site cannot and does not contain professional crafting or safety advice. The crochet patterns and tutorials are provided for general informational and educational purposes only and are not a substitute for professional advice.
+
+Particularly concerning baby items: Always supervise babies and young children when they are using, wearing, or playing with handcrafted items. Small parts (like buttons or loose yarn) can pose a choking hazard. We recommend adhering to all AAP and CPSC safety guidelines.
+
+## Affiliate Disclaimer
+
+The Site may contain links to affiliate websites, and we receive an affiliate commission for any purchases made by you on the affiliate website using such links.

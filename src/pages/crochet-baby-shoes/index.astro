@@ -5,13 +5,16 @@ import { getCollection } from 'astro:content';
 const title = "Crochet Baby Shoes & Booties";
 const description = "Keep tiny toes warm with our curated selection of free crochet baby shoe and bootie patterns, from classic Mary Janes to modern high-tops.";
 
-// Fetch roundups and pattern articles that belong to this cluster
-const roundups = await getCollection('roundups', ({ data }) => data.cluster?.includes('shoes') || data.cluster?.includes('booties'));
-const articles = await getCollection('patternArticles', ({ data }) => data.cluster?.includes('shoes') || data.cluster?.includes('booties'));
+// Fetch patterns that belong to this category
+const patterns = await getCollection('patterns', ({ data }) => data.category === 'Baby Shoes');
 
-// Combine and sort by last reviewed date
-const allItems = [...roundups, ...(articles || [])].sort(
-  (a, b) => new Date(b.data.lastReviewed).getTime() - new Date(a.data.lastReviewed).getTime()
+// Combine and sort
+const allItems = [...(patterns || [])].sort(
+  (a, b) => {
+    const aDate = a.data.updatedAt || a.data.publishedAt || new Date();
+    const bDate = b.data.updatedAt || b.data.publishedAt || new Date();
+    return new Date(bDate).getTime() - new Date(aDate).getTime();
+  }
 );
 ---
 <ClusterLayout 

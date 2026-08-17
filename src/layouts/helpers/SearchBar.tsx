@@ -31,10 +31,11 @@ export default function SearchBar({ searchList }: Props) {
   };
 
   const fuse = new Fuse(searchList, {
-    keys: ["data.title", "data.categories", "data.tags"],
+    keys: ["data.title"],
     includeMatches: true,
     minMatchCharLength: 2,
-    threshold: 0.5,
+    threshold: 0.2,
+    ignoreLocation: true,
   });
 
   useEffect(() => {
@@ -90,17 +91,16 @@ export default function SearchBar({ searchList }: Props) {
       <div className="row">
         {searchResults?.map(({ item }) => (
           <div key={item.slug} className={"col-12 mb-8 sm:col-6"}>
-            {item.data.image && (
+            {item.data.featuredImage?.src && (
               <a
-                href={`/${item.slug}`}
-                className="rounded-lg block hover:text-primary overflow-hidden group"
+                href={item.slug}
+                className="rounded-lg block hover:text-primary overflow-hidden group mb-4"
               >
                 <img
-                  className="group-hover:scale-[1.03] transition duration-300 w-full"
-                  src={item.data.image}
+                  className="group-hover:scale-[1.05] transition duration-300 w-full aspect-video object-cover"
+                  src={item.data.featuredImage.src}
                   alt={item.data.title}
-                  width={445}
-                  height={230}
+                  loading="lazy"
                 />
               </a>
             )}
@@ -108,31 +108,22 @@ export default function SearchBar({ searchList }: Props) {
             <ul className="mt-6 mb-4 flex flex-wrap items-center text-text">
               <li className="mr-5 flex items-center flex-wrap font-medium">
                 <BiCalendarEdit className="mr-1 h-5 w-5 text-gray-600" />
-                <>{dateFormat(item.data.date)}</>
+                <>{item.data.publishedAt ? dateFormat(item.data.publishedAt) : "Recently Added"}</>
               </li>
               <li className="mr-5 flex items-center flex-wrap">
                 <BiCategoryAlt className="mr-1 h-[18px] w-[18px] text-gray-600" />
-                <>
-                  <ul>
-                    {item.data.categories.map((category: string, i: number) => (
-                      <li key={i} className="inline-block">
-                        <a
-                          href={`/categories/${slugify(category)}`}
-                          className="mr-2 hover:text-primary font-medium"
-                        >
-                          {humanize(category)}
-                          {i !== item.data.categories.length - 1 && ","}
-                        </a>
-                      </li>
-                    ))}
-                  </ul>
-                </>
+                <a
+                  href={`/${slugify(item.data.category)}`}
+                  className="hover:text-primary font-medium"
+                >
+                  {humanize(item.data.category)}
+                </a>
               </li>
             </ul>
 
             <h3 className="mb-2">
               <a
-                href={`/${item.slug}`}
+                href={item.slug}
                 className="block hover:text-primary transition duration-300"
               >
                 {item.data.title}

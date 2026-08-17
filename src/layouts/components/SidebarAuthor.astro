@@ -1,0 +1,89 @@
+---
+import Social from "@/components/Social.astro";
+import social from "@/config/social.json";
+
+interface Props {
+  authorId: string;
+}
+
+const { authorId } = Astro.props;
+const formattedAuthorId = authorId ? authorId.toLowerCase().replace(/\s+/g, '-') : "admin";
+
+const authorsMap: Record<string, any> = {
+  amelia: {
+    title: "Amelia",
+    description: "Amelia is the one who started it all, a lifelong crocheter who learned at her grandmother’s kitchen table and never put the hook down.",
+    image: "/images/authors/chloe.png"
+  },
+  emma: {
+    title: "Emma",
+    description: "Emma is our bags-and-accessories enthusiast who believes you can never have too many handmade totes.",
+    image: "/images/authors/emma.png"
+  },
+  grace: {
+    title: "Grace",
+    description: "Grace is drawn to the cozy end of the craft—blankets, sweaters, and anything you can wrap up in on a slow morning.",
+    image: "/images/authors/mia.png"
+  },
+  sofia: {
+    title: "Sofia",
+    description: "Sofia keeps an eye on the trends, the seasonal makes, the statement tops, the patterns everyone’s about to fall in love with.",
+    image: "/images/authors/sarah.png"
+  },
+  admin: {
+    title: "YarnIdeas Team",
+    description: "We're a passionate team of crochet designers. From blankets to booties, we obsess over every stitch.",
+    image: "/images/logo.png"
+  }
+};
+
+const author = { data: authorsMap[formattedAuthorId] || authorsMap['admin'] };
+const authorName = author.data.title;
+author.data.social = social.main;
+---
+{author && (
+  <div class="bg-white rounded-3xl p-8 flex flex-col items-center text-center shadow-md relative overflow-hidden border border-border/20">
+    
+    {author.data.image && (
+      <div class="w-32 h-32 mb-6 mx-auto rounded-full p-1 border-2 border-primary/20 relative">
+        <img 
+          src={author.data.image} 
+          alt={authorName} 
+          class="w-full h-full object-cover rounded-full shadow-sm"
+        />
+        {/* Decorative elements */}
+        <div class="absolute -top-2 -right-2 text-primary opacity-60">
+          <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M12 2l2.4 7.2h7.6l-6 4.8 2.4 7.2-6-4.8-6 4.8 2.4-7.2-6-4.8h7.6z" />
+          </svg>
+        </div>
+        <div class="absolute bottom-2 -left-3 text-dusty-rose opacity-60">
+          <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+          </svg>
+        </div>
+      </div>
+    )}
+    
+    <div class="mb-1 text-primary font-display italic text-3xl font-bold tracking-wide">Hey!</div>
+    <h3 class="font-display font-bold text-dark text-sm uppercase tracking-widest mb-4">
+      I Am {authorName}
+    </h3>
+    
+    {author.data.description && (
+      <p class="text-text/70 text-sm leading-relaxed mb-8 font-light">
+        {author.data.description}
+      </p>
+    )}
+    
+    <a href={`/about`} class="inline-block bg-primary/20 text-primary-dark hover:bg-primary hover:text-white transition-colors px-8 py-2.5 rounded-full font-bold text-sm mb-8 shadow-sm">
+      Read More →
+    </a>
+    
+    {author.data.social && (
+      <div class="flex justify-center w-full pt-6 border-t border-border/30">
+        <Social source={author.data.social} className="social-icons flex gap-4 text-primary hover:text-primary-dark transition-colors text-xl" />
+      </div>
+    )}
+  </div>
+)}

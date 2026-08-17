@@ -13,26 +13,56 @@
       "url": "/crochet-baby-shoes"
     },
     {
+      "name": "Hats",
+      "url": "/crochet-baby-hats"
+    },
+    {
       "name": "Guides",
       "url": "/guides"
     }
   ],
   "footer": [
     {
+      "name": "Blankets",
+      "url": "/crochet-baby-blankets"
+    },
+    {
+      "name": "Clothes",
+      "url": "/crochet-baby-clothes"
+    },
+    {
+      "name": "Shoes",
+      "url": "/crochet-baby-shoes"
+    },
+    {
+      "name": "Hats",
+      "url": "/crochet-baby-hats"
+    },
+    {
       "name": "About",
       "url": "/about"
-    },
-    {
-      "name": "Contact",
-      "url": "/contact"
-    },
-    {
-      "name": "Elements",
-      "url": "/elements"
-    },
+    }
+  ],
+  "legal": [
     {
       "name": "Privacy Policy",
       "url": "/privacy-policy"
+    },
+    {
+      "name": "Terms & Condition",
+      "url": "/terms"
+    },
+    {
+      "name": "GDPR & CCPA",
+      "url": "/gdpr-ccpa"
+    },
+    {
+      "name": "Disclaimer",
+      "url": "/disclaimer"
+    },
+    {
+      "name": "Contact us",
+      "url": "/contact"
     }
   ]
 }

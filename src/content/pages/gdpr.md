@@ -5,8 +5,22 @@ description: "Information regarding GDPR and CCPA compliance."
 draft: false
 ---
 
-#### Data Protection Rights
+YarnIdeas ("we", "us", or "our") respects your privacy and is committed to protecting your personal data. This privacy policy will inform you as to how we look after your personal data when you visit our website and tell you about your privacy rights.
 
-Lorem ipsum dolor sit amet, consectetur adipiscing elit. Purus, donec nunc eros, ullamcorper id feugiat quisque aliquam sagittis. Sem turpis sed viverra massa gravida pharetra. Non dui dolor potenti eu dignissim fusce. Ultrices amet, in curabitur a arcu a lectus morbi id. Iaculis erat sagittis in tortor cursus. Molestie urna eu tortor, erat scelerisque eget. Nunc hendrerit sed interdum lacus. Lorem quis viverra sed
+## European Union (GDPR) Rights
 
-pretium, aliquam sit. Praesent elementum magna amet, tincidunt eros, nibh in leo. Malesuada purus, lacus, at aliquam suspendisse tempus. Quis tempus amet, velit nascetur sollicitudin. At sollicitudin eget amet in. Eu velit nascetur sollicitudin erhdfvssfvrgss eget viverra nec elementum. Lacus, facilisis tristique lectus in.
+If you are a resident of the EEA, you have the following data protection rights:
+- The right to access, update or to delete the information we have on you.
+- The right of rectification.
+- The right to object.
+- The right of restriction.
+- The right to data portability.
+- The right to withdraw consent.
+
+## California (CCPA) Rights
+
+If you are a California resident, you have the right to learn about the data we collect about you, ask to delete your data, and ask us not to sell it. We do not sell your personal data to third parties.
+
+## Contact Us
+
+If you have any questions about this Privacy Policy, please contact us at [contact@yarnideas.com](mailto:contact@yarnideas.com).

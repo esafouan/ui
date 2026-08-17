@@ -2,5 +2,5 @@ allowBuilds:
   esbuild: true
   sharp: true
   workerd: true
-minimumReleaseAgeExclude:
-  - prettier@3.8.5
+patchedDependencies:
+  astro@7.0.3: patches/astro@7.0.3.patch

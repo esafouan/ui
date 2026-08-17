@@ -34,43 +34,7 @@ const contactCollection = defineCollection({
   }),
 });
 
-// Authors collection schema
-const authorsCollection = defineCollection({
-  loader: glob({ pattern: "**/*.{md,mdx}", base: "src/content/authors" }),
-  schema: z.object({
-    title: z.string(),
-    meta_title: z.string().optional(),
-    image: z.string().optional(),
-    description: z.string().optional(),
-    social: z
-      .object({
-        facebook: z.url().optional(),
-        x: z.url().optional(),
-        instagram: z.url().optional(),
-        linkedin: z.url().optional(),
-        github: z.url().optional(),
-        website: z.url().optional(),
-        youtube: z.url().optional(),
-      })
-      .optional(),
-  }),
-});
 
-// Posts collection schema
-const postsCollection = defineCollection({
-  loader: glob({ pattern: "**/*.{md,mdx}", base: "src/content/posts" }),
-  schema: z.object({
-    title: z.string(),
-    meta_title: z.string().optional(),
-    description: z.string().optional(),
-    date: z.coerce.date().optional(),
-    image: z.string().optional(),
-    categories: z.array(z.string()).default(() => ["others"]),
-    authors: z.array(z.string()).default(() => ["Admin"]),
-    tags: z.array(z.string()).default(() => ["others"]),
-    draft: z.boolean().optional(),
-  }),
-});
 
 // Pages collection schema
 const pagesCollection = defineCollection({
@@ -85,100 +49,108 @@ const pagesCollection = defineCollection({
   }),
 });
 
-// Patterns collection schema (Data)
+const imageSchema = z.object({
+  src: z.string(),
+  alt: z.string(),
+  width: z.number().optional(),
+  height: z.number().optional(),
+});
+
+const stepSchema = z.object({
+  number: z.number(),
+  instruction: z.string(),
+});
+
+const stepGroupSchema = z.object({
+  id: z.string(),
+  title: z.string(),
+  steps: z.array(stepSchema).min(1),
+  image: imageSchema,
+});
+
+const faqSchema = z.object({
+  question: z.string(),
+  answer: z.string(),
+});
+
+// Patterns collection schema
 const patternsCollection = defineCollection({
-  loader: glob({ pattern: "**/*.{json,yaml,yml}", base: "src/content/patterns" }),
+  loader: glob({ pattern: "**/*.{md,mdx}", base: "src/content/patterns" }),
   schema: z.object({
-    id: z.string(),
     title: z.string(),
-    designer: z.string(),
-    designerUrl: z.string().url(),
-    sourceUrl: z.string().url(),
-    category: z.enum(['Blanket', 'Clothes', 'Shoes']),
-    subStyle: z.string(), // e.g. "Granny Square", "Cardigan", "Bootie"
-    difficulty: z.enum(['Beginner', 'Intermediate', 'Advanced']),
-    yarnWeight: z.string(),
-    hookSize: z.string(),
-    ageRange: z.string(),
+    description: z.string().min(120).max(170),
+    slug: z.string(),
+    category: z.enum([
+      "Baby Clothes",
+      "Baby Blankets",
+      "Baby Shoes",
+      "Baby Hats",
+    ]),
+    subStyle: z.string().optional(),
+    difficulty: z.enum([
+      "Beginner",
+      "Easy",
+      "Intermediate",
+      "Advanced",
+    ]),
+    free: z.literal(true),
+    language: z.string().default("en-US"),
+    author: z.object({
+      name: z.string(),
+      url: z.string().url().optional(),
+    }),
+    publishedAt: z.coerce.date(),
+    updatedAt: z.coerce.date().optional(),
+    ageRange: z.string().optional(),
     finishedSize: z.string().optional(),
-    materials: z.array(z.string()).optional(),
-    galleryImages: z.array(z.string()).optional(),
-    pinterestPins: z.array(z.string()).optional(),
-    relatedPatternIds: z.array(z.string()).optional(),
-    free: z.boolean(),
-    language: z.string(),
-    hasVideo: z.boolean(),
-    videoEmbeddable: z.boolean(),
-    videoUrl: z.string().url().optional(),
-    imageSource: z.enum(['own_generated', 'linked_only']),
-    safetyNotes: z.string().optional(),
-    lastChecked: z.coerce.date(),
+    construction: z.string().optional(),
+    yarn: z.object({
+      name: z.string().optional(),
+      weight: z.string(),
+      amount: z.string().optional(),
+      colors: z.array(z.string()).optional(),
+    }),
+    hook: z.object({
+      size: z.string(),
+      type: z.string().optional(),
+    }),
+    additionalMaterials: z.array(z.string()).default([]),
+    gauge: z.string().optional(),
+    abbreviations: z.array(
+      z.object({
+        abbreviation: z.string(),
+        meaning: z.string(),
+      })
+    ).default([]),
+    specialStitches: z.array(
+      z.object({
+        name: z.string(),
+        abbreviation: z.string().optional(),
+        instructions: z.string(),
+      })
+    ).default([]),
+    featuredImage: imageSchema,
+    middleImage: imageSchema.optional(),
+    stepGroups: z.array(stepGroupSchema).min(1),
+    tips: z.array(z.string()).default([]),
+    notes: z.array(z.string()).default([]),
+    faq: z.array(faqSchema).default([]),
+    pinterestPins: z.array(imageSchema).length(2),
+    seo: z.object({
+      metaTitle: z.string().min(30).max(60).optional(),
+      metaDescription: z.string().min(120).max(170).optional(),
+      keywords: z.array(z.string()).default([]),
+    }).optional(),
   }),
 });
 
-// Roundups collection schema
-const roundupsCollection = defineCollection({
-  loader: glob({ pattern: "**/*.{md,mdx}", base: "src/content/roundups" }),
-  schema: z.object({
-    title: z.string(),
-    targetKeyword: z.string(),
-    cluster: z.string(),
-    description: z.string().optional(),
-    image: z.string().optional(),
-    readingTime: z.string().optional(),
-    updatedDate: z.coerce.date().optional(),
-    disclosureText: z.string().optional(),
-    patternIds: z.array(z.string()),
-    methodologyNote: z.string(),
-    pinterestPins: z.array(z.string()).optional(),
-    relatedRoundupIds: z.array(z.string()).optional(),
-    relatedGuideIds: z.array(z.string()).optional(),
-    lastReviewed: z.coerce.date(),
-    author: z.string(),
-    faq: z.array(z.object({ q: z.string(), a: z.string() })).optional(),
-  }),
-});
 
-// Pattern Articles collection schema
-const patternArticlesCollection = defineCollection({
-  loader: glob({ pattern: "**/*.{md,mdx}", base: "src/content/pattern-articles" }),
-  schema: z.object({
-    title: z.string(),
-    description: z.string().optional(),
-    image: z.string().optional(),
-    targetKeyword: z.string(),
-    cluster: z.string(),
-    patternId: z.string(),
-    readingTime: z.string().optional(),
-    updatedDate: z.coerce.date().optional(),
-    disclosureText: z.string().optional(),
-    lastReviewed: z.coerce.date(),
-    author: z.string(),
-    faq: z.array(z.object({ q: z.string(), a: z.string() })).optional(),
-  }),
-});
 
-// Guides collection schema
-const guidesCollection = defineCollection({
-  loader: glob({ pattern: "**/*.{md,mdx}", base: "src/content/guides" }),
-  schema: z.object({
-    title: z.string(),
-    targetKeyword: z.string(),
-    lastReviewed: z.coerce.date(),
-    author: z.string(),
-    sources: z.array(z.string().url()).optional(),
-  }),
-});
 
 // Export collections
 export const collections = {
-  posts: postsCollection,
   about: aboutCollection,
   contact: contactCollection,
-  authors: authorsCollection,
   pages: pagesCollection,
   patterns: patternsCollection,
-  roundups: roundupsCollection,
-  patternArticles: patternArticlesCollection,
-  guides: guidesCollection,
 };
