@@ -10,25 +10,15 @@ const { authorId } = Astro.props;
 const formattedAuthorId = authorId ? authorId.toLowerCase().replace(/\s+/g, '-') : "admin";
 
 const authorsMap: Record<string, any> = {
-  amelia: {
-    title: "Amelia",
-    description: "Amelia is the one who started it all, a lifelong crocheter who learned at her grandmother’s kitchen table and never put the hook down.",
-    image: "/images/authors/chloe.png"
-  },
-  emma: {
-    title: "Emma",
-    description: "Emma is our bags-and-accessories enthusiast who believes you can never have too many handmade totes.",
-    image: "/images/authors/emma.png"
-  },
-  grace: {
-    title: "Grace",
-    description: "Grace is drawn to the cozy end of the craft—blankets, sweaters, and anything you can wrap up in on a slow morning.",
+  'mara-whitcombe': {
+    title: "Mara Whitcombe",
+    description: "Mara first picked up a crochet hook to make a little cardigan for her niece, and she’s been hooked ever since. She loves making soft, comfortable pieces for babies and is always looking for simple patterns that are as enjoyable to make as they are to wear.",
     image: "/images/authors/mia.png"
   },
-  sofia: {
-    title: "Sofia",
-    description: "Sofia keeps an eye on the trends, the seasonal makes, the statement tops, the patterns everyone’s about to fall in love with.",
-    image: "/images/authors/sarah.png"
+  'elodie-fairburn': {
+    title: "Elodie Fairburn",
+    description: "Elodie learned to crochet from her grandmother, starting with wonky little squares that slowly turned into blankets, hats, and everything in between. She enjoys breaking down patterns into simple steps and helping beginners feel comfortable with their hooks and yarn.",
+    image: "/images/authors/chloe.png"
   },
   admin: {
     title: "YarnIdeas Team",
