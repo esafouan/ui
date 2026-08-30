@@ -60,6 +60,7 @@ const { title, description, meta_title, image } = entry.data;
             method="POST"
             action={contact_form_action}
           >
+            <input type="hidden" name="access_key" value={import.meta.env.FORM_KEY}>
             <div class="lg:col-6">
               <label class="mb-2 block" for="name"
                 >Name <span class="text-red-600">*</span></label
@@ -90,7 +91,7 @@ const { title, description, meta_title, image } = entry.data;
               <label class="mb-2 block" for="message"
                 >Message <span class="text-red-600">*</span></label
               >
-              <textarea class="form-textarea w-full" rows="4"></textarea>
+              <textarea name="message" required class="form-textarea w-full" rows="4"></textarea>
             </div>
             <div class="col-12">
               <button class="btn btn-primary mt-2">Submit Now</button>

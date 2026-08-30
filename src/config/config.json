@@ -27,7 +27,7 @@
   },
 
   "params": {
-    "contact_form_action": "#",
+    "contact_form_action": "https://api.web3forms.com/submit",
     "copyright": "Copyright © 2026 YarnIdeas.com"
   },
 
