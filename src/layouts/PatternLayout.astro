@@ -38,7 +38,7 @@ const breadcrumbsData = [
   <ArticleSchema frontmatter={item} url={Astro.url} slot="head" />
   <BreadcrumbSchema breadcrumbs={breadcrumbsData} slot="head" />
 
-  <article class="w-full bg-white">
+  <article class="w-full bg-white pb-16 lg:pb-24">
     <div class="w-full bg-primary/5 pt-10 pb-12 mb-12 border-b border-border/50">
       <div class="w-[90%] lg:w-[70%] max-w-none mx-auto">
         <Breadcrumb 
@@ -195,7 +195,7 @@ const breadcrumbsData = [
 
         </div>
         
-        <aside class="lg:col-span-4 space-y-10 hidden lg:block sticky top-8">
+        <aside class="lg:col-span-4 space-y-10 hidden lg:block">
           <SidebarAuthor authorId={authorId} />
           <SidebarNewsletter />
           <SidebarPopularPatterns currentPatternId={item.id} category={category} />
