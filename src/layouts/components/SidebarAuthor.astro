@@ -7,27 +7,14 @@ interface Props {
 }
 
 const { authorId } = Astro.props;
-const formattedAuthorId = authorId ? authorId.toLowerCase().replace(/\s+/g, '-') : "admin";
 
-const authorsMap: Record<string, any> = {
-  'mara-whitcombe': {
-    title: "Mara Whitcombe",
-    description: "Mara first picked up a crochet hook to make a little cardigan for her niece, and she’s been hooked ever since. She loves making soft, comfortable pieces for babies and is always looking for simple patterns that are as enjoyable to make as they are to wear.",
-    image: "/images/authors/mia.png"
-  },
-  'elodie-fairburn': {
-    title: "Elodie Fairburn",
-    description: "Elodie learned to crochet from her grandmother, starting with wonky little squares that slowly turned into blankets, hats, and everything in between. She enjoys breaking down patterns into simple steps and helping beginners feel comfortable with their hooks and yarn.",
-    image: "/images/authors/chloe.png"
-  },
-  admin: {
+const author = { 
+  data: {
     title: "YarnIdeas Team",
-    description: "We're a passionate team of crochet designers. From blankets to booties, we obsess over every stitch.",
+    description: "We spend hours hunting down the absolute best, 100% human-made patterns from independent designers so you don't have to.",
     image: "/images/logo.png"
-  }
+  } 
 };
-
-const author = { data: authorsMap[formattedAuthorId] || authorsMap['admin'] };
 const authorName = author.data.title;
 author.data.social = social.main;
 ---
@@ -57,7 +44,7 @@ author.data.social = social.main;
     
     <div class="mb-1 text-primary font-display italic text-3xl font-bold tracking-wide">Hey!</div>
     <h3 class="font-display font-bold text-dark text-sm uppercase tracking-widest mb-4">
-      I Am {authorName}
+      Meet The {authorName}
     </h3>
     
     {author.data.description && (
@@ -72,7 +59,7 @@ author.data.social = social.main;
     
     {author.data.social && (
       <div class="flex justify-center w-full pt-6 border-t border-border/30">
-        <Social source={author.data.social} className="social-icons flex gap-4 text-primary hover:text-primary-dark transition-colors text-xl" />
+        <Social source={author.data.social} className="social-icons" />
       </div>
     )}
   </div>

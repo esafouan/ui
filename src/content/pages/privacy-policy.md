@@ -7,17 +7,17 @@ draft: false
 
 **Effective Date:** July 26, 2026
 
-Welcome to YarnIdeas! Your privacy and trust are deeply important to us. This Privacy Policy details how we responsibly collect, utilize, and safeguard your personal information when you explore our digital home, YarnIdeas.com—your trusted source for premium crochet patterns, detailed crochet tutorials, and summer crafting inspiration.
+Welcome to YarnIdeas! Your privacy and trust are deeply important to us. This Privacy Policy details how we responsibly collect, utilize, and safeguard your personal information when you explore our digital home, YarnIdeas.com, your trusted curated directory for finding the best human-made crochet patterns from independent designers.
 
-By browsing our handmade toy patterns and engaging with our website, you consent to the practices outlined in this policy. If you have any inquiries, our door is always open at [contact@yarnideas.com](mailto:contact@yarnideas.com).
+By browsing our curated pattern collections and engaging with our website, you consent to the practices outlined in this policy. If you have any inquiries, our door is always open at [contact@yarnideas.com](mailto:contact@yarnideas.com).
 
 ## 1. Data We Collect to Enhance Your Crafting Journey
 
-To ensure you find the perfect beach bag patterns and crochet tutorials, we collect certain information during your visit.
+To make sure you find the perfect crochet patterns and tutorials, we collect a little bit of information during your visit.
 
 ### Information You Voluntarily Provide
 
-- **Newsletter & Pattern Updates:** When you subscribe to receive our latest free crochet patterns, you provide your email address and name.
+- **Newsletter & Pattern Updates:** When you subscribe to receive our latest curated crochet patterns, you provide your email address and name.
 - **Community Engagement:** Any details shared when leaving comments on our tutorials, submitting contact forms, or participating in crafting surveys.
 - **Direct Correspondence:** Information provided when you reach out to us for pattern support or general inquiries.
 
@@ -31,7 +31,7 @@ As you navigate through our yarn crafting guides, our systems automatically gath
 
 ## 2. The Role of Cookies and Tracking
 
-We utilize cookies—small text files saved to your device—to remember your preferences and optimize our website's performance.
+We utilize cookies (small text files saved to your device) to remember your preferences and optimize our website's performance.
 
 - **Essential Cookies:** Deployed directly by YarnIdeas to maintain your session and save user preferences.
 - **Third-Party Cookies:** Utilized by our trusted analytics and advertising partners (such as Google AdSense and Google Analytics) to deliver tailored content, measure pattern popularity, and display relevant crafting advertisements.
@@ -42,10 +42,10 @@ You maintain full control and can disable cookies via your browser settings; how
 
 The information we collect is strictly used to:
 
-- Curate and recommend crochet designs tailored to your skill level and interests.
+- Curate and recommend human-made crochet designs tailored to your skill level and interests.
 - Enhance the functionality and speed of YarnIdeas.com.
-- Provide swift, helpful responses to your pattern questions.
-- Deliver our cozy newsletters featuring new releases and crafting tips (only with your explicit consent).
+- Provide swift, helpful responses to your directory inquiries (please note, pattern-specific questions must be directed to the original designers).
+- Deliver our cozy newsletters featuring new pattern roundups and crafting tips (only with your explicit consent).
 - Serve customized, interest-based advertisements via our third-party network partners.
 
 ## 4. Protecting Your Personal Data

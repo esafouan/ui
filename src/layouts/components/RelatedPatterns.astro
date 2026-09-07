@@ -43,7 +43,7 @@ if (relatedPatterns.length === 0) return null;
           <img src={pattern.data.featuredImage?.src || "/images/image-placeholder.png"} alt={pattern.data.title} class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
         </div>
         <div class="p-5">
-          <span class="inline-block bg-primary/10 text-primary px-2.5 py-1 rounded-full text-xs font-bold font-mono mb-3">{pattern.data.difficulty || 'Easy'}</span>
+          <span class="inline-block bg-primary/10 text-primary px-2.5 py-1 rounded-full text-xs font-bold font-mono mb-3">{pattern.data.curatedPatterns?.length || 0} Patterns</span>
           <h3 class="font-display text-lg font-bold text-dark group-hover:text-primary transition line-clamp-2 leading-tight">{pattern.data.title}</h3>
         </div>
       </a>

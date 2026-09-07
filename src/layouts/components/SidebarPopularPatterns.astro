@@ -45,7 +45,7 @@ if (displayPatterns.length < 4) {
           </div>
           <div>
             <h4 class="font-display font-bold text-sm text-dark group-hover:text-primary transition line-clamp-2 leading-tight mb-1">{item.data.title}</h4>
-            <span class="text-xs text-text/60 font-medium tracking-wide uppercase">{item.data.difficulty || 'Easy'}</span>
+            <span class="text-xs text-text/60 font-medium tracking-wide uppercase">{item.data.curatedPatterns?.length || 0} Patterns</span>
           </div>
         </a>
       ))}

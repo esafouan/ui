@@ -25,3 +25,7 @@ package-lock.json
 
 # Agent skills
 .agents
+
+**/raw/*
+download-images.sh
+process-images.js

@@ -4,7 +4,7 @@
     "base_url": "https://yarnideas.com",
     "base_path": "/",
     "trailing_slash": false,
-    "favicon": "/images/favicon.png",
+    "favicon": "/images/logo.png",
     "logo": "/images/logo.png",
     "logo_width": "139",
     "logo_height": "42",
@@ -18,7 +18,7 @@
   "metadata": {
     "meta_author": "YarnIdeas.com",
     "meta_image": "/images/og-image.png",
-    "meta_description": "Free Crochet Patterns and Tutorials"
+    "meta_description": "Curated Crochet Patterns and Tutorials"
   },
 
   "google_tag_manager": {

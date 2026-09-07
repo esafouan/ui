@@ -2,6 +2,7 @@
 title: "GDPR & CCPA"
 meta_title: "GDPR & CCPA Compliance"
 description: "Information regarding GDPR and CCPA compliance."
+slug: "gdpr-ccpa"
 draft: false
 ---
 

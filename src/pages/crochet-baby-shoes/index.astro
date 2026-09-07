@@ -3,7 +3,7 @@ import ClusterLayout from "@/layouts/ClusterLayout.astro";
 import { getCollection } from 'astro:content';
 
 const title = "Crochet Baby Shoes & Booties";
-const description = "Keep tiny toes warm with our curated selection of free crochet baby shoe and bootie patterns, from classic Mary Janes to modern high-tops.";
+const description = "Keep tiny toes warm with our curated selection of beautiful crochet baby shoe and bootie patterns, from classic Mary Janes to modern high-tops.";
 
 // Fetch patterns that belong to this category
 const patterns = await getCollection('patterns', ({ data }) => data.category === 'Baby Shoes');

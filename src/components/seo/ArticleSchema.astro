@@ -1,9 +1,9 @@
 ---
 import config from "@/config/config.json";
 const { frontmatter, url } = Astro.props;
-const { title, description, publishedAt, updatedAt, author, featuredImage, category } = frontmatter.data;
+const { title, description, publishedAt, updatedAt, author, featuredImage, category, curatedPatterns, language } = frontmatter.data;
 
-const schema = {
+let schema: any = {
   "@context": "https://schema.org",
   "@type": "BlogPosting",
   "mainEntityOfPage": {
@@ -29,8 +29,20 @@ const schema = {
   "datePublished": publishedAt ? new Date(publishedAt).toISOString() : "",
   ...(updatedAt && { "dateModified": new Date(updatedAt).toISOString() }),
   "articleSection": category,
-  "inLanguage": frontmatter.data.language || "en-US"
+  "inLanguage": language || "en-US"
 };
+
+if (curatedPatterns && curatedPatterns.length > 0) {
+  schema.mainEntity = {
+    "@type": "ItemList",
+    "itemListElement": curatedPatterns.map((pattern: any, index: number) => ({
+      "@type": "ListItem",
+      "position": index + 1,
+      "name": pattern.name,
+      "url": pattern.url
+    }))
+  };
+}
 ---
 
 <script is:inline type="application/ld+json" set:html={JSON.stringify(schema)} />

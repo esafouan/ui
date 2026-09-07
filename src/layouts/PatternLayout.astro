@@ -6,17 +6,16 @@ import SidebarNewsletter from "@/layouts/components/SidebarNewsletter.astro";
 import SidebarPopularPatterns from "@/layouts/components/SidebarPopularPatterns.astro";
 
 import { getCategoryUrl } from '@/lib/utils/categoryMap';
-import StepGroup from "@/components/patterns/StepGroup.astro";
 import PinterestPins from "@/components/patterns/PinterestPins.astro";
 import ArticleSchema from "@/components/seo/ArticleSchema.astro";
 import BreadcrumbSchema from "@/components/seo/BreadcrumbSchema.astro";
+import { marked } from "marked";
 
 const { item } = Astro.props;
 const { 
-  title, description, category, difficulty, 
-  author, publishedAt, ageRange, finishedSize, 
-  yarn, hook, additionalMaterials, gauge, abbreviations, specialStitches, 
-  featuredImage, middleImage, stepGroups, tips, notes, faq, pinterestPins,
+  title, description, category, 
+  author, publishedAt, 
+  featuredImage, curatedPatterns, faq, pinterestPins,
   seo
 } = item.data;
 
@@ -67,111 +66,133 @@ const breadcrumbsData = [
               <img src={featuredImage.src} alt={featuredImage.alt} class="w-full h-auto object-cover" width={featuredImage.width} height={featuredImage.height} />
             </figure>
           )}
-          
-          <div class="bg-light rounded-2xl p-6 md:p-8 mb-12 grid grid-cols-2 md:grid-cols-4 gap-6 border border-border">
-             <div><span class="block text-sm text-text/60 mb-1">Difficulty</span><strong class="text-dark">{difficulty}</strong></div>
-             {yarn && <div><span class="block text-sm text-text/60 mb-1">Yarn Weight</span><strong class="text-dark">{yarn.weight}</strong></div>}
-             {hook && <div><span class="block text-sm text-text/60 mb-1">Hook</span><strong class="text-dark">{hook.size}</strong></div>}
-             {ageRange && <div><span class="block text-sm text-text/60 mb-1">Age Range</span><strong class="text-dark">{ageRange}</strong></div>}
-             {finishedSize && <div class="col-span-2 md:col-span-4 border-t border-border pt-4 mt-2"><span class="block text-sm text-text/60 mb-1">Finished Size</span><strong class="text-dark">{finishedSize}</strong></div>}
-          </div>
 
+          {curatedPatterns && curatedPatterns.length > 0 && (
+            <div class="mb-12">
+              <div class="bg-light p-6 rounded-2xl border border-border mb-8">
+                <h2 class="text-xl font-display font-bold mb-4 text-dark flex items-center gap-2">
+                  <svg class="w-5 h-5 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h7"></path></svg>
+                  Quick Jump to Pattern
+                </h2>
+                <ul class="space-y-2">
+                  {curatedPatterns.map((pattern: any, index: number) => (
+                    <li>
+                      <a href={`#${pattern.name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`} class="flex items-center text-primary hover:text-primary-dark transition-colors text-sm font-medium">
+                        <span class="w-6 text-text/50">{index + 1}.</span>
+                        {pattern.name}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <h2 class="text-3xl font-display font-bold mb-6 text-dark border-b border-border pb-4">Quick Pattern Comparison</h2>
+              <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse border border-border rounded-xl overflow-hidden whitespace-nowrap">
+                  <thead>
+                    <tr class="bg-primary/5">
+                      <th class="p-4 border-b border-border font-bold text-dark">Pattern</th>
+                      <th class="p-4 border-b border-border font-bold text-dark">Difficulty</th>
+                      <th class="p-4 border-b border-border font-bold text-dark">Yarn Weight</th>
+                      <th class="p-4 border-b border-border font-bold text-dark">Free/Paid</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {curatedPatterns.map((pattern: any) => (
+                      <tr class="hover:bg-light transition-colors">
+                        <td class="p-4 border-b border-border font-medium text-primary">
+                          <a href={`#${pattern.name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`}>{pattern.name}</a>
+                        </td>
+                        <td class="p-4 border-b border-border text-text/80">{pattern.difficulty}</td>
+                        <td class="p-4 border-b border-border text-text/80">{pattern.yarnWeight}</td>
+                        <td class="p-4 border-b border-border text-text/80">
+                          {pattern.isFree ? (
+                            <span class="inline-block bg-green-100 text-green-800 text-xs px-2 py-1 rounded font-bold">Free</span>
+                          ) : (
+                            <span class="inline-block bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded font-bold">{pattern.price || "Paid"}</span>
+                          )}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          )}
+          
           <div class="prose max-w-none mb-12 prose-headings:font-display prose-headings:font-bold prose-a:text-primary hover:prose-a:text-primary-dark">
              <slot />
           </div>
 
-          <!-- Materials Section -->
-          <h2 class="text-3xl font-display font-bold mb-6 text-dark border-b border-border pb-4">Materials</h2>
-          <div class="bg-primary/5 rounded-xl p-8 mb-12 border border-primary/10">
-            <h3 class="text-xl font-bold mb-4 text-dark">Yarn Information</h3>
-            <ul class="list-disc pl-5 mb-8 space-y-2 text-text/90">
-              {yarn?.name && <li><strong>Name:</strong> {yarn.name}</li>}
-              <li><strong>Weight:</strong> {yarn.weight}</li>
-              {yarn?.amount && <li><strong>Amount:</strong> {yarn.amount}</li>}
-              {yarn?.colors && <li><strong>Colors:</strong> {yarn.colors.join(', ')}</li>}
-            </ul>
-
-            <h3 class="text-xl font-bold mb-4 text-dark">Hook</h3>
-            <p class="mb-8 text-text/90">{hook?.size} {hook?.type ? `(${hook.type})` : ''}</p>
-
-            {additionalMaterials?.length > 0 && (
-              <>
-                <h3 class="text-xl font-bold mb-4 text-dark">Additional Materials</h3>
-                <ul class="list-disc pl-5 space-y-2 text-text/90">
-                  {additionalMaterials.map((m: string) => <li>{m}</li>)}
-                </ul>
-              </>
-            )}
-          </div>
-
-          <!-- Technical Information -->
-          {(gauge || abbreviations?.length > 0 || specialStitches?.length > 0) && (
-            <div class="mb-12">
-              {gauge && (
-                <>
-                  <h2 class="text-3xl font-display font-bold mb-4 text-dark">Gauge</h2>
-                  <p class="mb-8 bg-light p-6 rounded-xl border border-border text-text/90">{gauge}</p>
-                </>
-              )}
-
-              {abbreviations?.length > 0 && (
-                <>
-                  <h2 class="text-3xl font-display font-bold mb-4 text-dark">Abbreviations</h2>
-                  <ul class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-8 bg-light p-6 rounded-xl border border-border text-text/90">
-                    {abbreviations.map((a: any) => <li><strong>{a.abbreviation}:</strong> {a.meaning}</li>)}
-                  </ul>
-                </>
-              )}
-
-              {specialStitches?.length > 0 && (
-                <>
-                  <h2 class="text-3xl font-display font-bold mb-4 text-dark">Special Stitches</h2>
-                  <div class="space-y-4 mb-8">
-                    {specialStitches.map((s: any) => (
-                      <div class="bg-light p-6 rounded-xl border border-border">
-                        <h4 class="font-bold text-lg text-dark mb-2">{s.name} {s.abbreviation ? `(${s.abbreviation})` : ''}</h4>
-                        <p class="text-text/90 leading-relaxed">{s.instructions}</p>
+          {curatedPatterns && curatedPatterns.length > 0 && (
+            <div class="space-y-16 mb-16">
+              <h2 class="text-3xl font-display font-bold mb-8 text-dark border-b border-border pb-4">The Patterns</h2>
+              {curatedPatterns.map((pattern: any, index: number) => {
+                const patternId = pattern.name.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+                return (
+                  <>
+                    <div id={patternId} class="mb-16 border-b border-border/40 pb-16 last:border-0 last:pb-0">
+                      <h3 class="text-2xl md:text-3xl font-display font-bold text-dark mb-2 flex items-center gap-3">
+                        <span class="text-primary">{index + 1}.</span> {pattern.name}
+                      </h3>
+                      
+                      <div class="text-text/70 mb-6 italic">
+                        Designed by <strong class="text-dark font-medium">{pattern.designer}</strong>
                       </div>
-                    ))}
-                  </div>
-                </>
-              )}
-            </div>
-          )}
 
-          {middleImage && (
-            <figure class="mb-12 rounded-2xl overflow-hidden shadow-md border border-border">
-              <img src={middleImage.src} alt={middleImage.alt} class="w-full h-auto object-cover" width={middleImage.width} height={middleImage.height} />
-            </figure>
-          )}
+                      <figure class="mb-8 rounded-xl overflow-hidden bg-light shadow-sm relative group">
+                        <img src={pattern.image.src} alt={pattern.image.alt} class="w-full h-auto aspect-[2/3] object-cover" width={pattern.image.width} height={pattern.image.height} />
+                        
+                        <!-- Pinterest Hover Button -->
+                        <a 
+                          href={`https://pinterest.com/pin/create/button/?url=${encodeURIComponent(Astro.url.href)}&media=${encodeURIComponent(Astro.site ? new URL(pattern.image.src, Astro.site).href : Astro.url.origin + pattern.image.src)}&description=${encodeURIComponent(pattern.name + ' Crochet Pattern')}`} 
+                          target="_blank" 
+                          rel="noopener noreferrer" 
+                          class="absolute top-4 left-4 bg-[#E60023] text-white font-bold py-2.5 px-5 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center gap-2 shadow-xl hover:bg-[#ad081b] z-10"
+                        >
+                          <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12.017 0C5.396 0 .029 5.367.029 11.987c0 5.079 3.158 9.417 7.618 11.162-.105-.949-.199-2.403.041-3.439.219-.937 1.406-5.957 1.406-5.957s-.359-.72-.359-1.781c0-1.663.967-2.911 2.168-2.911 1.024 0 1.518.769 1.518 1.688 0 1.029-.653 2.567-.992 3.992-.285 1.193.6 2.165 1.775 2.165 2.128 0 3.768-2.245 3.768-5.487 0-2.861-2.063-4.869-5.008-4.869-3.41 0-5.409 2.562-5.409 5.199 0 1.033.394 2.143.889 2.741.099.12.112.225.085.345-.09.375-.293 1.199-.334 1.363-.053.225-.172.271-.401.165-1.495-.69-2.433-2.878-2.433-4.646 0-3.776 2.748-7.252 7.951-7.252 4.168 0 7.41 2.967 7.41 6.923 0 4.135-2.607 7.462-6.233 7.462-1.214 0-2.354-.629-2.758-1.379l-.749 2.848c-.269 1.045-1.004 2.352-1.498 3.146 1.123.345 2.306.535 3.55.535 6.607 0 11.985-5.365 11.985-11.987C23.97 5.367 18.592 0 12.017 0z"/></svg>
+                          Save
+                        </a>
 
-          <h2 class="text-3xl font-display font-bold mb-8 text-dark border-b border-border pb-4">How to Crochet {title}</h2>
-          
-          {stepGroups?.map((group: any) => (
-            <StepGroup title={group.title} image={group.image} steps={group.steps} />
-          ))}
-
-          {tips?.length > 0 && (
-            <div class="mb-12 bg-yellow-50 p-8 rounded-2xl border border-yellow-200">
-              <h2 class="text-2xl font-display font-bold mb-4 text-yellow-800 flex items-center gap-2">
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
-                Helpful Tips
-              </h2>
-              <ul class="list-disc pl-5 space-y-2 text-yellow-900/80">
-                {tips.map((tip: string) => <li>{tip}</li>)}
-              </ul>
-            </div>
-          )}
-
-          {notes?.length > 0 && (
-            <div class="mb-12 bg-light p-8 rounded-2xl border border-border">
-              <h2 class="text-2xl font-display font-bold mb-4 text-dark flex items-center gap-2">
-                <svg class="w-6 h-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path></svg>
-                Notes
-              </h2>
-              <ul class="list-disc pl-5 space-y-2 text-text/90">
-                {notes.map((note: string) => <li>{note}</li>)}
-              </ul>
+                        <figcaption class="text-xs text-center p-3 text-text/60 bg-primary/5 border-t border-border/50">
+                          Are you the designer or owner of this photo? If you'd like it removed, please <a href="/contact" class="underline hover:text-primary">contact us</a>.
+                        </figcaption>
+                      </figure>
+                      
+                      <div class="prose max-w-none text-text/80 mb-8">
+                        <p><strong>Difficulty:</strong> {pattern.difficulty}</p>
+                        <p><strong>Sizes:</strong> {pattern.sizes}</p>
+                        <p><strong>Yarn Weight:</strong> {pattern.yarnWeight}</p>
+                        <p><strong>Hook Size:</strong> {pattern.hookSize}</p>
+                        <p><strong>Construction:</strong> {pattern.construction}</p>
+                        
+                        <h4 class="text-xl font-bold text-dark mt-8 mb-3">Best For</h4>
+                        <div set:html={marked.parse(pattern.bestFor || "")} />
+                        
+                        <h4 class="text-xl font-bold text-dark mt-6 mb-3">Important Notes</h4>
+                        <div set:html={marked.parse(pattern.notes || "")} />
+                      </div>
+                      
+                      <div class="mt-8">
+                        <a href={pattern.url} target="_blank" rel="noopener noreferrer nofollow" class="inline-flex items-center text-primary font-bold text-lg hover:text-primary-dark hover:underline transition-colors mt-2">
+                          Get the Pattern 
+                          {pattern.isFree ? "(Free)" : `(${pattern.price || "Paid"})`}
+                          <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                        </a>
+                      </div>
+                    </div>
+                    {index === Math.floor(curatedPatterns.length / 2) && (
+                      <div class="my-16 p-8 bg-primary/5 border border-primary/20 rounded-2xl text-center">
+                        <h4 class="font-display font-bold text-2xl text-dark mb-3">Looking for something else?</h4>
+                        <p class="text-text/80 mb-6">If these aren't quite what you're looking for, we have dozens of other curated collections to explore!</p>
+                        <a href="/" class="inline-block bg-primary text-white font-bold py-3 px-8 rounded-full hover:bg-primary-dark transition-colors shadow-md">
+                          Browse All Pattern Collections
+                        </a>
+                      </div>
+                    )}
+                  </>
+                );
+              })}
             </div>
           )}
 
@@ -195,7 +216,7 @@ const breadcrumbsData = [
 
         </div>
         
-        <aside class="lg:col-span-4 space-y-10 hidden lg:block">
+        <aside class="lg:col-span-4 space-y-8 hidden lg:block lg:sticky lg:top-8 h-max">
           <SidebarAuthor authorId={authorId} />
           <SidebarNewsletter />
           <SidebarPopularPatterns currentPatternId={item.id} category={category} />

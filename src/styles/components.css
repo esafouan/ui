@@ -37,13 +37,13 @@
 
 /* social icon style */
 .social-icons {
-  @apply space-x-4;
+  @apply flex gap-3 justify-center w-full;
   li {
     @apply inline-block;
     a {
-      @apply block h-11 w-11 rounded-lg border border-light bg-transparent text-center text-white transition hover:border-primary hover:bg-primary;
+      @apply flex items-center justify-center h-9 w-9 rounded-xl border border-primary/20 bg-primary/5 text-primary transition-all duration-300 hover:border-primary hover:bg-primary hover:text-white shadow-sm hover:shadow-md hover:-translate-y-1;
       svg {
-        @apply m-auto h-11 text-base;
+        @apply text-lg;
       }
     }
   }

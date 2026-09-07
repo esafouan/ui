@@ -56,24 +56,29 @@ const imageSchema = z.object({
   height: z.number().optional(),
 });
 
-const stepSchema = z.object({
-  number: z.number(),
-  instruction: z.string(),
-});
-
-const stepGroupSchema = z.object({
-  id: z.string(),
-  title: z.string(),
-  steps: z.array(stepSchema).min(1),
-  image: imageSchema,
-});
-
 const faqSchema = z.object({
   question: z.string(),
   answer: z.string(),
 });
 
-// Patterns collection schema
+const curatedPatternSchema = z.object({
+  name: z.string(),
+  designer: z.string(),
+  url: z.string().url(),
+  isFree: z.boolean(),
+  price: z.string().optional(),
+  difficulty: z.string(),
+  sizes: z.string(),
+  yarnWeight: z.string(),
+  hookSize: z.string(),
+  construction: z.string(),
+  bestFor: z.string(),
+  notes: z.string(),
+  image: imageSchema,
+  imageSource: z.string().optional(), // Used if the image is from Etsy reviews or other external sources
+});
+
+// Patterns collection schema (now representing Roundups)
 const patternsCollection = defineCollection({
   loader: glob({ pattern: "**/*.{md,mdx}", base: "src/content/patterns" }),
   schema: z.object({
@@ -86,56 +91,16 @@ const patternsCollection = defineCollection({
       "Baby Shoes",
       "Baby Hats",
     ]),
-    subStyle: z.string().optional(),
-    difficulty: z.enum([
-      "Beginner",
-      "Easy",
-      "Intermediate",
-      "Advanced",
-    ]),
-    free: z.literal(true),
-    language: z.string().default("en-US"),
     author: z.object({
       name: z.string(),
       url: z.string().url().optional(),
     }),
     publishedAt: z.coerce.date(),
     updatedAt: z.coerce.date().optional(),
-    ageRange: z.string().optional(),
-    finishedSize: z.string().optional(),
-    construction: z.string().optional(),
-    yarn: z.object({
-      name: z.string().optional(),
-      weight: z.string(),
-      amount: z.string().optional(),
-      colors: z.array(z.string()).optional(),
-    }),
-    hook: z.object({
-      size: z.string(),
-      type: z.string().optional(),
-    }),
-    additionalMaterials: z.array(z.string()).default([]),
-    gauge: z.string().optional(),
-    abbreviations: z.array(
-      z.object({
-        abbreviation: z.string(),
-        meaning: z.string(),
-      })
-    ).default([]),
-    specialStitches: z.array(
-      z.object({
-        name: z.string(),
-        abbreviation: z.string().optional(),
-        instructions: z.string(),
-      })
-    ).default([]),
     featuredImage: imageSchema,
-    middleImage: imageSchema.optional(),
-    stepGroups: z.array(stepGroupSchema).min(1),
-    tips: z.array(z.string()).default([]),
-    notes: z.array(z.string()).default([]),
+    curatedPatterns: z.array(curatedPatternSchema).min(1),
     faq: z.array(faqSchema).default([]),
-    pinterestPins: z.array(imageSchema).length(2),
+    pinterestPins: z.array(imageSchema).length(2).optional(),
     seo: z.object({
       metaTitle: z.string().min(30).max(60).optional(),
       metaDescription: z.string().min(120).max(170).optional(),

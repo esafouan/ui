@@ -3,7 +3,7 @@ import ClusterLayout from "@/layouts/ClusterLayout.astro";
 import { getCollection } from 'astro:content';
 
 const title = "Crochet Baby Clothes";
-const description = "Discover adorable, free crochet patterns for baby clothes, including cardigans, sweaters, dresses, and pants perfectly sized for your little one.";
+const description = "Discover adorable, beautiful crochet patterns for baby clothes, including cardigans, sweaters, dresses, and pants perfectly sized for your little one.";
 
 // Fetch patterns that belong to this category
 const patterns = await getCollection('patterns', ({ data }) => data.category === 'Baby Clothes');
