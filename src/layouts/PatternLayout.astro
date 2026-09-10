@@ -19,6 +19,44 @@ const {
   seo
 } = item.data;
 
+const processedPatterns = (curatedPatterns || []).map((pattern: any) => {
+  if (!pattern.magicData) return pattern;
+  
+  const lines = pattern.magicData.split('\n');
+  const extracted: Record<string, string> = {};
+  let currentKey: string | null = null;
+  const knownKeys = ['Name', 'Designer', 'URL', 'Difficulty', 'Sizes', 'Yarn Weight', 'Hook Size', 'Construction', 'Price', 'Best For', 'Notes'];
+  
+  for (const line of lines) {
+    const match = line.match(/^([A-Za-z\s]+):\s*(.*)$/);
+    if (match && knownKeys.includes(match[1].trim())) {
+      currentKey = match[1].trim();
+      extracted[currentKey] = match[2].trim();
+    } else if (currentKey) {
+      extracted[currentKey] += '\n' + line;
+    }
+  }
+  
+  const priceText = extracted["Price"] || "N/A";
+  const isFree = priceText.toLowerCase().includes("free");
+  
+  return {
+    ...pattern,
+    name: pattern.name || extracted["Name"] || "N/A",
+    designer: pattern.designer || extracted["Designer"] || "N/A",
+    url: pattern.url || extracted["URL"] || "#",
+    difficulty: pattern.difficulty || extracted["Difficulty"] || "N/A",
+    sizes: pattern.sizes || extracted["Sizes"] || "N/A",
+    yarnWeight: pattern.yarnWeight || extracted["Yarn Weight"] || "N/A",
+    hookSize: pattern.hookSize || extracted["Hook Size"] || "N/A",
+    construction: pattern.construction || extracted["Construction"] || "N/A",
+    price: pattern.price || (isFree ? "Free" : priceText),
+    isFree: pattern.isFree !== undefined ? pattern.isFree : isFree,
+    bestFor: pattern.bestFor || extracted["Best For"] || "",
+    notes: pattern.notes || extracted["Notes"] || "",
+  };
+});
+
 const authorId = author?.name ? author.name.toLowerCase().replace(/\s+/g, '-') : "admin";
 const categoryUrl = getCategoryUrl(category) || `/crochet-${category.toLowerCase().replace(' ', '-')}`;
 
@@ -67,7 +105,7 @@ const breadcrumbsData = [
             </figure>
           )}
 
-          {curatedPatterns && curatedPatterns.length > 0 && (
+          {processedPatterns && processedPatterns.length > 0 && (
             <div class="mb-12">
               <div class="bg-light p-6 rounded-2xl border border-border mb-8">
                 <h2 class="text-xl font-display font-bold mb-4 text-dark flex items-center gap-2">
@@ -75,7 +113,7 @@ const breadcrumbsData = [
                   Quick Jump to Pattern
                 </h2>
                 <ul class="space-y-2">
-                  {curatedPatterns.map((pattern: any, index: number) => (
+                  {processedPatterns.map((pattern: any, index: number) => (
                     <li>
                       <a href={`#${pattern.name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`} class="flex items-center text-primary hover:text-primary-dark transition-colors text-sm font-medium">
                         <span class="w-6 text-text/50">{index + 1}.</span>
@@ -98,7 +136,7 @@ const breadcrumbsData = [
                     </tr>
                   </thead>
                   <tbody>
-                    {curatedPatterns.map((pattern: any) => (
+                    {processedPatterns.map((pattern: any) => (
                       <tr class="hover:bg-light transition-colors">
                         <td class="p-4 border-b border-border font-medium text-primary">
                           <a href={`#${pattern.name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`}>{pattern.name}</a>
@@ -124,10 +162,10 @@ const breadcrumbsData = [
              <slot />
           </div>
 
-          {curatedPatterns && curatedPatterns.length > 0 && (
+          {processedPatterns && processedPatterns.length > 0 && (
             <div class="space-y-16 mb-16">
               <h2 class="text-3xl font-display font-bold mb-8 text-dark border-b border-border pb-4">The Patterns</h2>
-              {curatedPatterns.map((pattern: any, index: number) => {
+              {processedPatterns.map((pattern: any, index: number) => {
                 const patternId = pattern.name.toLowerCase().replace(/[^a-z0-9]+/g, '-');
                 return (
                   <>
@@ -181,7 +219,7 @@ const breadcrumbsData = [
                         </a>
                       </div>
                     </div>
-                    {index === Math.floor(curatedPatterns.length / 2) && (
+                    {index === Math.floor(processedPatterns.length / 2) && (
                       <div class="my-16 p-8 bg-primary/5 border border-primary/20 rounded-2xl text-center">
                         <h4 class="font-display font-bold text-2xl text-dark mb-3">Looking for something else?</h4>
                         <p class="text-text/80 mb-6">If these aren't quite what you're looking for, we have dozens of other curated collections to explore!</p>

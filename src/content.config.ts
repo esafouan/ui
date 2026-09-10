@@ -62,18 +62,19 @@ const faqSchema = z.object({
 });
 
 const curatedPatternSchema = z.object({
-  name: z.string(),
-  designer: z.string(),
-  url: z.string().url(),
-  isFree: z.boolean(),
+  name: z.string().optional(),
+  designer: z.string().optional(),
+  url: z.string().url().optional(),
+  isFree: z.boolean().optional(),
   price: z.string().optional(),
-  difficulty: z.string(),
-  sizes: z.string(),
-  yarnWeight: z.string(),
-  hookSize: z.string(),
-  construction: z.string(),
-  bestFor: z.string(),
-  notes: z.string(),
+  difficulty: z.string().optional(),
+  sizes: z.string().optional(),
+  yarnWeight: z.string().optional(),
+  hookSize: z.string().optional(),
+  construction: z.string().optional(),
+  bestFor: z.string().optional(),
+  notes: z.string().optional(),
+  magicData: z.string().optional(),
   image: imageSchema,
   imageSource: z.string().optional(), // Used if the image is from Etsy reviews or other external sources
 });
