@@ -22,7 +22,7 @@ const { collectionTitle, collectionUrl, articleTitle } = Astro.props;
     </li>
     <li class="text-border">/</li>
     <li class="text-text font-medium" aria-current="page">
-      {articleTitle.length > 40 ? articleTitle.substring(0, 40) + '...' : articleTitle}
+      {articleTitle}
     </li>
   </ol>
 </nav>

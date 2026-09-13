@@ -28,4 +28,6 @@ package-lock.json
 
 **/raw/*
 download-images.sh
-process-images.js
+process-images.jsscripts/bot_utils/
+public/images/pinterest/
+workspace-utils/
