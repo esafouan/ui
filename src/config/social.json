@@ -9,6 +9,11 @@
       "name": "pinterest",
       "icon": "FaPinterest",
       "link": "https://www.pinterest.com/crochetbabyideas/"
+    },
+    {
+      "name": "instagram",
+      "icon": "FaInstagram",
+      "link": "https://www.instagram.com/yarn.ideas100k/"
     }
   ]
 }
