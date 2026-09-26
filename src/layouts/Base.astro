@@ -30,6 +30,8 @@ const { title, meta_title, description, image, noindex, canonical } =
   Astro.props;
 
 const canonicalURL = canonical ? canonical : new URL(Astro.url.pathname, Astro.site).href;
+const rawImage = image ? image : config.metadata.meta_image;
+const ogImage = rawImage.startsWith('http') ? rawImage : `${config.site.base_url}${rawImage.startsWith('/') ? '' : '/'}${rawImage}`;
 ---
 
 <!doctype html>
@@ -133,17 +135,13 @@ const canonicalURL = canonical ? canonical : new URL(Astro.url.pathname, Astro.s
     <!-- og-image -->
     <meta
       property="og:image"
-      content={`${config.site.base_url}${
-        image ? image : config.metadata.meta_image
-      }`}
+      content={ogImage}
     />
 
     <!-- twitter-image -->
     <meta
       name="twitter:image"
-      content={`${config.site.base_url}${
-        image ? image : config.metadata.meta_image
-      }`}
+      content={ogImage}
     />
     <meta name="twitter:card" content="summary_large_image" />
     <!-- Google tag (gtag.js) -->
