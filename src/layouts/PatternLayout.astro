@@ -16,7 +16,7 @@ const {
   title, description, category, 
   author, publishedAt, 
   featuredImage, curatedPatterns, faq, pinterestPins,
-  seo
+  seo, isSinglePattern, materials, yarnWeight, hookSize, gauge, abbreviations, difficulty
 } = item.data;
 
 const processedPatterns = (curatedPatterns || []).map((pattern: any) => {
@@ -105,7 +105,7 @@ const breadcrumbsData = [
             </figure>
           )}
 
-          {processedPatterns && processedPatterns.length > 0 && (
+          {processedPatterns && processedPatterns.length > 0 && !isSinglePattern && (
             <div class="mb-12">
               <div class="bg-light p-6 rounded-2xl border border-border mb-8">
                 <h2 class="text-xl font-display font-bold mb-4 text-dark flex items-center gap-2">
@@ -158,11 +158,41 @@ const breadcrumbsData = [
             </div>
           )}
           
+          {isSinglePattern && (
+            <div class="mb-12 bg-primary/5 p-8 rounded-2xl border border-primary/20">
+              <h2 class="text-2xl font-display font-bold text-dark mb-6">Pattern Details</h2>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div>
+                  <h3 class="font-bold text-dark mb-3 border-b border-border/50 pb-2">Materials Needed</h3>
+                  <ul class="space-y-2 text-text/80 list-disc list-inside">
+                    {materials?.map((m: string) => <li>{m}</li>)}
+                  </ul>
+                </div>
+                <div class="space-y-4">
+                  {difficulty && <div><strong class="text-dark">Difficulty:</strong> <span class="text-text/80">{difficulty}</span></div>}
+                  {yarnWeight && <div><strong class="text-dark">Yarn Weight:</strong> <span class="text-text/80">{yarnWeight}</span></div>}
+                  {hookSize && <div><strong class="text-dark">Hook Size:</strong> <span class="text-text/80">{hookSize}</span></div>}
+                  {gauge && <div><strong class="text-dark">Gauge:</strong> <span class="text-text/80">{gauge}</span></div>}
+                </div>
+              </div>
+              {abbreviations && abbreviations.length > 0 && (
+                <div class="mt-8">
+                  <h3 class="font-bold text-dark mb-3 border-b border-border/50 pb-2">Abbreviations (US Terms)</h3>
+                  <div class="grid grid-cols-2 md:grid-cols-3 gap-y-2 gap-x-4 text-text/80 text-sm">
+                    {abbreviations.map((abbr: any) => (
+                      <div><strong class="text-dark">{abbr.short}</strong> = {abbr.long}</div>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </div>
+          )}
+
           <div class="prose max-w-none mb-12 prose-headings:font-display prose-headings:font-bold prose-a:text-primary hover:prose-a:text-primary-dark">
              <slot />
           </div>
 
-          {processedPatterns && processedPatterns.length > 0 && (
+          {processedPatterns && processedPatterns.length > 0 && !isSinglePattern && (
             <div class="space-y-16 mb-16">
               <h2 class="text-3xl font-display font-bold mb-8 text-dark border-b border-border pb-4">The Patterns</h2>
               {processedPatterns.map((pattern: any, index: number) => {

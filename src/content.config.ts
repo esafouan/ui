@@ -99,7 +99,17 @@ const patternsCollection = defineCollection({
     publishedAt: z.coerce.date(),
     updatedAt: z.coerce.date().optional(),
     featuredImage: imageSchema,
-    curatedPatterns: z.array(curatedPatternSchema).min(1),
+    curatedPatterns: z.array(curatedPatternSchema).optional(),
+    
+    // Single Pattern Fields
+    isSinglePattern: z.boolean().default(false),
+    difficulty: z.string().optional(),
+    yarnWeight: z.string().optional(),
+    hookSize: z.string().optional(),
+    materials: z.array(z.string()).optional(),
+    gauge: z.string().optional(),
+    abbreviations: z.array(z.object({ short: z.string(), long: z.string() })).optional(),
+    
     faq: z.array(faqSchema).default([]),
     pinterestPins: z.array(imageSchema).length(2).optional(),
     seo: z.object({
