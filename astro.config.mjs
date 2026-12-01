@@ -10,7 +10,6 @@ import { defineConfig, sharpImageService } from "astro/config";
 import config from "./src/config/config.json";
 
 const isDev = process.argv.includes('dev');
-const useCloudflareAdapter = Boolean(process.env.CF_PAGES || process.env.CF_WORKERS || process.env.DEPLOY_CF);
 
 // https://astro.build/config
 export default defineConfig({
@@ -23,7 +22,7 @@ export default defineConfig({
     "/cutting-practice-worksheets/": "/fine-motor-activities/cutting-practice-worksheets/",
     "/dinosaur-worksheets/": "/animal-printables/dinosaur-worksheets/",
   },
-  adapter: useCloudflareAdapter ? cloudflare() : undefined,
+  adapter: isDev ? undefined : cloudflare(),
   image: { service: sharpImageService() },
   vite: { plugins: [tailwindcss()] },
   integrations: [
