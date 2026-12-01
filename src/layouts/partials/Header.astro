@@ -1,103 +1,224 @@
 ---
 import Logo from "@/components/Logo.astro";
-import { IoSearch } from "react-icons/io5";
+import Icon from "@/components/Icon.astro";
+import { IoSearch, IoClose, IoMenu } from "react-icons/io5";
 import menu from "@/config/menu.json";
-import social from "@/config/social.json";
-import Social from "@/components/Social.astro";
 ---
 
-<header class="w-full bg-white flex flex-col font-mono">
+<header class="w-full bg-[#F8F2E7] border-b border-[#E5DCCF] sticky top-0 z-40 transition-shadow duration-200">
   
-  {/* Top Bar */}
-  <div class="w-full bg-white py-3 px-4 md:px-8 flex flex-col sm:flex-row justify-between items-center text-xs tracking-wider text-dark border-b border-border">
-    <button onclick="window.openNewsletterModal()" class="flex items-center font-medium mb-2 sm:mb-0 hover:text-primary transition-colors text-left outline-none cursor-pointer">
-      <span class="mr-2">✨</span> Join thousands of crafters in our club &rarr;
-    </button>
-    
-    <div class="flex items-center gap-4 font-medium">
-      <a href="/contact" class="hover:text-primary transition-colors">CONTACT</a>
-      <span class="text-border">|</span>
-      <a href="/about" class="hover:text-primary transition-colors">ABOUT</a>
-      
-      {/* Social Icons */}
-      <div class="flex items-center ml-2 header-socials">
-        <Social source={social.main} className="flex gap-2" />
+  {/* Top Announcement Bar - Vertically Centered & Responsive */}
+  <div class="w-full bg-[#E8E0D1] text-[#383D36] border-b border-[#DCD3C3] text-xs font-semibold leading-normal">
+    <div class="w-full max-w-[1600px] 2xl:max-w-[1720px] mx-auto px-4 sm:px-6 lg:px-8 py-1.5 min-h-[34px] flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2 text-left min-w-0">
+        <Icon name="sparkle" class="w-3.5 h-3.5 text-[#E9A69B] shrink-0 animate-pulse inline-block" />
+        <span class="truncate sm:overflow-visible">
+          <span class="hidden md:inline">Free printable worksheets for preschool, kindergarten &amp; homeschool learners</span>
+          <span class="hidden sm:inline md:hidden">Free preschool &amp; kindergarten worksheets</span>
+          <span class="sm:hidden text-[11px] font-bold">Free Preschool &amp; Kindergarten Printables</span>
+        </span>
+      </div>
+      <div class="hidden sm:flex items-center gap-2 text-xs font-medium shrink-0">
+        <span class="text-[#365C4B] font-bold">•</span>
+        <span class="font-bold text-[#383D36]">100% Free Instant PDF Downloads</span>
       </div>
     </div>
   </div>
 
-  {/* Main Header */}
-  <div class="w-full bg-white border-y border-border py-3 px-4 md:px-8 relative">
-    <div class="container mx-auto flex items-center justify-between">
+  {/* Main Navbar */}
+  <div class="w-full">
+    <div class="w-full max-w-[1600px] 2xl:max-w-[1720px] mx-auto px-4 sm:px-6 lg:px-8 h-14 sm:h-16 flex items-center justify-between gap-3">
       
-      {/* Mobile Toggle */}
-      <input id="nav-toggle" type="checkbox" class="hidden" />
-      <label id="show-button" for="nav-toggle" class="order-1 cursor-pointer items-center text-dark lg:hidden mr-4">
-        <svg class="h-6 w-6 fill-current" viewBox="0 0 20 20">
-          <path d="M0 3h20v2H0V3z m0 6h20v2H0V9z m0 6h20v2H0V0z"></path>
-        </svg>
-      </label>
-      <label id="hide-button" for="nav-toggle" class="order-1 hidden cursor-pointer items-center text-dark lg:hidden mr-4">
-        <svg class="h-6 w-6 fill-current" viewBox="0 0 20 20">
-          <polygon points="11 9 22 9 22 11 11 11 11 22 9 22 9 11 -2 11 -2 9 9 9 9 -2 11 -2" transform="rotate(45 10 10)"></polygon>
-        </svg>
-      </label>
+      {/* Left Cluster: Logo + Desktop Navigation */}
+      <div class="flex items-center gap-3 xl:gap-5 2xl:gap-7 min-w-0">
+        
+        {/* Mobile Toggle Button (Visible on < 1280px) */}
+        <button
+          id="mobile-menu-toggle"
+          type="button"
+          class="xl:hidden p-2 text-[#383D36] hover:text-[#232622] hover:bg-[#E8E0D1] rounded-xl transition-colors shrink-0 cursor-pointer"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+          aria-controls="mobile-nav"
+        >
+          <IoMenu id="icon-menu" className="w-6 h-6 block" />
+          <IoClose id="icon-close" className="w-6 h-6 hidden" />
+        </button>
 
-      {/* Logo */}
-      <div class="order-2 lg:order-1 flex-shrink-0 mr-auto lg:mr-0 z-10">
-        <Logo />
+        {/* Brand Logo */}
+        <div class="shrink-0 flex items-center">
+          <Logo imgClass="h-7.5 sm:h-8.5 xl:h-9 w-auto object-contain" />
+        </div>
+
+        {/* Desktop Navigation (6 Main Categories, strictly single line) */}
+        <nav
+          id="desktop-nav"
+          class="hidden xl:flex items-center gap-1 xl:gap-1.5 2xl:gap-2 font-heading text-[#383D36]"
+          aria-label="Main Navigation"
+        >
+          {menu.main.map((item) => (
+            item.hasChildren && item.children ? (
+              <div class="relative group">
+                <a
+                  href={item.url}
+                  class="inline-flex items-center gap-1 px-2.5 py-1.5 xl:px-3 2xl:px-3.5 rounded-full text-[13px] xl:text-[13.5px] 2xl:text-[14px] font-bold text-[#383D36] hover:bg-[#E8E0D1] hover:text-[#232622] transition-colors whitespace-nowrap"
+                  aria-haspopup="true"
+                >
+                  <span>{item.name}</span>
+                  <svg
+                    class="w-3.5 h-3.5 text-[#383D36]/70 group-hover:rotate-180 group-focus-within:rotate-180 transition-transform duration-200 origin-center shrink-0"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                  >
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7" />
+                  </svg>
+                </a>
+
+                {/* Dropdown Menu */}
+                <div class="absolute top-full left-0 pt-2 hidden group-hover:block group-focus-within:block z-50">
+                  <div class="bg-white rounded-2xl border border-[#E5DCCF] shadow-xl p-2.5 min-w-[240px] animate-fadeIn">
+                    <div class="px-3 py-1.5 text-[11px] font-mono font-bold uppercase tracking-wider text-[#365C4B] border-b border-[#E5DCCF]/60 mb-1">
+                      {item.name}
+                    </div>
+                    <div class="space-y-0.5">
+                      {item.children.map((sub) => (
+                        <a
+                          href={sub.url}
+                          class="block px-3 py-1.5 rounded-lg text-xs font-semibold text-[#383D36] hover:bg-[#E8E0D1] hover:text-[#232622] transition-colors whitespace-nowrap"
+                        >
+                          {sub.name}
+                        </a>
+                      ))}
+                    </div>
+                    <div class="pt-1.5 mt-1.5 border-t border-[#E5DCCF]/60">
+                      <a
+                        href={item.url}
+                        class="block px-3 py-1.5 text-xs font-bold text-[#365C4B] hover:text-[#232622] transition-colors"
+                      >
+                        Browse All {item.name} &rarr;
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            ) : (
+              <a
+                href={item.url}
+                class="inline-flex items-center px-2.5 py-1.5 xl:px-3 2xl:px-3.5 rounded-full text-[13px] xl:text-[13.5px] 2xl:text-[14px] font-bold text-[#383D36] hover:bg-[#E8E0D1] hover:text-[#232622] transition-colors whitespace-nowrap"
+              >
+                {item.name}
+              </a>
+            )
+          ))}
+        </nav>
       </div>
 
-      {/* Nav Links */}
-      <nav id="nav-menu" class="hidden absolute top-full left-0 w-full bg-white border-b border-border p-4 lg:p-0 lg:static lg:w-auto lg:border-none lg:flex items-center gap-10 font-primary font-medium text-dark tracking-wide text-base z-50 order-4 lg:order-2">
-        <div class="flex flex-col lg:flex-row gap-4 lg:gap-8">
-          {menu.main.map((item) => (
-            <a href={item.url} class="hover:text-primary transition-colors py-2 lg:py-0 border-b border-border/50 lg:border-none">{item.name}</a>
-          ))}
-        </div>
-      </nav>
-
-      {/* Search Button */}
-      <div class="order-3 flex-shrink-0 ml-auto lg:ml-0 z-10">
-        <a href="/search" class="w-12 h-12 rounded-full border border-border bg-white text-dark hover:border-primary hover:text-primary transition-all flex items-center justify-center shadow-sm">
-          <IoSearch className="w-5 h-5" />
+      {/* Right Cluster: Search Button */}
+      <div class="flex items-center gap-2 shrink-0">
+        <a
+          href="/search/"
+          class="inline-flex items-center gap-2 px-3 sm:px-3.5 py-1.5 sm:py-2 rounded-full border border-[#E5DCCF] bg-[#F8F2E7] text-[#383D36] hover:border-[#A9B98B] hover:bg-[#E8E0D1] text-xs sm:text-sm font-bold transition-all shadow-xs shrink-0"
+          aria-label="Search printables"
+        >
+          <IoSearch className="w-4 h-4 text-[#383D36] shrink-0" />
+          <span class="hidden sm:inline">Search</span>
         </a>
       </div>
-      
+
+    </div>
+
+    {/* Accessible Mobile Navigation Drawer (< 1280px) */}
+    <div
+      id="mobile-nav"
+      class="hidden xl:hidden border-t border-[#E5DCCF] bg-white px-4 sm:px-6 py-4 shadow-lg animate-fadeIn"
+    >
+      {/* Mobile Search Form */}
+      <div class="mb-4">
+        <form action="/search/" method="get" class="relative flex items-center">
+          <input
+            type="search"
+            name="q"
+            placeholder="Search preschool worksheets..."
+            class="w-full px-4 py-2.5 pl-10 rounded-xl border border-[#E5DCCF] bg-[#F8F2E7] text-xs sm:text-sm text-[#383D36] placeholder-[#383D36]/50 focus:outline-hidden focus:border-[#365C4B]"
+          />
+          <IoSearch className="w-4 h-4 text-[#383D36]/60 absolute left-3 pointer-events-none" />
+        </form>
+      </div>
+
+      <div class="flex flex-col gap-1 font-heading max-h-[70vh] overflow-y-auto">
+        {menu.main.map((item) => (
+          <div class="py-1 border-b border-[#E5DCCF]/50 last:border-none">
+            <a
+              href={item.url}
+              class="flex items-center justify-between px-3 py-2 rounded-xl text-sm sm:text-base font-bold text-[#383D36] hover:bg-[#F8F2E7] transition-colors min-h-[44px]"
+            >
+              <span>{item.name}</span>
+              {item.hasChildren && (
+                <span class="text-xs font-mono text-[#365C4B] font-semibold">View &rarr;</span>
+              )}
+            </a>
+            {item.hasChildren && item.children && (
+              <div class="pl-4 pr-2 pb-2 pt-0.5 grid grid-cols-1 gap-1">
+                {item.children.map((sub) => (
+                  <a
+                    href={sub.url}
+                    class="block px-3 py-1.5 rounded-lg text-xs font-medium text-[#383D36]/80 hover:text-[#383D36] hover:bg-[#F8F2E7] transition-colors min-h-[36px] flex items-center"
+                  >
+                    • {sub.name}
+                  </a>
+                ))}
+              </div>
+            )}
+          </div>
+        ))}
+
+        <div class="pt-3 mt-1 border-t border-[#E5DCCF] flex items-center justify-between text-xs font-bold text-[#383D36]/70 px-3">
+          <a href="/about/" class="hover:text-[#383D36]">About Wondoodle</a>
+          <a href="/contact/" class="hover:text-[#383D36]">Contact</a>
+        </div>
+      </div>
     </div>
   </div>
 
-  <style>
-    .header-socials :global(li) {
-      display: inline-block;
+  <script is:inline>
+    function setupMobileMenu() {
+      const toggleBtn = document.getElementById("mobile-menu-toggle");
+      const iconMenu = document.getElementById("icon-menu");
+      const iconClose = document.getElementById("icon-close");
+      const mobileNav = document.getElementById("mobile-nav");
+
+      if (!toggleBtn || !mobileNav) return;
+
+      // Remove any existing click handler to prevent double firing
+      toggleBtn.onclick = function(e) {
+        e.preventDefault();
+        const isHidden = mobileNav.classList.contains("hidden");
+        if (isHidden) {
+          mobileNav.classList.remove("hidden");
+          if (iconMenu) { iconMenu.classList.remove("block"); iconMenu.classList.add("hidden"); }
+          if (iconClose) { iconClose.classList.remove("hidden"); iconClose.classList.add("block"); }
+          toggleBtn.setAttribute("aria-expanded", "true");
+        } else {
+          mobileNav.classList.add("hidden");
+          if (iconMenu) { iconMenu.classList.remove("hidden"); iconMenu.classList.add("block"); }
+          if (iconClose) { iconClose.classList.remove("block"); iconClose.classList.add("hidden"); }
+          toggleBtn.setAttribute("aria-expanded", "false");
+        }
+      };
+
+      mobileNav.querySelectorAll("a").forEach(function(link) {
+        link.onclick = function() {
+          mobileNav.classList.add("hidden");
+          if (iconMenu) { iconMenu.classList.remove("hidden"); iconMenu.classList.add("block"); }
+          if (iconClose) { iconClose.classList.remove("block"); iconClose.classList.add("hidden"); }
+          toggleBtn.setAttribute("aria-expanded", "false");
+        };
+      });
     }
-    .header-socials :global(a) {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      width: 1.75rem;
-      height: 1.75rem;
-      border-radius: 9999px;
-      background-color: var(--theme-color, #707567);
-      color: white;
-      transition: opacity 0.2s;
-    }
-    .header-socials :global(a:hover) {
-      opacity: 0.8;
-    }
-    .header-socials :global(svg) {
-      width: 0.875rem;
-      height: 0.875rem;
-      fill: currentColor;
-    }
-    #nav-toggle:checked ~ #nav-menu {
-      display: flex;
-    }
-    #nav-toggle:checked ~ #show-button {
-      display: none;
-    }
-    #nav-toggle:checked ~ #hide-button {
-      display: flex;
-    }
-  </style>
+
+    setupMobileMenu();
+    document.addEventListener("astro:page-load", setupMobileMenu);
+  </script>
 </header>

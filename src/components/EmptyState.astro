@@ -1,0 +1,38 @@
+---
+export interface Props {
+  title?: string;
+  message?: string;
+  actionText?: string;
+  actionUrl?: string;
+}
+
+const {
+  title = "No Printables Found",
+  message = "We couldn't find any resources matching your search. Try another keyword or explore our categories below.",
+  actionText = "Explore All Categories",
+  actionUrl = "/",
+} = Astro.props;
+---
+
+<div class="text-center py-14 px-6 bg-white rounded-[20px] border border-[#E5DCCF] shadow-xs my-10 max-w-lg mx-auto">
+  <div class="max-w-[160px] mx-auto mb-4">
+    <img
+      src="/images/illustrations/empty-search.svg"
+      alt="No printables found"
+      class="w-full h-auto"
+      width="160"
+      height="120"
+      loading="lazy"
+    />
+  </div>
+  <h3 class="font-display font-bold text-2xl text-[#383D36] mb-2">{title}</h3>
+  <p class="text-sm md:text-base text-[#383D36]/75 mb-6 leading-relaxed max-w-sm mx-auto">
+    {message}
+  </p>
+  <a
+    href={actionUrl}
+    class="btn btn-primary text-sm px-6 py-2.5 inline-flex items-center"
+  >
+    {actionText}
+  </a>
+</div>

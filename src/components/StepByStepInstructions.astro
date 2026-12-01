@@ -1,0 +1,40 @@
+---
+import Icon from "@/components/Icon.astro";
+
+export interface Props {
+  steps?: string[];
+}
+
+const {
+  steps = [
+    "Download the free printable PDF file to your device.",
+    "Open in your browser or PDF viewer and print on standard US Letter (8.5 × 11 in) paper.",
+    "Prepare age-appropriate writing, coloring, or cutting materials for your little learner.",
+    "Encourage child-led exploration with friendly supervision and celebrate their progress!"
+  ]
+} = Astro.props;
+---
+
+<div class="my-10 p-6 md:p-8 rounded-[20px] bg-[#EAE3D2] border border-[#E5DCCF] shadow-xs">
+  <div class="flex items-center gap-3 mb-6">
+    <div class="w-10 h-10 rounded-xl bg-white text-[#365C4B] flex items-center justify-center shadow-xs shrink-0">
+      <Icon name="file" class="w-5 h-5 text-[#365C4B]" />
+    </div>
+    <h3 class="font-display font-bold text-xl md:text-2xl text-[#383D36] m-0">
+      How to Use This Printable
+    </h3>
+  </div>
+
+  <ol class="space-y-4">
+    {steps.map((step, idx) => (
+      <li class="flex items-start gap-4">
+        <span class="w-7 h-7 rounded-full bg-[#365C4B] text-white flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">
+          {idx + 1}
+        </span>
+        <p class="text-sm md:text-base text-[#383D36] leading-relaxed m-0 font-medium">
+          {step}
+        </p>
+      </li>
+    ))}
+  </ol>
+</div>

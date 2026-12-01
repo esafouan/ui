@@ -1,66 +1,37 @@
 ---
-import Social from "@/components/Social.astro";
-import social from "@/config/social.json";
+import config from "@/config/config.json";
 
-interface Props {
-  authorId: string;
-}
-
-const { authorId } = Astro.props;
-
-const author = { 
-  data: {
-    title: "YarnIdeas Team",
-    description: "We spend hours hunting down the absolute best, 100% human-made patterns from independent designers so you don't have to.",
-    image: "/images/logo.png"
-  } 
+const author = {
+  title: "Wondoodle Editorial",
+  description: "We create clean, ink-friendly educational printable worksheets and hands-on activities to make learning fun at home and in the classroom.",
+  image: "/images/brand/favicon.svg",
 };
-const authorName = author.data.title;
-author.data.social = social.main;
 ---
-{author && (
-  <div class="bg-white rounded-3xl p-8 flex flex-col items-center text-center shadow-md relative overflow-hidden border border-border/20">
-    
-    {author.data.image && (
-      <div class="w-32 h-32 mb-6 mx-auto rounded-full p-1 border-2 border-primary/20 relative">
-        <img 
-          src={author.data.image} 
-          alt={authorName} 
-          class="w-full h-full object-cover rounded-full shadow-sm"
-        />
-        {/* Decorative elements */}
-        <div class="absolute -top-2 -right-2 text-primary opacity-60">
-          <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24">
-            <path d="M12 2l2.4 7.2h7.6l-6 4.8 2.4 7.2-6-4.8-6 4.8 2.4-7.2-6-4.8h7.6z" />
-          </svg>
-        </div>
-        <div class="absolute bottom-2 -left-3 text-dusty-rose opacity-60">
-          <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
-            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
-          </svg>
-        </div>
-      </div>
-    )}
-    
-    <div class="mb-1 text-primary font-display italic text-3xl font-bold tracking-wide">Hey!</div>
-    <h3 class="font-display font-bold text-dark text-sm uppercase tracking-widest mb-4">
-      Meet The {authorName}
-    </h3>
-    
-    {author.data.description && (
-      <p class="text-text/70 text-sm leading-relaxed mb-8 font-light">
-        {author.data.description}
-      </p>
-    )}
-    
-    <a href={`/about`} class="inline-block bg-primary/20 text-primary-dark hover:bg-primary hover:text-white transition-colors px-8 py-2.5 rounded-full font-bold text-sm mb-8 shadow-sm">
-      Read More →
-    </a>
-    
-    {author.data.social && (
-      <div class="flex justify-center w-full pt-6 border-t border-border/30">
-        <Social source={author.data.social} className="social-icons" />
-      </div>
-    )}
+
+<div class="bg-white rounded-[20px] p-6 flex flex-col items-center text-center shadow-xs border border-[#E5DCCF]">
+  <div class="w-16 h-16 mb-4 rounded-full p-1 border-2 border-[#365C4B]/20 flex items-center justify-center bg-[#EAE3D2]">
+    <img 
+      src={author.image} 
+      alt="Wondoodle" 
+      class="w-10 h-10 object-contain"
+    />
   </div>
-)}
+  
+  <div class="font-display font-bold text-lg text-[#383D36] mb-1">
+    {author.title}
+  </div>
+  <p class="text-xs text-[#365C4B] font-mono font-semibold uppercase tracking-wider mb-3">
+    {config.site.tagline}
+  </p>
+  
+  <p class="text-xs text-[#383D36]/80 leading-relaxed mb-4">
+    {author.description}
+  </p>
+  
+  <a 
+    href="/about/" 
+    class="text-xs font-bold text-[#365C4B] hover:text-[#284437] hover:underline"
+  >
+    Learn More About Us &rarr;
+  </a>
+</div>

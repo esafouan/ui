@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="100%" height="100%" fill="none" role="img" aria-label="Preschool Worksheets - Matching, sorting, shapes, and early learning worksheets">
+  <defs>
+    <filter id="cat-shadow-4" x="-10%" y="-10%" width="120%" height="120%" filterUnits="userSpaceOnUse">
+      <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#383D36" flood-opacity="0.06" />
+    </filter>
+  </defs>
+
+  <!-- Circular Soft Background Badge -->
+  <circle cx="200" cy="150" r="120" fill="#365C4B" fill-opacity="0.15" />
+  <circle cx="200" cy="150" r="105" fill="#FFFFFF" stroke="#E5DCCF" stroke-width="2" />
+
+  <!-- Background Decorative Stars & Sparkles -->
+  <path d="M125 75 Q130 83 138 83 Q130 83 125 91 Q120 83 112 83 Q120 83 125 75 Z" fill="#F2D28B" stroke="#383D36" stroke-width="1.5" />
+  <path d="M280 80 Q284 86 290 86 Q284 86 280 92 Q276 86 270 86 Q276 86 280 80 Z" fill="#E9A69B" stroke="#383D36" stroke-width="1.5" />
+  <circle cx="115" cy="160" r="4" fill="#A9B98B" />
+  <circle cx="285" cy="150" r="4.5" fill="#F2D28B" />
+
+  <!-- Educational Clipboard & Worksheet (Center) -->
+  <g transform="translate(135, 70)" filter="url(#cat-shadow-4)">
+    <!-- Wooden Clipboard Backing -->
+    <rect width="130" height="175" rx="14" fill="#E8E0D1" stroke="#383D36" stroke-width="2.5" />
+    
+    <!-- Metal Clip Top -->
+    <rect x="40" y="-8" width="50" height="18" rx="6" fill="#365C4B" stroke="#383D36" stroke-width="2" />
+    <circle cx="65" cy="1" r="3.5" fill="#F8F2E7" />
+
+    <!-- Paper Worksheet -->
+    <rect x="10" y="16" width="110" height="148" rx="8" fill="#FFFFFF" stroke="#E5DCCF" stroke-width="1.5" />
+
+    <!-- Worksheet Content: Matching Shapes & Checkmarks -->
+    <g transform="translate(18, 28)">
+      <!-- Row 1: Star shape matching -->
+      <path d="M12 2 Q14 7 18 7 Q14 7 12 12 Q10 7 6 7 Q10 7 12 2 Z" fill="#F2D28B" stroke="#383D36" stroke-width="1.2" />
+      <line x1="30" y1="7" x2="60" y2="7" stroke="#383D36" stroke-width="1.8" stroke-dasharray="3 3" />
+      <circle cx="75" cy="7" r="7" fill="#A9B98B" fill-opacity="0.3" stroke="#A9B98B" stroke-width="1.2" />
+      <path d="M72 7 L74 9 L78 5" stroke="#365C4B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+
+      <!-- Row 2: Circle shape matching -->
+      <circle cx="12" cy="32" r="6" fill="#E9A69B" stroke="#383D36" stroke-width="1.2" />
+      <line x1="30" y1="32" x2="60" y2="32" stroke="#383D36" stroke-width="1.8" stroke-dasharray="3 3" />
+      <circle cx="75" cy="32" r="7" fill="#A9B98B" fill-opacity="0.3" stroke="#A9B98B" stroke-width="1.2" />
+      <path d="M72 32 L74 34 L78 30" stroke="#365C4B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+
+      <!-- Row 3: Triangle shape matching -->
+      <polygon points="12,50 6,62 18,62" fill="#A9B98B" stroke="#383D36" stroke-width="1.2" />
+      <line x1="30" y1="56" x2="60" y2="56" stroke="#383D36" stroke-width="1.8" stroke-dasharray="3 3" />
+      <circle cx="75" cy="56" r="7" fill="#A9B98B" fill-opacity="0.3" stroke="#A9B98B" stroke-width="1.2" />
+      <path d="M72 56 L74 58 L78 54" stroke="#365C4B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+
+      <!-- Row 4: Square shape matching -->
+      <rect x="7" y="78" width="10" height="10" rx="2" fill="#F8F2E7" stroke="#383D36" stroke-width="1.2" />
+      <line x1="30" y1="83" x2="60" y2="83" stroke="#383D36" stroke-width="1.8" stroke-dasharray="3 3" />
+      <circle cx="75" cy="83" r="7" fill="#A9B98B" fill-opacity="0.3" stroke="#A9B98B" stroke-width="1.2" />
+      <path d="M72 83 L74 85 L78 81" stroke="#365C4B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+
+      <!-- Gold Star Sticker at bottom -->
+      <g transform="translate(26, 105)">
+        <polygon points="12,0 15,9 24,9 17,15 20,24 12,18 4,24 7,15 0,9 9,9" fill="#F2D28B" stroke="#383D36" stroke-width="1.5" />
+        <circle cx="12" cy="12" r="3" fill="#FFFFFF" />
+      </g>
+    </g>
+  </g>
+
+  <!-- Big Smiling Ruler & Crayon (Foreground Floating) -->
+  <g transform="translate(240, 150) rotate(22)" filter="url(#cat-shadow-4)">
+    <rect width="22" height="100" rx="6" fill="#F2D28B" stroke="#383D36" stroke-width="2.2" />
+    <!-- Ruler markings -->
+    <line x1="0" y1="15" x2="10" y2="15" stroke="#383D36" stroke-width="1.5" />
+    <line x1="0" y1="30" x2="14" y2="30" stroke="#383D36" stroke-width="1.8" />
+    <line x1="0" y1="45" x2="10" y2="45" stroke="#383D36" stroke-width="1.5" />
+    <line x1="0" y1="60" x2="14" y2="60" stroke="#383D36" stroke-width="1.8" />
+    <line x1="0" y1="75" x2="10" y2="75" stroke="#383D36" stroke-width="1.5" />
+    <line x1="0" y1="90" x2="14" y2="90" stroke="#383D36" stroke-width="1.8" />
+  </g>
+
+  <!-- Friendly Crayon (Left Foreground) -->
+  <g transform="translate(100, 180) rotate(-28)" filter="url(#cat-shadow-4)">
+    <polygon points="8,0 0,16 16,16" fill="#E9A69B" stroke="#383D36" stroke-width="2" />
+    <rect x="0" y="16" width="16" height="52" rx="3" fill="#E9A69B" stroke="#383D36" stroke-width="2" />
+    <rect x="0" y="24" width="16" height="32" fill="#F8F2E7" stroke="#383D36" stroke-width="1.5" />
+    <line x1="0" y1="40" x2="16" y2="40" stroke="#383D36" stroke-width="1.5" />
+  </g>
+</svg>

@@ -1,0 +1,87 @@
+---
+import Base from "@/layouts/Base.astro";
+import Breadcrumbs from "@/components/Breadcrumbs.astro";
+import config from "@/config/config.json";
+
+const breadcrumbs = [
+  { name: "Home", url: "/" },
+  { name: "Copyright & DMCA", url: "/copyright-and-dmca/" },
+];
+
+const canonicalUrl = `${config.site.base_url}/copyright-and-dmca/`;
+const contactEmail = config.contactinfo.email || "hello@yarnideas.com";
+---
+
+<Base
+  title="Copyright & DMCA Policy — Wondoodle"
+  description="Wondoodle Copyright and Digital Millennium Copyright Act (DMCA) policy. How to submit copyright inquiries and takedown notices."
+  canonical={canonicalUrl}
+>
+  <div class="w-full bg-[#F8F2E7] pb-24">
+    <!-- Header -->
+    <section class="bg-[#EAE3D2] border-b border-[#E5DCCF] pt-8 pb-12 md:py-14 text-center">
+      <div class="container mx-auto px-4 md:px-8 max-w-4xl">
+        <div class="flex justify-center mb-2">
+          <Breadcrumbs items={breadcrumbs} />
+        </div>
+        <h1 class="font-display font-bold text-3xl sm:text-4xl text-[#383D36] mb-2">
+          Copyright &amp; DMCA Policy
+        </h1>
+        <p class="text-xs sm:text-sm text-[#383D36]/80">
+          Last Updated: November 25, 2026
+        </p>
+      </div>
+    </section>
+
+    <!-- Main Content -->
+    <div class="container mx-auto px-4 md:px-8 max-w-3xl pt-12 prose prose-headings:font-display prose-headings:text-[#383D36] prose-p:text-[#383D36] prose-p:leading-relaxed text-sm md:text-base">
+      
+      <div class="p-4 rounded-xl bg-[#EAE3D2] border border-[#E5DCCF] text-xs text-[#383D36]/80 not-prose mb-8">
+        <strong>Notice &amp; Policy Template:</strong> Wondoodle respects the intellectual property rights of artists, educators, and authors. We comply with the provisions of Title 17, United States Code, Section 512 (Digital Millennium Copyright Act).
+      </div>
+
+      <h2>1. Intellectual Property Ownership</h2>
+      <p>
+        Unless otherwise attributed, all original educational worksheets, illustrations, vector graphics, logos, layout designs, and text content published on <strong>https://yarnideas.com</strong> are the property of Wondoodle and are protected under United States and international copyright treaties.
+      </p>
+
+      <h2>2. DMCA Takedown Notice Procedure</h2>
+      <p>
+        If you are a copyright owner or an agent authorized to act on behalf of one, and you believe in good faith that any material available on our website infringes upon your copyright, you may submit a formal notification pursuant to the DMCA by providing our Designated Copyright Agent with the following written information:
+      </p>
+      <ol>
+        <li><strong>Identification of the Copyrighted Work:</strong> A description of the copyrighted work that you claim has been infringed, or a representative list if multiple works are involved.</li>
+        <li><strong>Identification of the Allegedly Infringing Material:</strong> The exact URL (webpage link) or file location on Wondoodle where the disputed material is located so we can verify its presence.</li>
+        <li><strong>Your Contact Information:</strong> Your full legal name, physical mailing address, telephone number, and active email address.</li>
+        <li><strong>Good Faith Statement:</strong> A statement that you have a good faith belief that the disputed use of the material is not authorized by the copyright owner, its agent, or the law.</li>
+        <li><strong>Penalty of Perjury Statement:</strong> A statement made under penalty of perjury that the information in your notice is accurate and that you are the copyright owner or authorized to act on the owner's behalf.</li>
+        <li><strong>Signature:</strong> An electronic or physical signature of the person authorized to act on behalf of the copyright owner.</li>
+      </ol>
+
+      <h2>3. Designated Copyright Agent Contact</h2>
+      <p>
+        Please send all DMCA notices and copyright communications to our designated agent via email:
+      </p>
+      <div class="p-5 rounded-xl bg-[#EAE3D2] border border-[#A9B98B]/50 not-prose my-6 text-sm">
+        <strong class="font-display text-base text-[#383D36] block mb-1">Wondoodle Copyright Agent</strong>
+        <div>Attn: DMCA Takedown Department</div>
+        <div>Email: <a href={`mailto:${contactEmail}?subject=DMCA%20Notice`} class="font-bold text-[#365C4B] underline hover:text-[#A9B98B]">{contactEmail}</a></div>
+        <div>Website: https://yarnideas.com</div>
+      </div>
+      <p>
+        Upon receipt of a valid and complete DMCA takedown notice, we will expeditiously remove or disable access to the infringing content in accordance with federal law.
+      </p>
+
+      <h2>4. Counter-Notification Procedure</h2>
+      <p>
+        If content you submitted was removed as a result of a DMCA notice and you believe the removal was the result of mistake or misidentification, you may submit a counter-notification containing:
+      </p>
+      <ul>
+        <li>Identification of the material that was removed and the URL where it previously appeared.</li>
+        <li>A statement under penalty of perjury that you have a good faith belief that the material was removed or disabled as a result of mistake or misidentification.</li>
+        <li>Your name, address, telephone number, and consent to the jurisdiction of the Federal District Court.</li>
+        <li>Your physical or electronic signature.</li>
+      </ul>
+    </div>
+  </div>
+</Base>

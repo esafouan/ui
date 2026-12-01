@@ -1,0 +1,138 @@
+---
+export interface Props {
+  name: "star" | "sparkle" | "cloud" | "flower" | "wiggle" | "paper-plane" | "pencil-doodle" | "dot-cluster";
+  class?: string;
+  color?: string;
+  size?: number | string;
+}
+
+const {
+  name,
+  class: className = "",
+  color = "currentColor",
+  size = 24,
+} = Astro.props;
+---
+
+{name === "star" && (
+  <svg 
+    viewBox="0 0 24 24" 
+    width={size} 
+    height={size} 
+    fill={color} 
+    stroke="#383D36" 
+    stroke-width="1.5" 
+    stroke-linecap="round" 
+    stroke-linejoin="round"
+    class={className}
+    aria-hidden="true"
+  >
+    <polygon points="12,2 15,8.5 22,9.3 17,14 18.5,21 12,17.5 5.5,21 7,14 2,9.3 9,8.5" />
+  </svg>
+)}
+
+{name === "sparkle" && (
+  <svg 
+    viewBox="0 0 24 24" 
+    width={size} 
+    height={size} 
+    fill={color} 
+    stroke="#383D36" 
+    stroke-width="1.2"
+    class={className}
+    aria-hidden="true"
+  >
+    <path d="M12 2 Q13.5 9 20 12 Q13.5 15 12 22 Q10.5 15 4 12 Q10.5 9 12 2 Z" />
+  </svg>
+)}
+
+{name === "cloud" && (
+  <svg 
+    viewBox="0 0 32 24" 
+    width={size} 
+    height={size} 
+    fill={color} 
+    stroke="#383D36" 
+    stroke-width="1.5"
+    class={className}
+    aria-hidden="true"
+  >
+    <path d="M7 19 C4 19 2 17 2 14 C2 11.5 3.8 9.5 6.2 9.1 C7 5.5 10 3 14 3 C18.5 3 22 6.5 22 11 C22 11.3 22 11.7 21.9 12 C24.2 12.3 26 14.2 26 16.5 C26 19 24 21 21.5 21 L7 21" />
+  </svg>
+)}
+
+{name === "flower" && (
+  <svg 
+    viewBox="0 0 24 24" 
+    width={size} 
+    height={size} 
+    class={className}
+    aria-hidden="true"
+  >
+    <circle cx="12" cy="7" r="4" fill={color} stroke="#383D36" stroke-width="1.2" />
+    <circle cx="17" cy="12" r="4" fill={color} stroke="#383D36" stroke-width="1.2" />
+    <circle cx="12" cy="17" r="4" fill={color} stroke="#383D36" stroke-width="1.2" />
+    <circle cx="7" cy="12" r="4" fill={color} stroke="#383D36" stroke-width="1.2" />
+    <circle cx="12" cy="12" r="3.5" fill="#F2D28B" stroke="#383D36" stroke-width="1.2" />
+  </svg>
+)}
+
+{name === "wiggle" && (
+  <svg 
+    viewBox="0 0 100 16" 
+    width={size} 
+    height={typeof size === "number" ? Math.round(size * 0.16) : size} 
+    fill="none" 
+    class={className}
+    aria-hidden="true"
+  >
+    <path d="M2 8 Q 25 15, 50 8 T 98 8" stroke={color} stroke-width="4" stroke-linecap="round" />
+  </svg>
+)}
+
+{name === "paper-plane" && (
+  <svg 
+    viewBox="0 0 32 32" 
+    width={size} 
+    height={size} 
+    fill="none" 
+    class={className}
+    aria-hidden="true"
+  >
+    <polygon points="2,16 30,2 20,28 14,18" fill={color} stroke="#383D36" stroke-width="1.8" stroke-linejoin="round" />
+    <line x1="30" y1="2" x2="14" y2="18" stroke="#383D36" stroke-width="1.5" />
+  </svg>
+)}
+
+{name === "pencil-doodle" && (
+  <svg 
+    viewBox="0 0 24 24" 
+    width={size} 
+    height={size} 
+    fill="none" 
+    stroke={color} 
+    stroke-width="1.8" 
+    stroke-linecap="round" 
+    stroke-linejoin="round"
+    class={className}
+    aria-hidden="true"
+  >
+    <path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z" />
+  </svg>
+)}
+
+{name === "dot-cluster" && (
+  <svg 
+    viewBox="0 0 32 32" 
+    width={size} 
+    height={size} 
+    class={className}
+    aria-hidden="true"
+  >
+    <circle cx="8" cy="8" r="3" fill={color} />
+    <circle cx="20" cy="6" r="2" fill="#E9A69B" />
+    <circle cx="26" cy="16" r="3.5" fill="#365C4B" fill-opacity="0.5" />
+    <circle cx="10" cy="22" r="2.5" fill="#A9B98B" />
+    <circle cx="20" cy="24" r="3" fill={color} />
+  </svg>
+)}

@@ -1,177 +1,167 @@
 ---
 import Base from "@/layouts/Base.astro";
-import NewsletterCard from "@/components/NewsletterCard.astro";
+import Breadcrumbs from "@/components/Breadcrumbs.astro";
+import Icon from "@/components/Icon.astro";
+import config from "@/config/config.json";
 
-const StarGroup = `
-<div class="flex items-center gap-2 mb-2 text-primary/20 justify-center">
-  <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-  <svg class="w-5 h-5 fill-current text-primary" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
-  <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-</div>
-`;
+const breadcrumbs = [
+  { name: "Home", url: "/" },
+  { name: "About Us", url: "/about/" },
+];
+
+const canonicalUrl = `${config.site.base_url}/about/`;
+
+const aboutSchema = {
+  "@context": "https://schema.org",
+  "@type": "AboutPage",
+  "name": "About Wondoodle",
+  "description": "Learn about Wondoodle, our educational mission, and how we provide free, screen-free printable learning activities for young children, parents, and educators.",
+  "url": canonicalUrl,
+  "publisher": {
+    "@type": "Organization",
+    "name": "Wondoodle",
+    "url": config.site.base_url,
+  }
+};
 ---
-<Base title="About Us">
-    
-    {/* 1. Hero & Authors Section */}
-    <section class="bg-primary/5 py-16 md:py-24 px-4 sm:px-6 lg:px-8 relative overflow-hidden border-b border-border">
-        <div class="container mx-auto relative z-10">
-            <div class="flex flex-col items-center justify-center max-w-3xl mx-auto text-center">
-                <div set:html={StarGroup} />
-                <h3 class="font-display italic text-3xl md:text-4xl text-primary mb-2">Hey there</h3>
-                <h2 class="font-display font-bold text-3xl md:text-4xl md:text-5xl text-dark mb-6 leading-tight">Meet The Curation Team</h2>
-                
-                <p class="text-text font-primary text-base md:text-lg mb-4 leading-relaxed font-medium">
-                    Tired of clicking on beautiful crochet pictures, only to realize they are impossible AI-generated fakes? So are we.
-                </p>
-                <p class="text-text font-primary text-sm md:text-base mb-8 leading-relaxed">
-                    YarnIdeas was born from a shared frustration. We spend hours hunting down the absolute best, 100% human-made patterns from independent designers so you don't have to. Real stitches, by real makers.
-                </p>
-                
-                <div class="flex justify-center gap-3">
-                    <a href="https://www.facebook.com/profile.php?id=61593933617792" class="w-10 h-10 rounded-full bg-border flex items-center justify-center text-white hover:opacity-80 transition-opacity shadow-sm" aria-label="Facebook">
-                        <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M22.675 0h-21.35c-.732 0-1.325.593-1.325 1.325v21.351c0 .731.593 1.324 1.325 1.324h11.495v-9.294h-3.128v-3.622h3.128v-2.671c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.312h3.587l-.467 3.622h-3.12v9.293h6.116c.73 0 1.323-.593 1.323-1.325v-21.35c0-.732-.593-1.325-1.325-1.325z"/></svg>
-                    </a>
-                    <a href="https://www.pinterest.com/crochetbabyideas/" class="w-10 h-10 rounded-full bg-primary flex items-center justify-center text-white hover:opacity-80 transition-opacity shadow-sm" aria-label="Pinterest">
-                        <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12.017 0c-6.627 0-12 5.373-12 12 0 5.084 3.163 9.426 7.627 11.174-.105-.949-.2-2.406.042-3.439.219-.937 1.406-5.957 1.406-5.957s-.359-.72-.359-1.781c0-1.663.967-2.911 2.168-2.911 1.024 0 1.518.769 1.518 1.688 0 1.029-.653 2.567-.992 3.992-.285 1.193.6 2.165 1.775 2.165 2.128 0 3.768-2.245 3.768-5.487 0-2.861-2.063-4.869-5.008-4.869-3.41 0-5.409 2.562-5.409 5.199 0 1.033.394 2.143.889 2.741.099.12.112.225.085.345-.09.375-.293 1.199-.334 1.363-.053.225-.172.271-.401.165-1.495-.69-2.433-2.878-2.433-4.646 0-3.776 2.748-7.252 7.951-7.252 4.168 0 7.41 2.967 7.41 6.923 0 4.135-2.607 7.462-6.233 7.462-1.214 0-2.354-.629-2.758-1.379l-.749 2.848c-.269 1.045-1.004 2.352-1.498 3.146 1.123.345 2.306.535 3.55.535 6.627 0 12-5.373 12-12 0-6.627-5.373-12-12-12z"/></svg>
-                    </a>
-                    <a href="https://www.instagram.com/yarn.ideas100k/" class="w-10 h-10 rounded-full bg-secondary flex items-center justify-center text-white hover:opacity-80 transition-opacity shadow-sm" aria-label="Instagram">
-                        <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg>
-                    </a>
-                </div>
-            </div>
-        </div>
-    </section>
 
-    {/* 2. Philosophy Section */}
-    <section class="bg-white py-20 px-4 border-b border-border">
-        <div class="container mx-auto max-w-5xl text-center">
-            <span class="text-primary-dark font-display font-bold tracking-widest uppercase text-sm mb-4 block">Our Philosophy</span>
-            <h2 class="font-display font-bold text-dark text-3xl md:text-4xl mb-6">Three ideas guide everything we share</h2>
-            <p class="text-text text-lg max-w-2xl mx-auto mb-16">
-                These aren’t slogans on a wall. They are the questions we ask ourselves before any pattern gets published.
+<Base
+  title="About Us — Little Printables. Big Imaginations."
+  description="Learn about Wondoodle, our educational mission, and how we provide free printable worksheets and hands-on learning resources for parents and preschool educators."
+  canonical={canonicalUrl}
+>
+  <Fragment slot="head">
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(aboutSchema)} />
+  </Fragment>
+
+  <div class="w-full bg-[#F8F2E7] pb-24">
+    <!-- Header Hero -->
+    <section class="bg-[#EAE3D2] border-b border-[#E5DCCF] pt-8 pb-12 md:py-16">
+      <div class="container mx-auto px-4 md:px-8 max-w-5xl">
+        <div class="flex justify-center mb-2">
+          <Breadcrumbs items={breadcrumbs} />
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center mt-4">
+          <div class="md:col-span-7 text-center md:text-left">
+            <span class="inline-block bg-white text-[#365C4B] font-mono text-xs font-bold uppercase tracking-wider px-3.5 py-1.5 rounded-full mb-3 shadow-xs">
+              About Wondoodle
+            </span>
+            <h1 class="font-display font-bold text-3xl sm:text-4xl lg:text-5xl text-[#383D36] mb-4">
+              Little Printables. Big Imaginations.
+            </h1>
+            <p class="text-base sm:text-lg text-[#383D36]/80 leading-relaxed">
+              A creative educational destination providing free, screen-free printable worksheets, preschool activities, and learning resources designed to nurture curiosity at home and in the classroom.
             </p>
-
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-12 text-left">
-                <div class="flex flex-col items-center md:items-start text-center md:text-left group">
-                    <div class="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center text-primary font-display font-bold text-2xl mb-6 transition-transform group-hover:-translate-y-1">
-                        01
-                    </div>
-                    <h3 class="font-display font-bold text-2xl text-dark mb-3">Stitching Brings Comfort</h3>
-                    <p class="text-text leading-relaxed">Every pattern we share is meant to feel like a warm hug: soft, welcoming, and entirely worth the time it takes to make.</p>
-                </div>
-                
-                <div class="flex flex-col items-center md:items-start text-center md:text-left group">
-                    <div class="w-16 h-16 rounded-full bg-secondary/10 flex items-center justify-center text-secondary font-display font-bold text-2xl mb-6 transition-transform group-hover:-translate-y-1">
-                        02
-                    </div>
-                    <h3 class="font-display font-bold text-2xl text-dark mb-3">Patterns for All Levels</h3>
-                    <p class="text-text leading-relaxed">We look for clear instructions and helpful photos so a first-timer can finish a baby blanket with confidence, and an expert still has fun getting there.</p>
-                </div>
-                
-                <div class="flex flex-col items-center md:items-start text-center md:text-left group">
-                    <div class="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center text-primary font-display font-bold text-2xl mb-6 transition-transform group-hover:-translate-y-1">
-                        03
-                    </div>
-                    <h3 class="font-display font-bold text-2xl text-dark mb-3">Heirloom Quality</h3>
-                    <p class="text-text leading-relaxed">We favor mindful making and beautiful designs, prioritizing projects that are meant to be kept, loved, and passed down to the next generation.</p>
-                </div>
-            </div>
+          </div>
+          <div class="md:col-span-5 flex justify-center">
+            <img
+              src="/images/illustrations/about-illustration.svg"
+              alt="Creative craft and learning tools at Wondoodle"
+              class="w-full max-w-[280px] sm:max-w-[320px] h-auto drop-shadow-sm"
+              width="320"
+              height="280"
+            />
+          </div>
         </div>
+      </div>
     </section>
 
-    {/* 3. Mission Section */}
-    <section class="bg-primary/5 py-20 px-4">
-        <div class="container mx-auto max-w-6xl">
-            <div class="flex flex-col lg:flex-row items-center gap-12 lg:gap-20">
-                {/* Left: Text */}
-                <div class="w-full lg:w-1/2">
-                    <span class="text-primary-dark font-display font-bold tracking-widest uppercase text-sm mb-4 block">Our Mission</span>
-                    <h2 class="font-display font-bold text-dark text-3xl md:text-4xl mb-6">Real Patterns by Real People</h2>
-                    <div class="prose max-w-none text-text text-lg leading-relaxed">
-                        <p class="mb-6">
-                            The internet is currently flooded with AI-generated garbage. These are patterns that look beautiful in pictures but are physically impossible to crochet. Our mission is to fight back by curating a safe haven of tested, reliable, and stunning designs from talented independent artists.
-                        </p>
-                        <p>
-                            We believe a handmade baby blanket is never just a gift. It is a patient act of care. We want to make finding the perfect pattern easy, while driving traffic and support directly to the human designers who work so hard to write them.
-                        </p>
-                    </div>
-                </div>
-                
-                {/* Right: Images */}
-                <div class="w-full lg:w-1/2 flex justify-center lg:justify-end gap-6 md:gap-10">
-                    <div class="text-center pt-8">
-                        <div class="w-64 h-80 rounded-2xl overflow-hidden mb-4 border-4 border-white shadow-md relative group rotate-3">
-                            <img src="/images/yarn-balls.png" alt="Crochet Hooks and Yarn" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" loading="lazy" />
-                        </div>
-                    </div>
-                </div>
-            </div>
+    <!-- Main Content Container -->
+    <div class="container mx-auto px-4 md:px-8 max-w-3xl pt-14 space-y-12">
+      
+      <!-- Section 1: What Wondoodle Provides -->
+      <section class="space-y-4">
+        <h2 class="font-display font-bold text-2xl sm:text-3xl text-[#383D36]">
+          What We Provide
+        </h2>
+        <p class="text-base text-[#383D36]/85 leading-relaxed">
+          Wondoodle is an independent educational publishing resource dedicated to creating high-quality, instant printable activities for young children. We design thoughtful worksheets covering early scissor cutting practice, visual shadow matching, early counting, handwriting tracing, and thematic animal explorations.
+        </p>
+        <p class="text-base text-[#383D36]/85 leading-relaxed">
+          All of our printable packs are formatted specifically for standard <strong>US Letter (8.5 × 11 in)</strong> paper with crisp black-and-white outlines. We prioritize clean layouts that save printer ink while remaining visually delightful, accessible, and engaging for little hands.
+        </p>
+      </section>
+
+      <!-- Section 2: Who We Serve -->
+      <section class="p-8 rounded-[20px] bg-[#EAE3D2] border border-[#E5DCCF] space-y-4">
+        <h2 class="font-display font-bold text-2xl text-[#383D36]">
+          Who We Serve
+        </h2>
+        <p class="text-sm sm:text-base text-[#383D36]/80 leading-relaxed">
+          Our printables are tailored to meet the developmental needs of children ages 2 through 6 in the United States and worldwide. We proudly support:
+        </p>
+        <ul class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm font-medium text-[#383D36]">
+          <li class="flex items-center gap-3 bg-white p-3.5 rounded-xl border border-[#E5DCCF] shadow-xs">
+            <span class="w-9 h-9 rounded-lg bg-[#EAE3D2] flex items-center justify-center text-[#365C4B] shrink-0">
+              <Icon name="family" class="w-5 h-5 text-[#365C4B]" />
+            </span>
+            <span>Parents of toddlers &amp; preschoolers</span>
+          </li>
+          <li class="flex items-center gap-3 bg-white p-3.5 rounded-xl border border-[#E5DCCF] shadow-xs">
+            <span class="w-9 h-9 rounded-lg bg-[#EAE3D2] flex items-center justify-center text-[#365C4B] shrink-0">
+              <Icon name="school" class="w-5 h-5 text-[#365C4B]" />
+            </span>
+            <span>Preschool &amp; Daycare Educators</span>
+          </li>
+          <li class="flex items-center gap-3 bg-white p-3.5 rounded-xl border border-[#E5DCCF] shadow-xs">
+            <span class="w-9 h-9 rounded-lg bg-[#EAE3D2] flex items-center justify-center text-[#365C4B] shrink-0">
+              <Icon name="backpack" class="w-5 h-5 text-[#365C4B]" />
+            </span>
+            <span>Kindergarten Teachers</span>
+          </li>
+          <li class="flex items-center gap-3 bg-white p-3.5 rounded-xl border border-[#E5DCCF] shadow-xs">
+            <span class="w-9 h-9 rounded-lg bg-[#EAE3D2] flex items-center justify-center text-[#365C4B] shrink-0">
+              <Icon name="home" class="w-5 h-5 text-[#365C4B]" />
+            </span>
+            <span>Homeschooling Families &amp; Co-ops</span>
+          </li>
+        </ul>
+      </section>
+
+      <!-- Section 3: Educational Purpose -->
+      <section class="space-y-4">
+        <h2 class="font-display font-bold text-2xl sm:text-3xl text-[#383D36]">
+          Our Educational &amp; Creative Purpose
+        </h2>
+        <p class="text-base text-[#383D36]/85 leading-relaxed">
+          In an era where screens dominate children's attention, tactile physical activities remain critical for cognitive and motor development. Holding child-safe scissors, tracking a dotted path with a crayon, and manipulating paper build essential neural pathways that digital swiping simply cannot replicate.
+        </p>
+        <p class="text-base text-[#383D36]/85 leading-relaxed">
+          Our design philosophy balances focused learning goals with joyful exploration. Worksheets feature cheerful characters, forgiving line widths, and positive reinforcement to help children build confidence at their own individual pace.
+        </p>
+      </section>
+
+      <!-- Section 4: How to Use Wondoodle Resources -->
+      <section class="p-8 rounded-[20px] bg-white border border-[#E5DCCF] shadow-xs space-y-4">
+        <h2 class="font-display font-bold text-2xl text-[#383D36]">
+          How Parents and Educators Use Our Resources
+        </h2>
+        <div class="space-y-3 text-sm text-[#383D36]/80 leading-relaxed">
+          <p>
+            <strong>In the Home:</strong> Perfect for morning baskets, rainy afternoon quiet time, fine motor practice, or fun weekend crafts. Simply download, print on demand, and provide crayons or child scissors.
+          </p>
+          <p>
+            <strong>In the Classroom:</strong> Designed for easy integration into thematic curriculum units (such as farm life, dinosaurs, or community helpers). Print multiples for small-group centers, fine motor stations, or homeschool co-op gatherings.
+          </p>
+          <p>
+            <strong>Reusable Centers:</strong> Insert worksheets into clear plastic sheet protectors or dry-erase pockets to enable repeated tracing with washable markers.
+          </p>
         </div>
-    </section>
+      </section>
 
-    {/* 4. What We Stand For */}
-    <section class="bg-white border-y border-border py-20 px-4">
-        <div class="container mx-auto max-w-6xl">
-            <div class="flex flex-col lg:flex-row-reverse items-center gap-12 lg:gap-20">
-                
-                {/* Right: Text & List */}
-                <div class="w-full lg:w-1/2">
-                    <span class="text-primary-dark font-display font-bold tracking-widest uppercase text-sm mb-4 block">What We Stand For!</span>
-                    <h2 class="font-display font-bold text-dark text-3xl md:text-4xl mb-8">The promise behind every pattern</h2>
-                    
-                    <ul class="space-y-6">
-                        <li class="flex items-start gap-4 group">
-                            <div class="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center text-primary mt-0.5 flex-shrink-0 group-hover:bg-primary group-hover:text-white transition-colors">
-                                <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M0 11l2-2 5 5L18 3l2 2L7 18z"/></svg>
-                            </div>
-                            <div>
-                                <h4 class="font-bold text-dark mb-1 text-lg font-display">Always Credited</h4>
-                                <p class="text-text">Every pattern links straight back to the talented maker who designed it.</p>
-                            </div>
-                        </li>
-                        <li class="flex items-start gap-4 group">
-                            <div class="w-8 h-8 rounded-full bg-secondary/10 flex items-center justify-center text-secondary mt-0.5 flex-shrink-0 group-hover:bg-secondary group-hover:text-white transition-colors">
-                                <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M0 11l2-2 5 5L18 3l2 2L7 18z"/></svg>
-                            </div>
-                            <div>
-                                <h4 class="font-bold text-dark mb-1 text-lg font-display">Quality Patterns</h4>
-                                <p class="text-text">We only share tested, beautifully written patterns that you can trust.</p>
-                            </div>
-                        </li>
-                        <li class="flex items-start gap-4 group">
-                            <div class="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center text-primary mt-0.5 flex-shrink-0 group-hover:bg-primary group-hover:text-white transition-colors">
-                                <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M0 11l2-2 5 5L18 3l2 2L7 18z"/></svg>
-                            </div>
-                            <div>
-                                <h4 class="font-bold text-dark mb-1 text-lg font-display">Beginner-Friendly</h4>
-                                <p class="text-text">We highlight patterns with clear, step-by-step guidance for your very first stitch.</p>
-                            </div>
-                        </li>
-                        <li class="flex items-start gap-4 group">
-                            <div class="w-8 h-8 rounded-full bg-secondary/10 flex items-center justify-center text-secondary mt-0.5 flex-shrink-0 group-hover:bg-secondary group-hover:text-white transition-colors">
-                                <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M0 11l2-2 5 5L18 3l2 2L7 18z"/></svg>
-                            </div>
-                            <div>
-                                <h4 class="font-bold text-dark mb-1 text-lg font-display">Creative Freedom</h4>
-                                <p class="text-text">Our curated patterns are just a starting point. Choose your favorite colors and make them your own.</p>
-                            </div>
-                        </li>
-                    </ul>
-                </div>
-                
-                {/* Left: Image */}
-                <div class="w-full lg:w-1/2 flex justify-center mt-10 lg:mt-0">
-                    <div class="relative w-full max-w-md rounded-[2rem] overflow-hidden border-8 border-white shadow-xl -rotate-2">
-                        <img src="/images/yarn-balls.png" alt="Yarn and Crochet Hooks" class="w-full h-auto object-cover aspect-[4/5] brightness-105" loading="lazy" />
-                        <div class="absolute inset-0 bg-primary/5 mix-blend-multiply pointer-events-none"></div>
-                    </div>
-                </div>
+      <!-- Section 5: Usage Rights & Trust -->
+      <section class="border-t border-[#E5DCCF] pt-8 space-y-3 text-sm text-[#383D36]/80">
+        <h3 class="font-display font-bold text-xl text-[#383D36]">
+          Our Commitment to Trust
+        </h3>
+        <p>
+          Wondoodle never locks free printables behind forced account creation, hidden subscription walls, or misleading download gates. Every downloadable PDF advertised on this website is 100% free for personal home and single-classroom educational use.
+        </p>
+        <p>
+          Have questions or printable suggestions? We would love to hear from you at <a href="/contact/" class="text-[#365C4B] font-semibold underline hover:text-[#A9B98B]">our contact page</a>.
+        </p>
+      </section>
 
-            </div>
-        </div>
-    </section>
-
-    {/* 5. Newsletter / Join */}
-    <NewsletterCard />
-
+    </div>
+  </div>
 </Base>

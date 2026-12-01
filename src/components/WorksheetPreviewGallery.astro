@@ -1,0 +1,247 @@
+---
+import Icon from "@/components/Icon.astro";
+
+export interface PreviewSheet {
+  src: string;
+  alt: string;
+  caption?: string;
+}
+
+export interface Props {
+  sheets: PreviewSheet[];
+  pdfDownloadUrl?: string;
+}
+
+const { sheets, pdfDownloadUrl } = Astro.props;
+---
+
+<section id="worksheet-gallery" class="my-12">
+  <div class="flex flex-col sm:flex-row sm:items-center justify-between border-b border-[#E5DCCF] pb-4 mb-8 gap-2">
+    <div>
+      <h2 class="font-display font-bold text-2xl md:text-3xl text-[#383D36] m-0">
+        Worksheet Preview Gallery ({sheets.length} Sheets Included)
+      </h2>
+      <p class="text-sm text-[#383D36]/75 mt-1 m-0">
+        Click any sheet to zoom and preview the high-resolution vector outlines before printing.
+      </p>
+    </div>
+    <span class="inline-flex items-center gap-1.5 text-xs font-mono font-bold bg-[#EAE3D2] text-[#365C4B] px-3.5 py-1.5 rounded-full shrink-0">
+      <Icon name="printer" class="w-3.5 h-3.5 text-[#365C4B]" />
+      <span>US Letter Ready</span>
+    </span>
+  </div>
+
+  <!-- Gallery Grid -->
+  <div class="grid grid-cols-1 sm:grid-cols-2 gap-8">
+    {sheets.map((sheet, index) => (
+      <figure class="bg-white rounded-[20px] border border-[#E5DCCF] overflow-hidden shadow-xs hover:shadow-md transition-shadow flex flex-col group">
+        <div 
+          class="relative aspect-[612/792] bg-[#F8F2E7] p-4 border-b border-[#E5DCCF] overflow-hidden cursor-zoom-in gallery-trigger"
+          data-index={index}
+          data-src={sheet.src}
+          data-alt={sheet.alt || `Worksheet Sheet #${index + 1}`}
+          data-caption={sheet.caption || sheet.alt}
+          role="button"
+          tabindex="0"
+          aria-label={`Zoom Sheet #${index + 1}`}
+        >
+          <img
+            src={sheet.src}
+            alt={sheet.alt || `Worksheet sheet #${index + 1}`}
+            class="w-full h-full object-contain group-hover:scale-102 transition-transform duration-300"
+            loading="lazy"
+          />
+
+          <span class="absolute top-4 left-4 bg-[#365C4B] text-white font-mono text-[11px] font-bold px-3 py-1 rounded-full shadow-sm">
+            Sheet #{index + 1}
+          </span>
+
+          <span class="absolute bottom-4 right-4 bg-white/90 backdrop-blur-xs text-[#383D36] text-xs font-bold font-mono px-3 py-1.5 rounded-full shadow-xs opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity flex items-center gap-1.5">
+            <svg class="w-3.5 h-3.5 text-[#365C4B]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7" />
+            </svg>
+            <span>Click to Zoom</span>
+          </span>
+        </div>
+
+        <figcaption class="p-5 flex flex-col flex-grow bg-white">
+          <p class="text-sm font-semibold text-[#383D36] leading-snug mb-3">
+            {sheet.caption || sheet.alt}
+          </p>
+          {pdfDownloadUrl && (
+            <div class="mt-auto pt-3 border-t border-[#E5DCCF] flex items-center justify-between text-xs">
+              <a
+                href={pdfDownloadUrl}
+                download
+                class="font-bold text-[#365C4B] hover:text-[#284437] hover:underline inline-flex items-center gap-1"
+              >
+                <span>Download full PDF pack</span>
+                <svg class="w-3.5 h-3.5 text-[#365C4B]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                </svg>
+              </a>
+              <span class="text-[#383D36]/60 font-mono text-[11px]">300 DPI Vector</span>
+            </div>
+          )}
+        </figcaption>
+      </figure>
+    ))}
+  </div>
+
+  <!-- Accessible Image Zoom Lightbox Dialog -->
+  <dialog
+    id="worksheet-lightbox-dialog"
+    class="p-0 bg-transparent backdrop:bg-black/80 max-w-4xl w-[95vw] rounded-[20px] shadow-2xl border-none outline-none overflow-hidden m-auto"
+    aria-modal="true"
+    aria-label="Worksheet Preview Zoom"
+  >
+    <div class="bg-white rounded-[20px] overflow-hidden flex flex-col max-h-[90vh]">
+      <!-- Modal Header -->
+      <div class="flex items-center justify-between px-6 py-4 border-b border-[#E5DCCF] bg-[#F8F2E7]">
+        <div class="flex items-center gap-2">
+          <span id="lightbox-sheet-badge" class="bg-[#365C4B] text-white font-mono text-xs font-bold px-3 py-1 rounded-full">
+            Sheet Preview
+          </span>
+          <span id="lightbox-counter" class="text-xs font-mono text-[#383D36]/75 font-semibold"></span>
+        </div>
+        
+        <button
+          id="lightbox-close-btn"
+          type="button"
+          class="w-9 h-9 rounded-full bg-white border border-[#E5DCCF] text-[#383D36] hover:bg-[#EAE3D2] flex items-center justify-center cursor-pointer transition-colors"
+          aria-label="Close Preview"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Modal Image Viewport -->
+      <div class="relative p-4 md:p-8 flex items-center justify-center bg-[#FFFDF7] overflow-auto flex-grow min-h-[300px]">
+        <img
+          id="lightbox-modal-img"
+          src=""
+          alt=""
+          class="max-h-[65vh] w-auto max-w-full object-contain rounded-lg border border-[#E5DCCF] shadow-xs"
+        />
+
+        <!-- Prev / Next Navigation Arrows -->
+        <button
+          id="lightbox-prev-btn"
+          type="button"
+          class="absolute left-4 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-white/95 border border-[#E5DCCF] text-[#383D36] shadow-md hover:bg-white hover:scale-105 flex items-center justify-center cursor-pointer transition-all"
+          aria-label="Previous sheet"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7" />
+          </svg>
+        </button>
+
+        <button
+          id="lightbox-next-btn"
+          type="button"
+          class="absolute right-4 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-white/95 border border-[#E5DCCF] text-[#383D36] shadow-md hover:bg-white hover:scale-105 flex items-center justify-center cursor-pointer transition-all"
+          aria-label="Next sheet"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Modal Footer -->
+      <div class="px-6 py-4 border-t border-[#E5DCCF] bg-[#F8F2E7] flex flex-col sm:flex-row items-center justify-between gap-3">
+        <p id="lightbox-modal-caption" class="text-xs sm:text-sm text-[#383D36] font-medium m-0 truncate max-w-md"></p>
+        
+        {pdfDownloadUrl && (
+          <a
+            href={pdfDownloadUrl}
+            download
+            class="btn btn-primary text-xs py-2 px-5 shrink-0"
+          >
+            Download PDF Pack &rarr;
+          </a>
+        )}
+      </div>
+    </div>
+  </dialog>
+</section>
+
+<script is:inline>
+  document.addEventListener("astro:page-load", () => {
+    const dialog = document.getElementById("worksheet-lightbox-dialog");
+    if (!dialog) return;
+
+    const modalImg = document.getElementById("lightbox-modal-img");
+    const modalCaption = document.getElementById("lightbox-modal-caption");
+    const sheetBadge = document.getElementById("lightbox-sheet-badge");
+    const counterSpan = document.getElementById("lightbox-counter");
+    const closeBtn = document.getElementById("lightbox-close-btn");
+    const prevBtn = document.getElementById("lightbox-prev-btn");
+    const nextBtn = document.getElementById("lightbox-next-btn");
+
+    const triggers = Array.from(document.querySelectorAll(".gallery-trigger"));
+    if (triggers.length === 0) return;
+
+    let currentIndex = 0;
+
+    function showSheet(index) {
+      if (index < 0) index = triggers.length - 1;
+      if (index >= triggers.length) index = 0;
+      currentIndex = index;
+
+      const trigger = triggers[currentIndex];
+      const src = trigger.getAttribute("data-src") || "";
+      const alt = trigger.getAttribute("data-alt") || "";
+      const caption = trigger.getAttribute("data-caption") || alt;
+
+      if (modalImg) {
+        modalImg.src = src;
+        modalImg.alt = alt;
+      }
+      if (modalCaption) modalCaption.textContent = caption;
+      if (sheetBadge) sheetBadge.textContent = `Sheet #${currentIndex + 1}`;
+      if (counterSpan) counterSpan.textContent = `(${currentIndex + 1} of ${triggers.length})`;
+    }
+
+    triggers.forEach((trigger, idx) => {
+      const openModal = () => {
+        showSheet(idx);
+        if (typeof dialog.showModal === "function") {
+          dialog.showModal();
+        } else {
+          dialog.setAttribute("open", "");
+        }
+      };
+
+      trigger.addEventListener("click", openModal);
+      trigger.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          openModal();
+        }
+      });
+    });
+
+    closeBtn?.addEventListener("click", () => dialog.close());
+    prevBtn?.addEventListener("click", () => showSheet(currentIndex - 1));
+    nextBtn?.addEventListener("click", () => showSheet(currentIndex + 1));
+
+    // Close when clicking dialog backdrop
+    dialog.addEventListener("click", (e) => {
+      if (e.target === dialog) dialog.close();
+    });
+
+    // Keyboard navigation
+    dialog.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowLeft") {
+        e.preventDefault();
+        showSheet(currentIndex - 1);
+      } else if (e.key === "ArrowRight") {
+        e.preventDefault();
+        showSheet(currentIndex + 1);
+      }
+    });
+  });
+</script>

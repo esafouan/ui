@@ -1,39 +1,36 @@
 {
   "site": {
-    "title": "YarnIdeas",
+    "title": "Wondoodle — Free Educational Printables for Little Learners",
     "base_url": "https://yarnideas.com",
     "base_path": "/",
-    "trailing_slash": false,
-    "favicon": "/images/logo.png",
-    "logo": "/images/logo.png",
-    "logo_width": "139",
-    "logo_height": "42",
-    "logo_text": "YarnIdeas.com"
+    "trailing_slash": true,
+    "favicon": "/images/brand/favicon.svg",
+    "logo": "/images/brand/wondoodle-logo.svg",
+    "logo_compact": "/images/brand/wondoodle-logo-compact.svg",
+    "logo_width": "220",
+    "logo_height": "46",
+    "logo_text": "Wondoodle",
+    "tagline": "Little Printables. Big Imaginations."
   },
-
   "settings": {
-    "pagination": 5
+    "pagination": 6
   },
-
   "metadata": {
-    "meta_author": "YarnIdeas.com",
-    "meta_image": "/images/og-image.png",
-    "meta_description": "Curated Crochet Patterns and Tutorials"
+    "meta_author": "Wondoodle",
+    "meta_image": "/images/brand/wondoodle-og.svg",
+    "meta_description": "Explore free printable worksheets, preschool learning activities, scissor cutting practice, and educational resources designed for parents, teachers, and little learners."
   },
-
   "google_tag_manager": {
-    "enable": true,
-    "gtm_id": "GTM-XXXXXX"
+    "enable": false,
+    "gtm_id": ""
   },
-
   "params": {
-    "contact_form_action": "https://api.web3forms.com/submit",
-    "copyright": "Copyright © 2026 YarnIdeas.com"
+    "contact_form_action": "",
+    "copyright": "Copyright © 2026 Wondoodle."
   },
-
   "contactinfo": {
-    "address": "Los Angeles, CA 90071",
-    "email": "contact@yarnideas.com",
+    "address": "United States",
+    "email": "hello@yarnideas.com",
     "phone": ""
   }
 }

@@ -7,13 +7,19 @@
     </button>
     
     <div class="text-center mb-8 mt-4 relative">
-      {/* Decorative yarn blob */}
-      <div class="absolute -top-16 left-1/2 transform -translate-x-1/2 w-20 h-20 bg-light rounded-full flex items-center justify-center text-primary border-4 border-white shadow-md">
-        <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+      {/* Decorative icon blob */}
+      <div class="absolute -top-16 left-1/2 transform -translate-x-1/2 w-20 h-20 bg-white rounded-full flex items-center justify-center text-[#365C4B] border-4 border-[#E5DCCF] shadow-md">
+        <svg class="w-9 h-9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="20 12 20 22 4 22 4 12" />
+          <rect x="2" y="7" width="20" height="5" />
+          <line x1="12" y1="22" x2="12" y2="7" />
+          <path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z" />
+          <path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z" />
+        </svg>
       </div>
       
-      <h3 class="font-display italic text-3xl font-bold text-primary mb-2 mt-4">Join The Club</h3>
-      <p class="text-text text-sm font-primary">Get curated patterns and tutorials delivered weekly.</p>
+      <h3 class="font-display italic text-3xl font-bold text-primary mb-2 mt-4">Join The Free Club</h3>
+      <p class="text-text text-sm font-primary">Get free high-resolution coloring pages, scissor cutting sheets, and activities delivered weekly.</p>
     </div>
     
     <form 
@@ -31,9 +37,9 @@
         <input type="email" name="email_address" id="email" required class="w-full bg-light border border-border/50 rounded-xl px-4 py-3.5 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all font-primary text-dark" placeholder="hello@example.com">
       </div>
       <button type="submit" class="w-full bg-primary hover:bg-primary-dark text-white font-bold py-4 rounded-xl mt-4 transition-colors flex items-center justify-center gap-2 font-display text-lg shadow-sm cursor-pointer">
-        <span>Subscribe Now</span>
+        <span>Get Free Printables</span>
       </button>
-      <p class="text-[10px] text-center text-text/50 font-mono mt-2">We respect your privacy. Unsubscribe at any time.</p>
+      <p class="text-[10px] text-center text-text/50 font-mono mt-2">We respect your privacy. 100% free forever. Unsubscribe at any time.</p>
     </form>
     
     {/* Success message hidden by default */}
@@ -42,7 +48,7 @@
         <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
       </div>
       <h3 class="font-display text-2xl font-bold text-dark mb-2">You're on the list!</h3>
-      <p class="text-text text-sm">welcome to our cozy club.</p>
+      <p class="text-text text-sm">Welcome to our printable club. Check your inbox for your first free download.</p>
       <button onclick="document.getElementById('newsletter-modal').close()" class="mt-8 border border-border text-dark px-6 py-2 rounded-full text-sm font-bold hover:bg-light transition-colors cursor-pointer">Close</button>
     </div>
   </div>
@@ -58,16 +64,17 @@
     
     // Expose function globally so any button can call it
     (window as any).openNewsletterModal = () => {
-      if (modal) {
-        if (form) form.style.display = 'flex';
-        if (success) success.style.display = 'none';
-        modal.showModal();
-      }
+      if (modal) modal.showModal();
     };
     
     if (closeBtn && modal) {
-      closeBtn.addEventListener('click', () => modal.close());
-      // Close on backdrop click
+      closeBtn.addEventListener('click', () => {
+        modal.close();
+      });
+    }
+    
+    // Close on backdrop click
+    if (modal) {
       modal.addEventListener('click', (e) => {
         const dialogDimensions = modal.getBoundingClientRect();
         if (
@@ -81,24 +88,35 @@
       });
     }
 
-    if (form && success) {
-      form.addEventListener('submit', (e) => {
+    // Handle AJAX submission to prevent page redirection if desired
+    if (form) {
+      form.addEventListener('submit', async (e) => {
         e.preventDefault();
+        const submitBtn = form.querySelector('button[type="submit"]') as HTMLButtonElement;
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = 'Subscribing...';
         
-        const formData = new FormData(form);
-        
-        // Submit using no-cors to bypass ConvertKit's Creator Network injection
-        fetch(form.action, {
-          method: 'POST',
-          body: formData,
-          mode: 'no-cors'
-        }).then(() => {
-          form.style.display = 'none';
-          success.style.display = 'flex';
-          form.reset();
-        }).catch(err => {
-          console.error('Error submitting form:', err);
-        });
+        try {
+          const formData = new FormData(form);
+          const response = await fetch(form.action, {
+            method: 'POST',
+            body: formData,
+            headers: {
+              'Accept': 'application/json'
+            }
+          });
+          
+          if (response.ok) {
+            form.classList.add('hidden');
+            if (success) success.classList.remove('hidden');
+            success?.classList.add('flex');
+          } else {
+            // If CORS or error, submit natively
+            form.submit();
+          }
+        } catch (error) {
+          form.submit();
+        }
       });
     }
   });

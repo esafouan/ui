@@ -1,0 +1,86 @@
+---
+import Icon from "@/components/Icon.astro";
+
+export interface Props {
+  paperSize?: string;
+  customTips?: string[];
+}
+
+const {
+  paperSize = "US Letter (8.5 × 11 in)",
+  customTips = [],
+} = Astro.props;
+
+const tips = [
+  {
+    icon: "file",
+    title: "Paper Size & Recommended Weight",
+    desc: `Designed specifically for standard ${paperSize} paper. For scissor practice and line tracing, standard 20lb paper works great, while 65lb light cardstock provides extra stability for toddlers.`,
+  },
+  {
+    icon: "printer",
+    title: "Printer Scale & Orientation",
+    desc: "In your printer settings dialog, choose 'Fit to Printable Area' or '100% Size'. Set your orientation to Portrait and verify print preview margins before printing.",
+  },
+  {
+    icon: "leaf",
+    title: "Ink-Saving Grayscale Mode",
+    desc: "Wondoodle worksheets use high-contrast black outlines. Choose 'Black & White' or 'Grayscale' printing to conserve color toner and save home printer ink.",
+  },
+  {
+    icon: "download",
+    title: "Opening the PDF File",
+    desc: "Save the PDF to your desktop, iPad, or phone. Open with Adobe Acrobat Reader, Apple Preview, or modern web browsers for accurate vector rendering.",
+  },
+];
+---
+
+<section id="printing-instructions" class="my-12 p-6 md:p-8 rounded-[20px] bg-[#EAE3D2] border border-[#E5DCCF]">
+  <div class="flex items-center gap-3 mb-6 pb-3 border-b border-[#E5DCCF]">
+    <div class="w-10 h-10 rounded-xl bg-white text-[#365C4B] flex items-center justify-center shadow-xs shrink-0">
+      <Icon name="printer" class="w-5 h-5 text-[#365C4B]" />
+    </div>
+    <div>
+      <h2 class="font-display font-bold text-xl md:text-2xl text-[#383D36] m-0">
+        Helpful Printing Instructions &amp; Setup Tips
+      </h2>
+      <p class="text-xs sm:text-sm text-[#383D36]/80 mt-0.5 m-0">
+        Get crisp, high-clarity sheets every time on any standard home or classroom printer.
+      </p>
+    </div>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+    {tips.map((tip) => (
+      <div class="p-5 rounded-xl bg-white border border-[#E5DCCF] shadow-xs flex items-start gap-4">
+        <div class="w-9 h-9 rounded-lg bg-[#EAE3D2] flex items-center justify-center text-[#365C4B] shrink-0 mt-0.5">
+          <Icon name={tip.icon} class="w-4 h-4 text-[#365C4B]" />
+        </div>
+        <div>
+          <h3 class="font-display font-bold text-base text-[#383D36] mb-1.5 m-0">
+            {tip.title}
+          </h3>
+          <p class="text-xs sm:text-sm text-[#383D36]/80 leading-relaxed m-0">
+            {tip.desc}
+          </p>
+        </div>
+      </div>
+    ))}
+  </div>
+
+  {customTips.length > 0 && (
+    <div class="mt-5 p-4 rounded-xl bg-white border border-[#E5DCCF]">
+      <strong class="text-xs font-mono font-bold uppercase tracking-wider text-[#365C4B] block mb-2">
+        Activity-Specific Tips:
+      </strong>
+      <ul class="space-y-1.5 text-xs text-[#383D36]/80">
+        {customTips.map((tip) => (
+          <li class="flex items-start gap-2">
+            <span class="text-[#365C4B]">•</span>
+            <span>{tip}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  )}
+</section>

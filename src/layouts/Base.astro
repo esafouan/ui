@@ -1,21 +1,11 @@
 ---
-import TwSizeIndicator from "@/components/TwSizeIndicator.astro";
 import config from "@/config/config.json";
-import theme from "@/config/theme.json";
 import { plainify } from "@/lib/utils/textConverter";
 import Footer from "@/partials/Footer.astro";
 import Header from "@/partials/Header.astro";
-import NewsletterModal from "@/components/NewsletterModal.astro";
 import "@/styles/main.css";
-import { Font } from "astro:assets";
 import { ClientRouter } from "astro:transitions";
 
-// font families - extract font names for Font component (filter out type keys)
-const fontEntries = Object.entries(theme.fonts.font_family).filter(
-  ([key]) => !key.includes("_type"),
-);
-
-// types for frontmatters
 export interface Props {
   title?: string;
   meta_title?: string;
@@ -23,145 +13,128 @@ export interface Props {
   image?: string;
   noindex?: boolean;
   canonical?: string;
+  ogType?: string;
 }
 
-// distructure frontmatters
-const { title, meta_title, description, image, noindex, canonical } =
-  Astro.props;
+const { 
+  title, 
+  meta_title, 
+  description, 
+  image, 
+  noindex, 
+  canonical,
+  ogType = "website"
+} = Astro.props;
 
-const canonicalURL = canonical ? canonical : new URL(Astro.url.pathname, Astro.site).href;
-const rawImage = image ? image : config.metadata.meta_image;
-const ogImage = rawImage.startsWith('http') ? rawImage : `${config.site.base_url}${rawImage.startsWith('/') ? '' : '/'}${rawImage}`;
+// Ensure consistent trailing slash
+const currentPath = Astro.url.pathname.endsWith("/") ? Astro.url.pathname : `${Astro.url.pathname}/`;
+const canonicalURL = canonical || new URL(currentPath, Astro.site || config.site.base_url).href;
+
+const rawImage = image || config.metadata.meta_image;
+const ogImage = rawImage.startsWith("http") 
+  ? rawImage 
+  : `${config.site.base_url}${rawImage.startsWith("/") ? "" : "/"}${rawImage}`;
+
+const pageTitle = meta_title 
+  ? meta_title 
+  : title 
+    ? (title.includes("Wondoodle") ? title : `${title} | Wondoodle`)
+    : config.site.title;
+
+const metaDescription = plainify(description || config.metadata.meta_description);
+
+// Global Organization & Website JSON-LD Schema
+const websiteSchema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": `${config.site.base_url}/#organization`,
+      "name": "Wondoodle",
+      "url": `${config.site.base_url}/`,
+      "logo": {
+        "@type": "ImageObject",
+        "@id": `${config.site.base_url}/#logo`,
+        "url": `${config.site.base_url}/images/brand/wondoodle-logo.svg`,
+        "caption": "Wondoodle"
+      },
+      "description": config.metadata.meta_description
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${config.site.base_url}/#website`,
+      "url": `${config.site.base_url}/`,
+      "name": "Wondoodle",
+      "publisher": {
+        "@id": `${config.site.base_url}/#organization`
+      },
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": `${config.site.base_url}/search/?q={search_term_string}`,
+        "query-input": "required name=search_term_string"
+      }
+    }
+  ]
+};
 ---
 
 <!doctype html>
 <html lang="en">
   <head>
-    <!-- favicon -->
-    <link rel="shortcut icon" href={config.site.favicon} />
-    <!-- theme meta -->
-    <meta name="theme-name" content="YarnIdeas" />
-    <meta name="msapplication-TileColor" content="#000000" />
-    <meta
-      name="theme-color"
-      media="(prefers-color-scheme: light)"
-      content="#fff"
-    />
-    <meta
-      name="theme-color"
-      media="(prefers-color-scheme: dark)"
-      content="#000"
-    />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5" />
     <meta name="generator" content={Astro.generator} />
-    <!-- pinterest verification -->
-    <meta name="p:domain_verify" content="69cd1c0f20bcaa8d259d09a94f454cc5"/>
-    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
-
-    <!-- google font css - Astro 6 built-in Font API -->
-    {
-      fontEntries.map(([key]) => {
-        const cssVar = `--font-${key}` as any;
-        return <Font cssVariable={cssVar} preload />;
-      })
-    }
-
-    <!-- responsive meta -->
-    <meta
-      name="viewport"
-      content="width=device-width, initial-scale=1, maximum-scale=5"
-    />
-
-    <!-- title -->
-    <title>
-      {plainify(meta_title ? meta_title : title ? title : config.site.title)}
-    </title>
-
-    <!-- canonical url -->
-    <link rel="canonical" href={canonicalURL} item-prop="url" />
-
-    <!-- noindex robots -->
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href={config.site.favicon} />
+    <link rel="alternate icon" href="/images/favicon.png" />
+    
+    <!-- Theme & Brand Meta -->
+    <meta name="theme-color" content="#F8F2E7" />
+    <meta name="application-name" content="Wondoodle" />
+    
+    <!-- Title & SEO Meta -->
+    <title>{pageTitle}</title>
+    <meta name="description" content={metaDescription} />
+    <link rel="canonical" href={canonicalURL} />
     {noindex && <meta name="robots" content="noindex,nofollow" />}
-
-    <!-- meta-description -->
-    <meta
-      name="description"
-      content={plainify(
-        description ? description : config.metadata.meta_description,
-      )}
-    />
-
-    <ClientRouter />
-
-    <!-- author from config.json -->
     <meta name="author" content={config.metadata.meta_author} />
 
-    <!-- og-title -->
-    <meta
-      property="og:title"
-      content={plainify(
-        meta_title ? meta_title : title ? title : config.site.title,
-      )}
-    />
+    <!-- Open Graph / Facebook -->
+    <meta property="og:site_name" content="Wondoodle" />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:url" content={canonicalURL} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={metaDescription} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:locale" content="en_US" />
 
-    <!-- og-description -->
-    <meta
-      property="og:description"
-      content={plainify(
-        description ? description : config.metadata.meta_description,
-      )}
-    />
-    <meta property="og:type" content="website" />
-    <meta
-      property="og:url"
-      content={canonicalURL}
-    />
-
-    <!-- twitter-title -->
-    <meta
-      name="twitter:title"
-      content={plainify(
-        meta_title ? meta_title : title ? title : config.site.title,
-      )}
-    />
-
-    <!-- twitter-description -->
-    <meta
-      name="twitter:description"
-      content={plainify(
-        description ? description : config.metadata.meta_description,
-      )}
-    />
-
-    <!-- og-image -->
-    <meta
-      property="og:image"
-      content={ogImage}
-    />
-
-    <!-- twitter-image -->
-    <meta
-      name="twitter:image"
-      content={ogImage}
-    />
+    <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
-    <!-- Google tag (gtag.js) -->
-    <script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-QVVQW7X1JR"></script>
-    <script is:inline>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
+    <meta name="twitter:url" content={canonicalURL} />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={metaDescription} />
+    <meta name="twitter:image" content={ogImage} />
 
-      gtag('config', 'G-QVVQW7X1JR');
-    </script>
+    <!-- Google Fonts: Nunito (headings), Inter (body) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link 
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Nunito:wght@600;700;800;900&display=swap" 
+      rel="stylesheet" 
+    />
+
+    <!-- Global Structured Data -->
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(websiteSchema)} />
+
+    <ClientRouter />
     <slot name="head" />
   </head>
-  <body>
-    <TwSizeIndicator />
+  <body class="bg-[#F8F2E7] text-[#383D36] antialiased flex flex-col min-h-screen">
     <Header />
-    <main id="main-content" class="min-h-[60vh]">
+    <main id="main-content" class="flex-grow">
       <slot />
     </main>
     <Footer />
-    <NewsletterModal />
   </body>
 </html>

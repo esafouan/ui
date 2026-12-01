@@ -1,64 +1,131 @@
 {
   "main": [
     {
-      "name": "Blankets",
-      "url": "/crochet-baby-blankets"
+      "name": "Animal Printables",
+      "url": "/animal-printables/",
+      "hasChildren": true,
+      "children": [
+        { "name": "Farm Animal Worksheets", "url": "/animal-printables/farm-animal-worksheets/" },
+        { "name": "Dinosaur Worksheets", "url": "/animal-printables/dinosaur-worksheets/" },
+        { "name": "Ocean Animal Worksheets", "url": "/animal-printables/ocean-animal-worksheets/" },
+        { "name": "Animal Coloring Pages", "url": "/animal-printables/animal-coloring-pages/" },
+        { "name": "Animal Matching Activities", "url": "/animal-printables/animal-matching-activities/" }
+      ]
     },
     {
-      "name": "Clothes",
-      "url": "/crochet-baby-clothes"
+      "name": "Fine Motor Activities",
+      "url": "/fine-motor-activities/",
+      "hasChildren": true,
+      "children": [
+        { "name": "Cutting Practice Worksheets", "url": "/fine-motor-activities/cutting-practice-worksheets/" },
+        { "name": "Scissor Skills", "url": "/fine-motor-activities/scissor-skills/" },
+        { "name": "Tracing Worksheets", "url": "/fine-motor-activities/tracing-worksheets/" },
+        { "name": "Pre-Writing Activities", "url": "/fine-motor-activities/pre-writing-activities/" },
+        { "name": "Cut and Paste Worksheets", "url": "/fine-motor-activities/cut-and-paste-worksheets/" }
+      ]
     },
     {
-      "name": "Shoes",
-      "url": "/crochet-baby-shoes"
+      "name": "Alphabet & Numbers",
+      "url": "/alphabet-and-numbers/",
+      "hasChildren": true,
+      "children": [
+        { "name": "Alphabet Worksheets", "url": "/alphabet-and-numbers/alphabet-worksheets/" },
+        { "name": "Letter Tracing", "url": "/alphabet-and-numbers/letter-tracing/" },
+        { "name": "Number Tracing", "url": "/alphabet-and-numbers/number-tracing/" },
+        { "name": "Counting Worksheets", "url": "/alphabet-and-numbers/counting-worksheets/" },
+        { "name": "Number Recognition", "url": "/alphabet-and-numbers/number-recognition/" }
+      ]
     },
     {
-      "name": "Hats",
-      "url": "/crochet-baby-hats"
+      "name": "Preschool Worksheets",
+      "url": "/preschool-worksheets/",
+      "hasChildren": true,
+      "children": [
+        { "name": "Matching Worksheets", "url": "/preschool-worksheets/matching-worksheets/" },
+        { "name": "Sorting Activities", "url": "/preschool-worksheets/sorting-activities/" },
+        { "name": "Shapes & Patterns", "url": "/preschool-worksheets/shapes-and-patterns/" },
+        { "name": "Visual Recognition", "url": "/preschool-worksheets/visual-recognition/" },
+        { "name": "Early Learning Activities", "url": "/preschool-worksheets/early-learning-activities/" }
+      ]
+    },
+    {
+      "name": "Coloring & Crafts",
+      "url": "/coloring-and-crafts/",
+      "hasChildren": true,
+      "children": [
+        { "name": "Preschool Coloring Pages", "url": "/coloring-and-crafts/preschool-coloring-pages/" },
+        { "name": "Printable Crafts", "url": "/coloring-and-crafts/printable-crafts/" },
+        { "name": "Cut and Paste Crafts", "url": "/coloring-and-crafts/cut-and-paste-crafts/" },
+        { "name": "Easy Paper Crafts", "url": "/coloring-and-crafts/easy-paper-crafts/" }
+      ]
+    },
+    {
+      "name": "Seasonal Activities",
+      "url": "/seasonal-activities/",
+      "hasChildren": true,
+      "children": [
+        { "name": "Christmas Printables", "url": "/seasonal-activities/christmas-printables/" },
+        { "name": "Halloween Worksheets", "url": "/seasonal-activities/halloween-worksheets/" },
+        { "name": "Easter Activities", "url": "/seasonal-activities/easter-activities/" },
+        { "name": "Valentine's Day Printables", "url": "/seasonal-activities/valentines-day-printables/" },
+        { "name": "Spring & Summer Activities", "url": "/seasonal-activities/spring-and-summer-activities/" }
+      ]
     }
   ],
   "footer": [
     {
-      "name": "Blankets",
-      "url": "/crochet-baby-blankets"
+      "name": "Animal Printables",
+      "url": "/animal-printables/"
     },
     {
-      "name": "Clothes",
-      "url": "/crochet-baby-clothes"
+      "name": "Fine Motor Activities",
+      "url": "/fine-motor-activities/"
     },
     {
-      "name": "Shoes",
-      "url": "/crochet-baby-shoes"
+      "name": "Alphabet & Numbers",
+      "url": "/alphabet-and-numbers/"
     },
     {
-      "name": "Hats",
-      "url": "/crochet-baby-hats"
+      "name": "Preschool Worksheets",
+      "url": "/preschool-worksheets/"
     },
     {
-      "name": "About",
-      "url": "/about"
+      "name": "Coloring & Crafts",
+      "url": "/coloring-and-crafts/"
+    },
+    {
+      "name": "Seasonal Activities",
+      "url": "/seasonal-activities/"
+    },
+    {
+      "name": "About Wondoodle",
+      "url": "/about/"
+    },
+    {
+      "name": "Contact",
+      "url": "/contact/"
     }
   ],
   "legal": [
     {
       "name": "Privacy Policy",
-      "url": "/privacy-policy"
+      "url": "/privacy-policy/"
     },
     {
-      "name": "Terms & Condition",
-      "url": "/terms"
-    },
-    {
-      "name": "GDPR & CCPA",
-      "url": "/gdpr-ccpa"
+      "name": "Terms of Use",
+      "url": "/terms-of-use/"
     },
     {
       "name": "Disclaimer",
-      "url": "/disclaimer"
+      "url": "/disclaimer/"
     },
     {
-      "name": "Contact us",
-      "url": "/contact"
+      "name": "Copyright & DMCA",
+      "url": "/copyright-and-dmca/"
+    },
+    {
+      "name": "Affiliate Disclosure",
+      "url": "/affiliate-disclosure/"
     }
   ]
 }

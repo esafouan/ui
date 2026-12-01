@@ -1,18 +1,58 @@
 ---
 import Base from "@/layouts/Base.astro";
+import DecorativeShape from "@/components/DecorativeShape.astro";
 ---
 
-<Base title="Page Not Found">
-  <section class="section">
-    <div class="container">
-      <div class="flex h-[40vh] items-center justify-center">
-        <div class="text-center">
-          <h1 class="h2 md:h1 mb-4">Error 404</h1>
-          <div class="content">
-            <p>Page Not Found</p>
-          </div>
-          <a href="/" class="btn btn-primary mt-8">Back to home</a>
-        </div>
+<Base 
+  title="Page Not Found (404) — Wondoodle"
+  description="The page you are looking for does not exist or has been moved. Explore Wondoodle's free educational printables."
+  noindex={true}
+>
+  <section class="py-20 md:py-28 bg-[#F8F2E7] relative overflow-hidden">
+    <!-- Decorative background elements -->
+    <div class="absolute top-12 left-10 opacity-30 pointer-events-none hidden sm:block">
+      <DecorativeShape name="cloud" size="w-20 h-12" color="#A9B98B" />
+    </div>
+    <div class="absolute bottom-16 right-12 opacity-30 pointer-events-none hidden sm:block">
+      <DecorativeShape name="flower" size="w-14 h-14" color="#F2D28B" />
+    </div>
+    <div class="absolute top-20 right-24 opacity-35 pointer-events-none hidden md:block">
+      <DecorativeShape name="star" size="w-8 h-8" color="#E9A69B" />
+    </div>
+
+    <div class="container mx-auto px-4 max-w-2xl text-center relative z-10">
+      <div class="max-w-xs sm:max-w-sm mx-auto mb-8">
+        <img
+          src="/images/illustrations/404-illustration.svg"
+          alt="Playful lost in learning illustration"
+          class="w-full h-auto drop-shadow-sm"
+          width="360"
+          height="240"
+        />
+      </div>
+
+      <span class="inline-block bg-[#EAE3D2] text-[#365C4B] font-mono text-xs font-bold uppercase tracking-wider px-3.5 py-1.5 rounded-full mb-3">
+        Error 404
+      </span>
+
+      <h1 class="font-display font-bold text-3xl sm:text-4xl lg:text-5xl text-[#383D36] mb-4">
+        Oops! Page Wandered Off
+      </h1>
+
+      <p class="text-base sm:text-lg text-[#383D36]/80 leading-relaxed max-w-lg mx-auto mb-8">
+        It looks like this printable page wandered off the trail! Don't worry, our library is packed with fun worksheets and hands-on learning activities.
+      </p>
+
+      <div class="flex flex-wrap items-center justify-center gap-3">
+        <a href="/" class="btn btn-primary text-sm sm:text-base px-6 py-3">
+          Back to Homepage
+        </a>
+        <a href="/animal-printables/" class="btn btn-outline text-sm sm:text-base px-5 py-3">
+          Animal Printables
+        </a>
+        <a href="/fine-motor-activities/" class="btn btn-outline text-sm sm:text-base px-5 py-3">
+          Fine Motor Activities
+        </a>
       </div>
     </div>
   </section>

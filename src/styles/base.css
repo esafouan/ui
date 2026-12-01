@@ -1,55 +1,251 @@
+/* ==========================================================================
+   WONDOODLE DESIGN SYSTEM — GLOBAL CSS VARIABLES & BASE FOUNDATION
+   "Little printables. Big imaginations."
+   ========================================================================== */
+
+:root {
+  /* ------------------------------------------------------------------------
+     1. Brand Color Tokens
+     ------------------------------------------------------------------------ */
+  --color-cream: #F8F2E7;
+  --color-beige: #E8E0D1;
+  --color-dark-green: #365C4B;
+  --color-dark-green-hover: #284437;
+  --color-sage: #A9B98B;
+  --color-sage-dark: #8A9C6C;
+  --color-yellow: #F2D28B;
+  --color-yellow-dark: #E2BF6F;
+  --color-coral: #E9A69B;
+  --color-coral-dark: #D48E83;
+  --color-dark: #383D36;
+  --color-dark-subtle: #5D635A;
+  --color-white: #FFFFFF;
+
+  /* ------------------------------------------------------------------------
+     2. Semantic Aliases
+     ------------------------------------------------------------------------ */
+  --color-body: var(--color-cream);
+  --color-surface: var(--color-white);
+  --color-surface-alt: var(--color-beige);
+  --color-border: #E5DCCF;
+  --color-border-hover: var(--color-sage);
+  --color-primary: var(--color-dark-green);
+  --color-primary-hover: var(--color-dark-green-hover);
+  --color-secondary: var(--color-sage);
+  --color-secondary-hover: var(--color-sage-dark);
+  --color-accent: var(--color-yellow);
+  --color-text: var(--color-dark);
+  --color-text-light: var(--color-dark-subtle);
+
+  /* ------------------------------------------------------------------------
+     3. Typography Tokens
+     ------------------------------------------------------------------------ */
+  --font-heading: 'Nunito', system-ui, -apple-system, sans-serif;
+  --font-display: 'Nunito', system-ui, -apple-system, sans-serif;
+  --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-primary: 'Inter', system-ui, -apple-system, sans-serif;
+
+  /* ------------------------------------------------------------------------
+     4. Layout & Spacing Tokens
+     ------------------------------------------------------------------------ */
+  --container-max: 1200px;
+  --container-content: 840px;
+  --container-prose: 68ch;
+  --spacing-section: clamp(3rem, 6vw, 5rem);
+  --spacing-section-sm: clamp(2rem, 4vw, 3rem);
+
+  /* ------------------------------------------------------------------------
+     5. Border Radiuses (Balanced, child-friendly, not oversized)
+     ------------------------------------------------------------------------ */
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-card: 16px;
+  --radius-button: 12px;
+  --radius-pill: 9999px;
+
+  /* ------------------------------------------------------------------------
+     6. Aspect Ratios
+     ------------------------------------------------------------------------ */
+  --ratio-card-thumb: 4 / 3;
+  --ratio-sheet: 612 / 792; /* Standard 8.5 x 11 in US Letter */
+  --ratio-banner: 16 / 9;
+  --ratio-og: 1200 / 630;
+  --ratio-square: 1 / 1;
+
+  /* ------------------------------------------------------------------------
+     7. Elevation & Soft Shadows (Subtle, non-heavy)
+     ------------------------------------------------------------------------ */
+  --shadow-subtle: 0 1px 3px rgba(63, 68, 56, 0.05), 0 1px 2px rgba(63, 68, 56, 0.03);
+  --shadow-card: 0 4px 12px rgba(63, 68, 56, 0.05), 0 1px 3px rgba(63, 68, 56, 0.03);
+  --shadow-card-hover: 0 8px 24px rgba(63, 68, 56, 0.08), 0 2px 6px rgba(63, 68, 56, 0.04);
+  --shadow-dropdown: 0 12px 28px rgba(63, 68, 56, 0.1);
+
+  /* ------------------------------------------------------------------------
+     8. Motion & Transitions
+     ------------------------------------------------------------------------ */
+  --transition-fast: 150ms cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-base: 220ms cubic-bezier(0.16, 1, 0.3, 1);
+  --focus-ring: 0 0 0 2px var(--color-cream), 0 0 0 4px var(--color-sage);
+}
+
+/* Base HTML & Body */
 html {
-  @apply text-base;
+  font-size: 16px;
+  scroll-behavior: smooth;
+  background-color: var(--color-cream);
+  color: var(--color-dark);
 }
 
 body {
-  @apply bg-body font-primary font-normal leading-relaxed text-text antialiased;
+  background-color: var(--color-cream);
+  font-family: var(--font-body);
+  color: var(--color-dark);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
+/* Headings with responsive clamp scaling (Nunito) */
 h1,
 h2,
 h3,
 h4,
 h5,
-h6 {
-  @apply font-display font-medium leading-snug text-dark;
-}
-
-h1,
-.h1 {
-  @apply text-h1-sm md:text-h1;
-}
-
-h2,
-.h2 {
-  @apply text-h2-sm md:text-h2;
-}
-
-h3,
-.h3 {
-  @apply text-h3-sm md:text-h3;
-}
-
-h4,
-.h4 {
-  @apply text-h4;
-}
-
-h5,
-.h5 {
-  @apply text-h5;
-}
-
 h6,
-.h6 {
-  @apply text-h6;
+.font-display,
+.font-heading {
+  font-family: var(--font-heading);
+  color: var(--color-dark);
+  line-height: 1.25;
+  font-weight: 700;
+  letter-spacing: -0.015em;
 }
 
-b,
-strong {
-  @apply font-semibold;
+h1, .h1 {
+  font-size: clamp(2.1rem, 3.8vw + 1rem, 3.25rem);
+  font-weight: 800;
+  line-height: 1.18;
+}
+
+h2, .h2 {
+  font-size: clamp(1.65rem, 2.8vw + 0.5rem, 2.35rem);
+  font-weight: 700;
+  line-height: 1.22;
+}
+
+h3, .h3 {
+  font-size: clamp(1.3rem, 1.8vw + 0.4rem, 1.75rem);
+  font-weight: 700;
+  line-height: 1.28;
+}
+
+h4, .h4 {
+  font-size: clamp(1.1rem, 1.2vw + 0.3rem, 1.35rem);
+  font-weight: 700;
+  line-height: 1.32;
+}
+
+h5, .h5 {
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+h6, .h6 {
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+p, li, span, input, textarea, select {
+  font-family: var(--font-body);
+}
+
+b, strong {
+  font-weight: 600;
+  color: var(--color-dark);
 }
 
 img {
-  @apply inline-block;
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Accessible global focus styling */
+:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+/* Aspect ratio utilities */
+.aspect-card {
+  aspect-ratio: var(--ratio-card-thumb);
+}
+
+.aspect-sheet {
+  aspect-ratio: var(--ratio-sheet);
+}
+
+.aspect-banner {
+  aspect-ratio: var(--ratio-banner);
+}
+
+.aspect-og {
+  aspect-ratio: var(--ratio-og);
+}
+
+.aspect-square {
+  aspect-ratio: var(--ratio-square);
+}
+
+/* Border radius utilities */
+.rounded-card {
+  border-radius: var(--radius-card);
+}
+
+.rounded-btn {
+  border-radius: var(--radius-button);
+}
+
+/* Container widths */
+.container-main {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+@media (min-width: 640px) {
+  .container-main {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .container-main {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+}
+
+.container-narrow {
+  width: 100%;
+  max-width: var(--container-content);
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Respect Reduced Motion Preferences */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

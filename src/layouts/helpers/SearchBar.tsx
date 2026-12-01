@@ -1,140 +1,199 @@
-import dateFormat from "@/lib/utils/dateFormat";
-import { humanize, slugify } from "@/lib/utils/textConverter";
-import Fuse from "fuse.js";
 import React, { useEffect, useRef, useState } from "react";
-import { BiCalendarEdit, BiCategoryAlt } from "react-icons/bi";
+import Fuse from "fuse.js";
+import { IoSearch, IoClose } from "react-icons/io5";
 
 export type SearchItem = {
   slug: string;
   data: any;
-  content: any;
+  content?: string;
 };
 
 interface Props {
   searchList: SearchItem[];
 }
 
-interface SearchResult {
-  item: SearchItem;
-  refIndex: number;
-}
-
 export default function SearchBar({ searchList }: Props) {
   const inputRef = useRef<HTMLInputElement>(null);
   const [inputVal, setInputVal] = useState("");
-  const [searchResults, setSearchResults] = useState<SearchResult[] | null>(
-    null,
-  );
-
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    setInputVal(e.currentTarget.value);
-  };
+  const [results, setResults] = useState<SearchItem[]>([]);
+  const [hasSearched, setHasSearched] = useState(false);
 
   const fuse = new Fuse(searchList, {
-    keys: ["data.title"],
-    includeMatches: true,
-    minMatchCharLength: 2,
-    threshold: 0.2,
+    keys: [
+      { name: "data.title", weight: 0.4 },
+      { name: "data.description", weight: 0.25 },
+      { name: "data.category", weight: 0.2 },
+      { name: "data.tags", weight: 0.15 },
+    ],
+    includeScore: true,
+    threshold: 0.35,
     ignoreLocation: true,
   });
 
   useEffect(() => {
-    const searchUrl = new URLSearchParams(window.location.search);
-    const searchStr = searchUrl.get("q");
-    if (searchStr) setInputVal(searchStr);
-
-    setTimeout(function () {
-      inputRef.current!.selectionStart = inputRef.current!.selectionEnd =
-        searchStr?.length || 0;
-    }, 50);
+    const params = new URLSearchParams(window.location.search);
+    const q = params.get("q");
+    if (q) {
+      setInputVal(q);
+    }
   }, []);
 
   useEffect(() => {
-    let inputResult = inputVal.length > 2 ? fuse.search(inputVal) : [];
-    setSearchResults(inputResult);
-
-    if (inputVal.length > 0) {
-      const searchParams = new URLSearchParams(window.location.search);
-      searchParams.set("q", inputVal);
-      const newRelativePathQuery =
-        window.location.pathname + "?" + searchParams.toString();
-      history.pushState(null, "", newRelativePathQuery);
+    const trimmed = inputVal.trim();
+    if (trimmed.length >= 2) {
+      const fuseResults = fuse.search(trimmed);
+      setResults(fuseResults.map((r) => r.item));
+      setHasSearched(true);
+      
+      const params = new URLSearchParams(window.location.search);
+      params.set("q", trimmed);
+      window.history.replaceState(null, "", `${window.location.pathname}?${params.toString()}`);
     } else {
-      history.pushState(null, "", window.location.pathname);
+      setResults([]);
+      setHasSearched(false);
+      if (window.location.search) {
+        window.history.replaceState(null, "", window.location.pathname);
+      }
     }
   }, [inputVal]);
 
-  return (
-    <div className="min-h-[45vh]">
-      <input
-        className="form-input w-full text-center"
-        placeholder="Type here to Search posts"
-        type="text"
-        name="search"
-        value={inputVal}
-        onChange={handleChange}
-        autoComplete="off"
-        autoFocus
-        ref={inputRef}
-      />
+  const handleClear = () => {
+    setInputVal("");
+    setResults([]);
+    setHasSearched(false);
+    if (inputRef.current) {
+      inputRef.current.focus();
+    }
+  };
 
-      {inputVal.length > 1 && (
-        <div className="my-6 text-center">
-          Found {searchResults?.length}
-          {searchResults?.length && searchResults?.length === 1
-            ? " result"
-            : " results"}{" "}
-          for '{inputVal}'
+  return (
+    <div className="w-full">
+      {/* Search Input Bar */}
+      <div className="relative max-w-2xl mx-auto mb-10">
+        <div className="absolute inset-y-0 left-0 pl-5 flex items-center pointer-events-none text-[#365C4B]">
+          <IoSearch className="w-5 h-5 text-[#365C4B]" />
+        </div>
+        <input
+          ref={inputRef}
+          type="search"
+          value={inputVal}
+          onChange={(e) => setInputVal(e.target.value)}
+          placeholder="Search by topic, animal, scissor skills, numbers..."
+          aria-label="Search educational worksheets"
+          className="w-full pl-14 pr-12 py-4 rounded-full bg-white border-2 border-[#E5DCCF] text-[#383D36] placeholder:text-[#383D36]/50 text-base md:text-lg focus:outline-none focus:border-[#365C4B] focus:ring-4 focus:ring-[#365C4B]/15 shadow-sm transition-all"
+        />
+        {inputVal && (
+          <button
+            type="button"
+            onClick={handleClear}
+            className="absolute inset-y-0 right-0 pr-5 flex items-center text-[#383D36]/60 hover:text-[#383D36] cursor-pointer"
+            aria-label="Clear search input"
+          >
+            <IoClose className="w-5 h-5" />
+          </button>
+        )}
+      </div>
+
+      {/* Suggested Quick Search Chips */}
+      {!hasSearched && (
+        <div className="text-center max-w-xl mx-auto mb-12">
+          <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#383D36]/70 block mb-3">
+            Popular Learning Searches
+          </span>
+          <div className="flex flex-wrap justify-center gap-2">
+            {["Animals", "Scissor Skills", "Dinosaurs", "Matching", "Numbers", "Cutting Practice", "Fine Motor"].map((term) => (
+              <button
+                key={term}
+                type="button"
+                onClick={() => setInputVal(term)}
+                className="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white border border-[#E5DCCF] text-[#383D36] hover:bg-[#EAE3D2] hover:border-[#365C4B] transition-colors cursor-pointer"
+              >
+                {term}
+              </button>
+            ))}
+          </div>
         </div>
       )}
 
-      <div className="row">
-        {searchResults?.map(({ item }) => (
-          <div key={item.slug} className={"col-12 mb-8 sm:col-6"}>
-            {item.data.featuredImage?.src && (
-              <a
-                href={item.slug}
-                className="rounded-lg block hover:text-primary overflow-hidden group mb-4"
-              >
-                <img
-                  className="group-hover:scale-[1.05] transition duration-300 w-full aspect-video object-cover"
-                  src={item.data.featuredImage.src}
-                  alt={item.data.title}
-                  loading="lazy"
-                />
-              </a>
-            )}
+      {/* Results Header */}
+      {hasSearched && (
+        <div className="text-center mb-8">
+          <p className="text-sm font-semibold text-[#383D36]/80">
+            Found <strong className="text-[#365C4B]">{results.length}</strong> {results.length === 1 ? "printable pack" : "printable packs"} for "{inputVal}"
+          </p>
+        </div>
+      )}
 
-            <ul className="mt-6 mb-4 flex flex-wrap items-center text-text">
-              <li className="mr-5 flex items-center flex-wrap font-medium">
-                <BiCalendarEdit className="mr-1 h-5 w-5 text-gray-600" />
-                <>{item.data.publishedAt ? dateFormat(item.data.publishedAt) : "Recently Added"}</>
-              </li>
-              <li className="mr-5 flex items-center flex-wrap">
-                <BiCategoryAlt className="mr-1 h-[18px] w-[18px] text-gray-600" />
-                <a
-                  href={`/${slugify(item.data.category)}`}
-                  className="hover:text-primary font-medium"
-                >
-                  {humanize(item.data.category)}
+      {/* Results Grid */}
+      {results.length > 0 && (
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+          {results.map((item) => (
+            <article
+              key={item.slug}
+              className="group flex flex-col bg-white rounded-[20px] border border-[#E5DCCF] overflow-hidden shadow-xs hover:shadow-md hover:-translate-y-1 transition-all"
+            >
+              {item.data.featuredImage?.src && (
+                <a href={item.slug} className="aspect-[4/3] bg-[#F8F2E7] overflow-hidden block">
+                  <img
+                    src={item.data.featuredImage.src}
+                    alt={item.data.title}
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    loading="lazy"
+                  />
                 </a>
-              </li>
-            </ul>
+              )}
+              <div className="p-6 flex flex-col flex-grow">
+                <span className="text-xs font-mono text-[#365C4B] font-bold uppercase mb-2">
+                  {item.data.categoryName || item.data.category}
+                </span>
+                <h3 className="font-display font-bold text-lg text-[#383D36] group-hover:text-[#365C4B] transition-colors mb-2 line-clamp-2">
+                  <a href={item.slug}>{item.data.title}</a>
+                </h3>
+                <p className="text-xs text-[#383D36]/75 line-clamp-2 mb-4 leading-relaxed flex-grow">
+                  {item.data.description}
+                </p>
+                <div className="pt-3 border-t border-[#E5DCCF] flex items-center justify-between text-xs font-bold text-[#383D36]">
+                  <span className="group-hover:text-[#365C4B] transition-colors">View Printable &rarr;</span>
+                  <span className="text-[#383D36]/50 font-normal font-mono">Free PDF</span>
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+      )}
 
-            <h3 className="mb-2">
-              <a
-                href={item.slug}
-                className="block hover:text-primary transition duration-300"
-              >
-                {item.data.title}
-              </a>
-            </h3>
-            <p className="text-text line-clamp-2">
-              {item.content}
-            </p>
+      {/* Empty State */}
+      {hasSearched && results.length === 0 && (
+        <div className="text-center py-14 px-6 bg-white rounded-[20px] border border-[#E5DCCF] max-w-lg mx-auto shadow-xs">
+          <div className="max-w-[150px] mx-auto mb-4">
+            <img
+              src="/images/illustrations/empty-search.svg"
+              alt="No printables found"
+              className="w-full h-auto"
+              width="150"
+              height="110"
+            />
           </div>
-        ))}
-      </div>
+          <h3 className="font-display font-bold text-2xl text-[#383D36] mb-2">
+            No Printables Found
+          </h3>
+          <p className="text-sm text-[#383D36]/75 mb-6 leading-relaxed max-w-sm mx-auto">
+            We couldn't find worksheets matching "{inputVal}". Try searching for broader terms like "farm", "scissor", or "dinosaur".
+          </p>
+          <div className="flex justify-center gap-3">
+            <button
+              type="button"
+              onClick={handleClear}
+              className="btn btn-primary text-xs py-2 px-6"
+            >
+              Clear Search
+            </button>
+            <a href="/" className="btn btn-outline text-xs py-2 px-6">
+              Browse All Categories
+            </a>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

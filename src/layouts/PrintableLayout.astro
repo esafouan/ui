@@ -1,0 +1,351 @@
+---
+import Base from "@/layouts/Base.astro";
+import ArticleHeader from "@/components/ArticleHeader.astro";
+import ResourceOverview from "@/components/ResourceOverview.astro";
+import WorksheetPreviewGallery from "@/components/WorksheetPreviewGallery.astro";
+import ActivityExplanations from "@/components/ActivityExplanations.astro";
+import StepByStepInstructions from "@/components/StepByStepInstructions.astro";
+import PrintingInstructions from "@/components/PrintingInstructions.astro";
+import PrintableDownload from "@/components/PrintableDownload.astro";
+import LearningBenefits from "@/components/LearningBenefits.astro";
+import MaterialsList from "@/components/MaterialsList.astro";
+import FAQ from "@/components/FAQ.astro";
+import RelatedArticles from "@/components/RelatedArticles.astro";
+import Icon from "@/components/Icon.astro";
+import { getCategoryUrl, getCategoryName } from "@/lib/utils/categoryMap";
+import config from "@/config/config.json";
+
+export interface Props {
+  item: any;
+}
+
+const { item } = Astro.props;
+
+// Required fields validation
+if (!item || !item.data) {
+  throw new Error("PrintableLayout requires a valid article item with frontmatter data.");
+}
+
+const data = item.data;
+
+// Normalize structured data fields (supports both frontmatter and future automated JSON pipelines)
+const title = data.title;
+const slug = data.slug;
+const description = data.description || "";
+const category = data.category;
+const subcategory = data.subcategory || (data.subcategories && data.subcategories[0]) || "";
+
+const publishedAt = data.publishedAt || data.publicationDate || new Date("2026-11-20");
+const updatedAt = data.updatedAt || data.updatedDate;
+const author = data.author || "Wondoodle";
+
+const ageRange = data.ageRange && data.ageRange.length > 0 ? data.ageRange : ["Ages 3–6"];
+const duration = data.duration;
+const paperSize = data.paperSize || "US Letter (8.5 × 11 in)";
+const colorMode = data.colorMode || "Black & White (Ink-Friendly)";
+const fileFormat = data.fileFormat || "High-Resolution PDF";
+
+// PDF asset normalization
+const pdf = data.pdf || (data.pdfUrl ? {
+  file: data.pdfUrl,
+  title: title,
+  pageCount: data.pageCount || 4,
+  fileSize: data.fileSize || "PDF Document",
+} : undefined);
+
+const pageCount = pdf?.pageCount || data.pageCount || 4;
+
+// Images normalization
+const featuredImage = data.featuredImage;
+const previewSheets = (data.previewImages && data.previewImages.length > 0)
+  ? data.previewImages
+  : (data.gallery || []);
+
+// Educational and Activity structures
+const skills = data.skills || [];
+const activityTypes = (data.activityTypes && data.activityTypes.length > 0)
+  ? data.activityTypes
+  : skills;
+const materials = data.materials || [];
+const whatIsIncluded = data.whatIsIncluded;
+const howToUse = data.howToUse;
+const activities = data.activities || [];
+const sections = data.sections || [];
+const printingTips = data.printingTips || [];
+
+// FAQ normalization
+const faqList = (data.faq && data.faq.length > 0)
+  ? data.faq
+  : (data.faqs || []);
+
+const seo = data.seo || {};
+
+// URLs & Breadcrumbs
+const catUrl = getCategoryUrl(category);
+const catName = getCategoryName(category);
+const articleUrl = `${config.site.base_url}${catUrl}${slug}/`;
+
+const subcategorySlug = subcategory ? subcategory.toLowerCase().replace(/[^a-z0-9]/g, "-").replace(/-+/g, "-").replace(/^-|-$/g, "") : "";
+const subcategoryUrl = subcategorySlug ? `${catUrl}${subcategorySlug}/` : "";
+
+const breadcrumbsData = [
+  { name: "Home", url: "/" },
+  { name: catName, url: catUrl },
+  ...(subcategory && subcategoryUrl ? [{ name: subcategory, url: subcategoryUrl }] : []),
+  { name: title, url: `${catUrl}${slug}/` },
+];
+
+// Rich Educational Article & LearningResource JSON-LD Schema
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": ["Article", "LearningResource"],
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": articleUrl,
+  },
+  "headline": title,
+  "description": description,
+  "image": featuredImage?.src?.startsWith("http")
+    ? featuredImage.src
+    : `${config.site.base_url}${featuredImage.src}`,
+  "author": {
+    "@type": "Organization",
+    "name": author,
+    "url": `${config.site.base_url}/`,
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Wondoodle",
+    "logo": {
+      "@type": "ImageObject",
+      "url": `${config.site.base_url}/images/brand/wondoodle-logo.svg`,
+    },
+  },
+  "datePublished": new Date(publishedAt).toISOString(),
+  ...(updatedAt && { "dateModified": new Date(updatedAt).toISOString() }),
+  "articleSection": catName,
+  "learningResourceType": "Worksheet",
+  "educationalLevel": ageRange,
+  "inLanguage": "en-US",
+};
+
+// BreadcrumbList JSON-LD Schema
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": breadcrumbsData.map((crumb, idx) => ({
+    "@type": "ListItem",
+    "position": idx + 1,
+    "name": crumb.name,
+    "item": `${config.site.base_url}${crumb.url}`,
+  })),
+};
+
+// FAQPage JSON-LD Schema (only if FAQs exist)
+const faqSchema = faqList.length > 0 ? {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": faqList.map((f: { question: string; answer: string }) => ({
+    "@type": "Question",
+    "name": f.question,
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": f.answer,
+    },
+  })),
+} : null;
+---
+
+<Base
+  title={seo?.title || `${title} | Wondoodle`}
+  description={seo?.description || description}
+  image={featuredImage?.src}
+  canonical={seo?.canonical || articleUrl}
+  noindex={seo?.noindex}
+  ogType="article"
+>
+  <Fragment slot="head">
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(articleSchema)} />
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
+    {faqSchema && (
+      <script is:inline type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+    )}
+  </Fragment>
+
+  <article class="w-full bg-[#F8F2E7] pb-24">
+    <div class="container mx-auto px-4 md:px-8 max-w-4xl pt-8 md:pt-12">
+      
+      <!-- ==================== 1 & 2: BREADCRUMBS & ARTICLE HEADER ==================== -->
+      <ArticleHeader
+        title={title}
+        description={description}
+        categoryName={catName}
+        categoryUrl={catUrl}
+        subcategory={subcategory}
+        breadcrumbs={breadcrumbsData}
+        publishedAt={publishedAt}
+        updatedAt={updatedAt}
+        ageRange={ageRange}
+        duration={duration}
+        author={author}
+      />
+
+      <!-- ==================== 3: FEATURED IMAGE ==================== -->
+      {featuredImage && (
+        <figure class="my-8 rounded-[20px] overflow-hidden border border-[#E5DCCF] shadow-sm bg-white">
+          <img
+            src={featuredImage.src}
+            alt={featuredImage.alt || title}
+            width={featuredImage.width || 1200}
+            height={featuredImage.height || 800}
+            class="w-full h-auto object-cover"
+            loading="eager"
+            fetchpriority="high"
+          />
+        </figure>
+      )}
+
+      <!-- ==================== 4: JUMP-TO-DOWNLOAD BUTTON ==================== -->
+      {pdf && (
+        <div class="my-6 p-4 rounded-2xl bg-[#E8E0D1] border border-[#E5DCCF] flex flex-col sm:flex-row items-center justify-between gap-4 shadow-xs">
+          <div class="flex items-center gap-2.5 text-sm font-semibold text-[#383D36]">
+            <Icon name="file" class="w-5 h-5 text-[#365C4B] shrink-0" />
+            <span>Includes <strong>{pageCount} printable sheets</strong> in one free, ink-friendly PDF pack.</span>
+          </div>
+          <a
+            href="#download-printable"
+            class="shrink-0 text-xs font-bold font-mono uppercase bg-[#365C4B] text-white px-5 py-2.5 rounded-full hover:bg-[#284437] shadow-xs hover:shadow-md transition-all"
+          >
+            Jump to Free Download &darr;
+          </a>
+        </div>
+      )}
+
+      <!-- ==================== 5: RESOURCE OVERVIEW ==================== -->
+      <ResourceOverview
+        ageRange={ageRange}
+        pageCount={pageCount}
+        fileFormat={fileFormat}
+        paperSize={paperSize}
+        activityTypes={activityTypes}
+        colorMode={colorMode}
+        fileSize={pdf?.fileSize}
+      />
+
+      <!-- ==================== WHAT'S INCLUDED CHECKLIST ==================== -->
+      {whatIsIncluded && whatIsIncluded.length > 0 && (
+        <div class="my-8 p-6 md:p-8 rounded-[18px] bg-white border border-[#E5DCCF] shadow-xs">
+          <h3 class="font-display font-bold text-xl md:text-2xl text-[#383D36] mb-4 flex items-center gap-2.5">
+            <Icon name="gift" class="w-6 h-6 text-[#365C4B] shrink-0" />
+            <span>What's Included in This Printable Pack</span>
+          </h3>
+          <ul class="space-y-2.5 text-sm md:text-base text-[#383D36]/80">
+            {whatIsIncluded.map((item: string) => (
+              <li class="flex items-start gap-2.5">
+                <svg class="w-5 h-5 text-[#365C4B] shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
+                </svg>
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+
+      <!-- ==================== 6: PRINTABLE PREVIEW GALLERY WITH LIGHTBOX ==================== -->
+      {previewSheets && previewSheets.length > 0 && (
+        <WorksheetPreviewGallery
+          sheets={previewSheets}
+          pdfDownloadUrl={pdf?.file}
+        />
+      )}
+
+      <!-- ==================== 7: ACTIVITY EXPLANATIONS ==================== -->
+      {activities && activities.length > 0 && (
+        <ActivityExplanations activities={activities} />
+      )}
+
+      <!-- Structured Editorial Sections (if provided in JSON packages) -->
+      {sections && sections.length > 0 && (
+        <div class="my-10 space-y-8">
+          {sections.map((section: { title: string; content: string }) => (
+            <div class="bg-white p-6 md:p-8 rounded-[18px] border border-[#E5DCCF] shadow-xs">
+              <h2 class="font-display font-bold text-2xl text-[#383D36] mb-4">{section.title}</h2>
+              <div class="prose prose-lg text-[#383D36]/85 leading-relaxed" set:html={section.content} />
+            </div>
+          ))}
+        </div>
+      )}
+
+      <!-- Editorial Body Copy (Slot for MDX or rich Markdown) -->
+      <div class="prose prose-lg max-w-none my-10 prose-headings:font-display prose-headings:font-bold prose-headings:text-[#383D36] prose-p:text-[#383D36] prose-p:leading-relaxed prose-a:text-[#365C4B] hover:prose-a:underline">
+        <slot />
+      </div>
+
+      <!-- Developmental Learning Benefits -->
+      {skills && skills.length > 0 && (
+        <LearningBenefits skills={skills} />
+      )}
+
+      <!-- Materials Needed -->
+      {materials && materials.length > 0 && (
+        <MaterialsList materials={materials} />
+      )}
+
+      <!-- ==================== 8: HOW TO USE ==================== -->
+      <StepByStepInstructions steps={howToUse} />
+
+      <!-- ==================== 9: PRINTING INSTRUCTIONS ==================== -->
+      <PrintingInstructions
+        paperSize={paperSize}
+        customTips={printingTips}
+      />
+
+      <!-- ==================== 10: DOWNLOAD SECTION ==================== -->
+      {pdf && (
+        <PrintableDownload
+          pdf={pdf}
+          title={title}
+          coverImage={featuredImage?.src}
+          ageRange={ageRange}
+          paperSize={paperSize}
+        />
+      )}
+
+      <!-- Terms of Use & Fair License Notice -->
+      <div class="my-8 p-6 rounded-xl bg-white border border-[#E5DCCF] text-xs text-[#383D36]/75 leading-relaxed">
+        <strong class="text-[#383D36] block text-sm font-display mb-1">Printable Usage Policy:</strong>
+        All educational worksheets on Wondoodle are provided free for personal home learning and non-commercial classroom use. You are welcome to print copies for your children or students. Re-selling, digital redistribution, or hosting these PDF files on other websites or cloud storage is strictly prohibited. For more details, see our <a href="/terms-of-use/" class="text-[#365C4B] underline font-semibold">Terms of Use</a>.
+      </div>
+
+      <!-- ==================== 12: FAQS ==================== -->
+      {faqList && faqList.length > 0 && (
+        <FAQ faqs={faqList} />
+      )}
+
+      <!-- ==================== 11: RELATED PRINTABLES ==================== -->
+      <RelatedArticles
+        currentSlug={slug}
+        category={category}
+        limit={2}
+      />
+
+      <!-- Cross-Category Exploration CTA Banner -->
+      <div class="my-12 p-8 rounded-[20px] bg-[#E8E0D1] text-center border border-[#E5DCCF]">
+        <h3 class="font-display font-bold text-2xl text-[#383D36] mb-2">
+          Looking for More Learning Printables?
+        </h3>
+        <p class="text-sm text-[#383D36]/75 max-w-md mx-auto mb-6">
+          Explore our complete library of farm animal activities, scissor cutting practice, and dinosaur worksheets.
+        </p>
+        <div class="flex flex-wrap items-center justify-center gap-3">
+          <a href="/animal-printables/" class="btn btn-secondary text-sm">Animal Printables</a>
+          <a href="/fine-motor-activities/" class="btn btn-primary text-sm">Fine Motor Activities</a>
+          <a href="/alphabet-and-numbers/" class="btn btn-outline text-sm">Alphabet &amp; Numbers</a>
+          <a href="/preschool-worksheets/" class="btn btn-primary text-sm">Preschool Worksheets</a>
+        </div>
+      </div>
+
+    </div>
+  </article>
+</Base>

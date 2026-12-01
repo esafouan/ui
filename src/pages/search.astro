@@ -1,24 +1,59 @@
 ---
 import SearchBar from "@/helpers/SearchBar";
 import Base from "@/layouts/Base.astro";
-import { getSinglePage } from "@/lib/contentParser.astro";
-import { getCategoryUrl } from "@/lib/utils/categoryMap";
+import Breadcrumbs from "@/components/Breadcrumbs.astro";
+import { getCollection } from "astro:content";
+import { getCategoryUrl, getCategoryName } from "@/lib/utils/categoryMap";
+import { isPrintablePublished } from "@/lib/utils/contentFilters";
+import config from "@/config/config.json";
 
-// Retrieve all patterns
-const posts = await getSinglePage("patterns");
+const breadcrumbs = [
+  { name: "Home", url: "/" },
+  { name: "Search Printables", url: "/search/" },
+];
 
-// List of items to search in
-const searchList = posts.map((item) => ({
-  slug: `${getCategoryUrl(item.data.category)}/${item.data.slug}`,
-  data: item.data,
-  content: item.body,
-}));
+const printables = await getCollection("printables", ({ data }) => isPrintablePublished(data));
+
+const searchList = printables.map((item) => {
+  const catUrl = getCategoryUrl(item.data.category);
+  const catName = getCategoryName(item.data.category);
+  return {
+    slug: `${catUrl}${item.data.slug}/`,
+    data: {
+      ...item.data,
+      categoryName: catName,
+    },
+    content: `${item.data.title} ${item.data.description} ${catName} ${item.data.skills?.join(" ")} ${item.data.tags?.join(" ")}`,
+  };
+});
+
+const canonicalUrl = `${config.site.base_url}/search/`;
 ---
 
-<Base title={`Search`}>
-  <section class="section">
-    <div class="container">
+<Base
+  title="Search Free Printables — Wondoodle"
+  description="Search Wondoodle's collection of free educational worksheets, scissor cutting practice, dinosaur math, and preschool activities."
+  canonical={canonicalUrl}
+>
+  <div class="w-full bg-[#F8F2E7] pb-24">
+    <!-- Header -->
+    <section class="bg-[#EAE3D2] border-b border-[#E5DCCF] pt-8 pb-12 text-center">
+      <div class="container mx-auto px-4 max-w-4xl">
+        <div class="flex justify-center mb-2">
+          <Breadcrumbs items={breadcrumbs} />
+        </div>
+        <h1 class="font-display font-bold text-3xl sm:text-4xl text-[#383D36] mb-2">
+          Search Educational Printables
+        </h1>
+        <p class="text-sm sm:text-base text-[#383D36]/80 max-w-md mx-auto">
+          Quickly find worksheets, scissor skills strips, and hands-on activities for little learners.
+        </p>
+      </div>
+    </section>
+
+    <!-- Search Tool -->
+    <div class="container mx-auto px-4 md:px-8 max-w-5xl pt-12">
       <SearchBar client:load searchList={searchList} />
     </div>
-  </section>
+  </div>
 </Base>

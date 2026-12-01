@@ -1,0 +1,91 @@
+---
+import Breadcrumbs, { type BreadcrumbItem } from "@/components/Breadcrumbs.astro";
+
+export interface Props {
+  title: string;
+  description: string;
+  categoryName: string;
+  categoryUrl: string;
+  breadcrumbs: BreadcrumbItem[];
+  publishedAt: Date;
+  updatedAt?: Date;
+  ageRange?: string[];
+  duration?: string;
+  author?: string;
+  subcategory?: string;
+}
+
+const {
+  title,
+  description,
+  categoryName,
+  categoryUrl,
+  breadcrumbs,
+  publishedAt,
+  updatedAt,
+  ageRange = ["Ages 3–6"],
+  duration,
+  author = "Wondoodle",
+  subcategory,
+} = Astro.props;
+
+const formattedDate = new Date(publishedAt).toLocaleDateString("en-US", {
+  year: "numeric",
+  month: "long",
+  day: "numeric",
+});
+---
+
+<header class="mb-10">
+  <Breadcrumbs items={breadcrumbs} />
+
+  <div class="flex flex-wrap items-center gap-2.5 my-4">
+    <a
+      href={categoryUrl}
+      class="inline-block bg-[#E8E0D1] text-[#383D36] font-mono text-xs font-bold uppercase tracking-wider px-3.5 py-1.5 rounded-full hover:bg-[#A9B98B]/30 transition-colors"
+    >
+      {categoryName}
+    </a>
+
+    {subcategory && (
+      <a
+        href={`${categoryUrl}${subcategory.toLowerCase().replace(/[^a-z0-9]/g, "-").replace(/-+/g, "-").replace(/^-|-$/g, "")}/`}
+        class="inline-block bg-white border border-[#E5DCCF] text-[#383D36] font-mono text-xs font-semibold px-3 py-1.5 rounded-full hover:border-[#365C4B] hover:text-[#365C4B] transition-colors"
+      >
+        {subcategory}
+      </a>
+    )}
+
+    {ageRange.length > 0 && (
+      <span class="inline-block bg-[#F8F2E7] border border-[#E5DCCF] text-[#383D36] font-mono text-xs font-semibold px-3 py-1.5 rounded-full">
+        {ageRange.join(" • ")}
+      </span>
+    )}
+
+    {duration && (
+      <span class="inline-block bg-white border border-[#E5DCCF] text-[#383D36]/70 font-mono text-xs px-3 py-1.5 rounded-full">
+        ⏱ {duration}
+      </span>
+    )}
+  </div>
+
+  <h1 class="font-display font-bold text-3xl sm:text-4xl lg:text-5xl text-[#383D36] leading-tight mb-4">
+    {title}
+  </h1>
+
+  <p class="text-lg md:text-xl text-[#383D36]/75 leading-relaxed max-w-3xl mb-6">
+    {description}
+  </p>
+
+  <div class="flex flex-wrap items-center gap-3 text-xs md:text-sm text-[#383D36]/60 pt-2 border-t border-[#E5DCCF]">
+    <span class="font-semibold text-[#383D36]">By {author}</span>
+    <span>•</span>
+    <time datetime={new Date(publishedAt).toISOString()}>{formattedDate}</time>
+    {updatedAt && (
+      <>
+        <span>•</span>
+        <span class="italic">Updated {new Date(updatedAt).toLocaleDateString("en-US", { month: "short", year: "numeric" })}</span>
+      </>
+    )}
+  </div>
+</header>

@@ -5,9 +5,8 @@ interface Props {
 }
 const { item } = Astro.props;
 
-// Use the image if available, otherwise a placeholder color based on the ID or something simple
-const image = item.data.featuredImage?.src || '/images/placeholder.jpg';
-const cleanSlug = item.data.slug || item.id.split('/').pop()?.replace('.mdx', '');
+const image = item.data.featuredImage?.src || '/images/image-placeholder.png';
+const cleanSlug = item.data.slug || item.id.split('/').pop()?.replace(/\.(md|mdx)$/, '');
 const categoryPath = getCategoryUrl(item.data.category);
 const href = `${categoryPath}/${cleanSlug}`;
 ---
@@ -17,23 +16,27 @@ const href = `${categoryPath}/${cleanSlug}`;
       <img src={image} alt={item.data.title} class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
     ) : (
       <div class="w-full h-full flex items-center justify-center text-text/40 font-mono text-sm bg-light group-hover:scale-105 transition-transform duration-500">
-        [Thumbnail]
+        [Printable Preview]
       </div>
     )}
     
     <div class="absolute top-4 left-4 bg-dark/90 backdrop-blur-sm text-white px-3 py-1.5 rounded-full text-[10px] uppercase tracking-wider font-bold font-mono flex items-center shadow-md">
-      {item.data.cluster || item.data.category || "Category"}
+      {item.data.category || "Printable"}
+    </div>
+
+    <div class="absolute top-4 right-4 bg-primary text-white px-2.5 py-1 rounded-full text-[10px] uppercase tracking-wider font-bold font-mono shadow-md">
+      {item.data.pageCount || 1} {item.data.pageCount === 1 ? 'Page' : 'Pages'}
     </div>
   </div>
   
   <div class="p-6 flex flex-col flex-grow">
-    <div class="flex items-center gap-3 mb-3 font-mono text-[10px] text-text/60 uppercase tracking-wider">
-      {item.data.readingTime && <span>{item.data.readingTime} read</span>}
-      {item.data.readingTime && item.data.lastReviewed && <span>&bull;</span>}
-      {item.data.lastReviewed && <span>{new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', year: 'numeric' }).format(new Date(item.data.lastReviewed))}</span>}
+    <div class="flex items-center gap-2 mb-3 font-mono text-[11px] text-text/60 uppercase tracking-wider">
+      <span>{item.data.ageGroup || "Ages 3-8"}</span>
+      <span>&bull;</span>
+      <span class="text-green-700 font-bold">Free PDF</span>
     </div>
     
-    <h3 class="font-display text-2xl font-bold text-dark leading-tight mb-4 group-hover:text-primary transition-colors line-clamp-3">
+    <h3 class="font-display text-2xl font-bold text-dark leading-tight mb-3 group-hover:text-primary transition-colors line-clamp-2">
       {item.data.title}
     </h3>
     
@@ -43,11 +46,12 @@ const href = `${categoryPath}/${cleanSlug}`;
       </p>
     )}
     
-    <div class="mt-auto pt-4 border-t border-border">
+    <div class="mt-auto pt-4 border-t border-border flex items-center justify-between">
       <span class="text-primary font-bold text-sm flex items-center group-hover:underline underline-offset-4">
-        Read Tutorial
+        Download Printable
         <svg class="w-4 h-4 ml-1 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
       </span>
+      <span class="text-xs text-text/50 font-mono">Instant PDF</span>
     </div>
   </div>
 </a>

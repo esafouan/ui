@@ -1,0 +1,70 @@
+---
+import Base from "@/layouts/Base.astro";
+import Breadcrumbs from "@/components/Breadcrumbs.astro";
+import config from "@/config/config.json";
+
+const breadcrumbs = [
+  { name: "Home", url: "/" },
+  { name: "Affiliate Disclosure", url: "/affiliate-disclosure/" },
+];
+
+const canonicalUrl = `${config.site.base_url}/affiliate-disclosure/`;
+const contactEmail = config.contactinfo.email || "hello@yarnideas.com";
+---
+
+<Base
+  title="Affiliate Disclosure — Wondoodle"
+  description="Wondoodle Affiliate Disclosure. Our commitment to transparent recommendations, FTC compliance, and editorial independence."
+  canonical={canonicalUrl}
+>
+  <div class="w-full bg-[#F8F2E7] pb-24">
+    <!-- Header -->
+    <section class="bg-[#EAE3D2] border-b border-[#E5DCCF] pt-8 pb-12 md:py-14 text-center">
+      <div class="container mx-auto px-4 md:px-8 max-w-4xl">
+        <div class="flex justify-center mb-2">
+          <Breadcrumbs items={breadcrumbs} />
+        </div>
+        <h1 class="font-display font-bold text-3xl sm:text-4xl text-[#383D36] mb-2">
+          Affiliate &amp; Compensation Disclosure
+        </h1>
+        <p class="text-xs sm:text-sm text-[#383D36]/80">
+          Last Updated: November 25, 2026 • In Compliance with FTC Guidelines
+        </p>
+      </div>
+    </section>
+
+    <!-- Main Content -->
+    <div class="container mx-auto px-4 md:px-8 max-w-3xl pt-12 prose prose-headings:font-display prose-headings:text-[#383D36] prose-p:text-[#383D36] prose-p:leading-relaxed text-sm md:text-base">
+      
+      <div class="p-4 rounded-xl bg-[#EAE3D2] border border-[#E5DCCF] text-xs text-[#383D36]/80 not-prose mb-8">
+        <strong>Transparency &amp; FTC Notice:</strong> In compliance with the Federal Trade Commission (FTC) Guides Concerning the Use of Endorsements and Testimonials in Advertising (16 CFR Part 255), this page discloses our potential affiliate relationships and compensation policies.
+      </div>
+
+      <h2>1. Our Core Principle: Editorial Independence</h2>
+      <p>
+        Wondoodle is committed to keeping educational printables free for parents, preschool teachers, and homeschool families. To support our ongoing creative work, hosting servers, and software maintenance, we may occasionally partner with trusted retail programs.
+      </p>
+      <p>
+        <strong>Our editorial recommendations are never influenced by affiliate compensation.</strong> We only mention materials (such as child-safe blunt scissors, washable markers, heavy cardstock, or laminators) that we have tested or genuinely believe provide real educational utility and safety for young learners.
+      </p>
+
+      <h2>2. What Are Affiliate Links?</h2>
+      <p>
+        Some links on our website may be "affiliate links." This means that if you click on a recommended link (for instance, to an Amazon craft supply listing or an educational book recommendation) and choose to make a purchase, Wondoodle may receive a small commission from the merchant at <strong>zero extra cost to you</strong>.
+      </p>
+      <p>
+        The price you pay for any item is identical whether you purchase through our link or navigate directly to the vendor's storefront.
+      </p>
+
+      <h2>3. Free Downloads Are Always Unconditional</h2>
+      <p>
+        You are never required to click affiliate links or make any purchases in order to download our worksheets. Every single printable pack published on Wondoodle is 100% free for you to download, save, and print immediately.
+      </p>
+
+      <h2>4. Questions or Suggestions</h2>
+      <p>
+        If you have questions regarding our affiliate relationships, or if you are an educational supply manufacturer wishing to submit products for independent review, please reach out to our team at <a href={`mailto:${contactEmail}`}>{contactEmail}</a>.
+      </p>
+    </div>
+  </div>
+</Base>

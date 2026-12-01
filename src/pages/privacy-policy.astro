@@ -1,0 +1,116 @@
+---
+import Base from "@/layouts/Base.astro";
+import Breadcrumbs from "@/components/Breadcrumbs.astro";
+import config from "@/config/config.json";
+
+const breadcrumbs = [
+  { name: "Home", url: "/" },
+  { name: "Privacy Policy", url: "/privacy-policy/" },
+];
+
+const canonicalUrl = `${config.site.base_url}/privacy-policy/`;
+const contactEmail = config.contactinfo.email || "hello@yarnideas.com";
+---
+
+<Base
+  title="Privacy Policy — Wondoodle"
+  description="Wondoodle Privacy Policy. Learn how we collect, use, and protect your information, including our strict COPPA children's privacy practices."
+  canonical={canonicalUrl}
+>
+  <div class="w-full bg-[#F8F2E7] pb-24">
+    <!-- Header -->
+    <section class="bg-[#EAE3D2] border-b border-[#E5DCCF] pt-8 pb-12 md:py-14 text-center">
+      <div class="container mx-auto px-4 md:px-8 max-w-4xl">
+        <div class="flex justify-center mb-2">
+          <Breadcrumbs items={breadcrumbs} />
+        </div>
+        <h1 class="font-display font-bold text-3xl sm:text-4xl text-[#383D36] mb-2">
+          Privacy Policy
+        </h1>
+        <p class="text-xs sm:text-sm text-[#383D36]/80">
+          Last Updated: November 25, 2026 • Effective Date: January 1, 2026
+        </p>
+      </div>
+    </section>
+
+    <!-- Main Content -->
+    <div class="container mx-auto px-4 md:px-8 max-w-3xl pt-12 prose prose-headings:font-display prose-headings:text-[#383D36] prose-p:text-[#383D36] prose-p:leading-relaxed text-sm md:text-base">
+      
+      <div class="p-4 rounded-xl bg-[#EAE3D2] border border-[#E5DCCF] text-xs text-[#383D36]/80 not-prose mb-8">
+        <strong>Important Notice &amp; Legal Template:</strong> This document serves as an editable privacy disclosure template for Wondoodle (operated at yarnideas.com). The website owner should review and adapt this policy to reflect actual business operations, third-party vendor contracts, and applicable federal and state privacy statutes.
+      </div>
+
+      <h2>1. Introduction</h2>
+      <p>
+        Wondoodle ("we", "our", or "us") operates the website located at <strong>https://yarnideas.com</strong> (the "Site"). We are committed to safeguarding the privacy of our visitors. This Privacy Policy details our practices concerning the collection, use, and disclosure of information when parents, teachers, and caregivers visit our website.
+      </p>
+
+      <h2>2. Children's Online Privacy Protection Act (COPPA) Compliance</h2>
+      <p>
+        <strong>Wondoodle is designed exclusively for parents, teachers, caregivers, and homeschool educators.</strong> Our website is not directed toward children under 13 years of age.
+      </p>
+      <ul>
+        <li>We do <strong>not</strong> knowingly collect, solicit, or maintain personal information (such as names, dates of birth, email addresses, phone numbers, or photos) from children under the age of 13.</li>
+        <li>No student accounts, child registration systems, or child profiles exist on this platform.</li>
+        <li>All worksheets and educational printable downloads are intended to be accessed, printed, and supervised by adults.</li>
+      </ul>
+      <p>
+        If you are a parent or legal guardian and believe your child under the age of 13 has provided us with personal information, please contact us immediately at <a href={`mailto:${contactEmail}`}>{contactEmail}</a>, and we will promptly delete such information from our records.
+      </p>
+
+      <h2>3. Information We Collect from Adult Visitors</h2>
+      <p>We may collect information in the following limited circumstances:</p>
+      <ul>
+        <li><strong>Voluntary Correspondence:</strong> When you email us directly or submit an inquiry, we collect your email address, name (if provided), and the content of your message.</li>
+        <li><strong>Newsletter Subscriptions:</strong> If you elect to subscribe to our email updates for fresh printable releases, we collect your email address with your explicit consent. You may unsubscribe at any time using the link in every newsletter.</li>
+        <li><strong>Automated Log &amp; Device Data:</strong> Like most static websites, our hosting servers may automatically log non-personally identifiable technical details, including IP address (anonymized where possible), browser type, referring pages, device operating system, and timestamp data.</li>
+      </ul>
+
+      <h2>4. Cookies and Web Technologies</h2>
+      <p>
+        We may use essential cookies to ensure fundamental website functionality, remember navigation preferences, and measure aggregate visitor counts.
+      </p>
+      <p>
+        You have the option to accept or decline cookies via your web browser settings. Disabling cookies will not hinder your ability to browse or download free PDF printables from Wondoodle.
+      </p>
+
+      <h2>5. Analytics and Advertising Partners</h2>
+      <p>
+        We may utilize privacy-friendly web analytics services (such as Google Analytics 4) to understand which printable categories are most popular so we can create better educational materials. These services collect aggregate, de-identified usage statistics.
+      </p>
+      <p>
+        In the future, we may display third-party advertisements or participate in vetted educational affiliate programs. Third-party vendors may use cookies to serve advertisements based on prior visits to this or other websites. You can opt out of personalized advertising by visiting Google's <a href="https://www.google.com/settings/ads" target="_blank" rel="noopener">Ads Settings</a>.
+      </p>
+
+      <h2>6. How We Use Information</h2>
+      <p>We use information solely to:</p>
+      <ul>
+        <li>Provide, maintain, and improve our educational printable resources.</li>
+        <li>Respond to your emails, questions, and printable requests.</li>
+        <li>Deliver requested newsletter printables and updates (only with opt-in consent).</li>
+        <li>Protect against technical fraud, abuse, and security vulnerabilities.</li>
+      </ul>
+      <p><strong>We do not sell, rent, or trade your personal information to third parties.</strong></p>
+
+      <h2>7. Data Security and Retention</h2>
+      <p>
+        We take reasonable administrative and technical precautions to protect information from loss, theft, misuse, and unauthorized access. Server communications are encrypted using Transport Layer Security (TLS/SSL). We retain voluntary correspondence only for as long as necessary to address your inquiry.
+      </p>
+
+      <h2>8. Your Rights Under US &amp; International Privacy Laws</h2>
+      <p>
+        Depending on your jurisdiction (such as California under CCPA/CPRA, or European visitors under GDPR), you may have rights regarding your personal information, including the right to request access to or deletion of any email correspondence held by us. To exercise any privacy rights, please reach out to us at <a href={`mailto:${contactEmail}`}>{contactEmail}</a>.
+      </p>
+
+      <h2>9. Contact Details</h2>
+      <p>
+        If you have questions, feedback, or concerns regarding this Privacy Policy, please contact our team:
+      </p>
+      <p>
+        <strong>Wondoodle Editorial Team</strong><br />
+        Website: <a href="https://yarnideas.com">https://yarnideas.com</a><br />
+        Email: <a href={`mailto:${contactEmail}`}>{contactEmail}</a>
+      </p>
+    </div>
+  </div>
+</Base>

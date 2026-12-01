@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="100%" height="100%" fill="none" role="img" aria-label="Coloring and Crafts - Paint palette, crayons, paper crafts, and creative art supplies">
+  <defs>
+    <filter id="cat-shadow-5" x="-10%" y="-10%" width="120%" height="120%" filterUnits="userSpaceOnUse">
+      <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#383D36" flood-opacity="0.06" />
+    </filter>
+  </defs>
+
+  <!-- Circular Soft Background Badge -->
+  <circle cx="200" cy="150" r="120" fill="#F8F2E7" />
+  <circle cx="200" cy="150" r="105" fill="#FFFFFF" stroke="#E5DCCF" stroke-width="2" />
+
+  <!-- Background Decorative Stars & Creative Splashes -->
+  <path d="M125 75 Q130 83 138 83 Q130 83 125 91 Q120 83 112 83 Q120 83 125 75 Z" fill="#F2D28B" stroke="#383D36" stroke-width="1.5" />
+  <path d="M280 80 Q284 86 290 86 Q284 86 280 92 Q276 86 270 86 Q276 86 280 80 Z" fill="#E9A69B" stroke="#383D36" stroke-width="1.5" />
+  <circle cx="115" cy="140" r="4.5" fill="#A9B98B" />
+  <circle cx="290" cy="150" r="4" fill="#365C4B" fill-opacity="0.4" />
+
+  <!-- Wooden Paint Artist Palette (Center Left) -->
+  <g transform="translate(110, 85)" filter="url(#cat-shadow-5)">
+    <!-- Palette Contour -->
+    <path d="M70 20 C120 15 160 45 155 95 C150 145 110 160 70 155 C30 150 15 125 20 85 C25 45 40 25 70 20 Z" fill="#E8E0D1" stroke="#383D36" stroke-width="2.5" />
+    <!-- Thumb Hole -->
+    <circle cx="125" cy="115" r="14" fill="#FFFFFF" stroke="#383D36" stroke-width="2" />
+    
+    <!-- Paint Blobs on Palette -->
+    <!-- Sage Green Blob -->
+    <ellipse cx="50" cy="50" rx="14" ry="12" fill="#A9B98B" stroke="#383D36" stroke-width="1.8" />
+    <circle cx="48" cy="48" r="3" fill="#FFFFFF" fill-opacity="0.6" />
+    
+    <!-- Pastel Yellow Blob -->
+    <ellipse cx="85" cy="40" rx="13" ry="11" fill="#F2D28B" stroke="#383D36" stroke-width="1.8" />
+    <circle cx="83" cy="38" r="2.5" fill="#FFFFFF" fill-opacity="0.6" />
+    
+    <!-- Coral Pink Blob -->
+    <ellipse cx="125" cy="55" rx="14" ry="12" fill="#E9A69B" stroke="#383D36" stroke-width="1.8" />
+    <circle cx="123" cy="53" r="3" fill="#FFFFFF" fill-opacity="0.6" />
+
+    <!-- Dark Green Blob -->
+    <ellipse cx="45" cy="90" rx="13" ry="11" fill="#365C4B" stroke="#383D36" stroke-width="1.8" />
+    <circle cx="43" cy="88" r="2.5" fill="#FFFFFF" fill-opacity="0.6" />
+  </g>
+
+  <!-- Big Creative Paintbrush (Angled Across Palette) -->
+  <g transform="translate(170, 75) rotate(42)" filter="url(#cat-shadow-5)">
+    <!-- Wooden Handle -->
+    <path d="M8 20 L8 140 C8 145 14 145 14 140 L14 20 Z" fill="#E9A69B" stroke="#383D36" stroke-width="2" />
+    <!-- Metal Ferrule -->
+    <rect x="6" y="10" width="10" height="15" rx="2" fill="#E5DCCF" stroke="#383D36" stroke-width="1.8" />
+    <!-- Bristles with Dipped Coral Paint -->
+    <path d="M6 10 C5 -4 17 -4 16 10 Z" fill="#F2D28B" stroke="#383D36" stroke-width="2" />
+    <path d="M8 4 C8 -4 14 -4 14 4 Z" fill="#365C4B" />
+  </g>
+
+  <!-- Folded Paper Craft / Origami Heart (Bottom Right) -->
+  <g transform="translate(225, 160)" filter="url(#cat-shadow-5)">
+    <!-- Left origami fold -->
+    <polygon points="35,5 10,25 35,55" fill="#E9A69B" stroke="#383D36" stroke-width="2.2" />
+    <!-- Right origami fold -->
+    <polygon points="35,5 60,25 35,55" fill="#F2D28B" stroke="#383D36" stroke-width="2.2" />
+    <line x1="35" y1="5" x2="35" y2="55" stroke="#383D36" stroke-width="1.8" />
+  </g>
+
+  <!-- Vibrant Crayons Set (Bottom Left Foreground) -->
+  <g transform="translate(110, 190) rotate(-14)" filter="url(#cat-shadow-5)">
+    <polygon points="8,0 0,16 16,16" fill="#A9B98B" stroke="#383D36" stroke-width="2" />
+    <rect x="0" y="16" width="16" height="48" rx="3" fill="#A9B98B" stroke="#383D36" stroke-width="2" />
+    <rect x="0" y="22" width="16" height="28" fill="#F8F2E7" stroke="#383D36" stroke-width="1.5" />
+    <circle cx="8" cy="36" r="4" fill="#365C4B" />
+  </g>
+</svg>

@@ -1,104 +1,133 @@
 ---
-import config from "@/config/config.json";
 import Base from "@/layouts/Base.astro";
-import { markdownify } from "@/lib/utils/textConverter";
-import type { CollectionEntry } from "astro:content";
-import { getEntry } from "astro:content";
-import { FaAddressCard, FaEnvelope, FaPhoneAlt } from "react-icons/fa";
+import Breadcrumbs from "@/components/Breadcrumbs.astro";
+import Icon from "@/components/Icon.astro";
+import config from "@/config/config.json";
 
-const entry = (await getEntry(
-  "contact",
-  "-index"
-)) as CollectionEntry<"contact">;
-const { contact_form_action } = config.params;
-const { address, email, phone } = config.contactinfo;
-const { title, description, meta_title, image } = entry.data;
+const breadcrumbs = [
+  { name: "Home", url: "/" },
+  { name: "Contact", url: "/contact/" },
+];
+
+const canonicalUrl = `${config.site.base_url}/contact/`;
+const contactEmail = config.contactinfo.email || "hello@yarnideas.com";
+
+const contactSchema = {
+  "@context": "https://schema.org",
+  "@type": "ContactPage",
+  "name": "Contact Wondoodle",
+  "description": "Get in touch with the Wondoodle educational publishing team for questions, printable feedback, or copyright inquiries.",
+  "url": canonicalUrl,
+  "publisher": {
+    "@type": "Organization",
+    "name": "Wondoodle",
+    "url": config.site.base_url,
+  }
+};
 ---
 
 <Base
-  title={title}
-  meta_title={meta_title}
-  description={description}
-  image={image}
+  title="Contact Us — Wondoodle"
+  description="Contact Wondoodle with printable feedback, classroom questions, or copyright inquiries. We welcome ideas from parents and educators."
+  canonical={canonicalUrl}
 >
-  <section class="section">
-    <div class="container">
-      <h1 set:html={markdownify(title)} class="h2 page-heading" />
-      <div class="row md:gx-5 gy-5">
-        <div class="sm:col-5 md:col-4">
-          <p class="mb-8 text-2xl font-bold text-text-dark">Contact Info</p>
-          <ul class="flex flex-col space-y-8">
-            <li>
-              <div class="flex text-text-dark items-center text-xl">
-                <FaAddressCard className="mr-3 text-primary" />
-                <p class="font-semibold">Address</p>
-              </div>
-              <p set:html={markdownify(address)} class="mt-2 leading-5 pl-8" />
-            </li>
-            <li>
-              <div class="flex text-text-dark items-center text-xl">
-                <FaEnvelope className="mr-3 text-primary" />
-                <p class="font-semibold">Email</p>
-              </div>
-              <p
-                set:html={markdownify(email)}
-                class="mt-2 leading-5 pl-8 content"
-              />
-            </li>
-            <li>
-              <div class="flex text-text-dark items-center text-xl">
-                <FaPhoneAlt className="mr-3 text-primary" />
-                <p class="font-semibold">Phone</p>
-              </div>
-              <p set:html={markdownify(phone)} class="mt-2 leading-5 pl-8" />
-            </li>
-          </ul>
+  <Fragment slot="head">
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(contactSchema)} />
+  </Fragment>
+
+  <div class="w-full bg-[#F8F2E7] pb-24">
+    <!-- Header Hero -->
+    <section class="bg-[#EAE3D2] border-b border-[#E5DCCF] pt-8 pb-14 md:py-16 text-center">
+      <div class="container mx-auto px-4 md:px-8 max-w-4xl">
+        <div class="flex justify-center mb-2">
+          <Breadcrumbs items={breadcrumbs} />
         </div>
-        <div class="sm:col-7 md:col-8">
-          <form
-            class="contact-form row gy-2 justify-center"
-            method="POST"
-            action={contact_form_action}
-          >
-            <input type="hidden" name="access_key" value="a10ccace-3881-4238-874e-4b3d69d8776c">
-            <div class="lg:col-6">
-              <label class="mb-2 block" for="name"
-                >Name <span class="text-red-600">*</span></label
-              >
-              <input
-                class="form-input w-full"
-                name="name"
-                type="text"
-                required
-              />
+        <span class="inline-block bg-white text-[#365C4B] font-mono text-xs font-bold uppercase tracking-wider px-3.5 py-1.5 rounded-full mb-3 shadow-xs">
+          Get in Touch
+        </span>
+        <h1 class="font-display font-bold text-3xl sm:text-4xl lg:text-5xl text-[#383D36] mb-4">
+          Contact Wondoodle
+        </h1>
+        <p class="text-base sm:text-lg text-[#383D36]/80 max-w-xl mx-auto leading-relaxed">
+          Have an idea for a new printable theme? Found a typo or formatting issue? We'd love to hear from you.
+        </p>
+      </div>
+    </section>
+
+    <!-- Main Content -->
+    <div class="container mx-auto px-4 md:px-8 max-w-3xl pt-14">
+      <div class="bg-white rounded-[20px] p-8 md:p-12 border border-[#E5DCCF] shadow-xs space-y-8">
+        
+        <div>
+          <h2 class="font-display font-bold text-2xl text-[#383D36] mb-2">
+            Send Us an Email
+          </h2>
+          <p class="text-sm text-[#383D36]/80 leading-relaxed">
+            Direct email is the fastest and most reliable way to reach our editorial team. Click the link below or write to us from your preferred email provider:
+          </p>
+          
+          <div class="mt-6 p-6 rounded-2xl bg-[#EAE3D2] border border-[#A9B98B]/50 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-4">
+              <div class="w-12 h-12 rounded-xl bg-white flex items-center justify-center text-[#365C4B] shadow-xs shrink-0">
+                <Icon name="mail" class="w-6 h-6 text-[#365C4B]" />
+              </div>
+              <div>
+                <span class="text-xs font-mono font-bold uppercase text-[#383D36]/70 block">Editorial &amp; Support Inquiries</span>
+                <span class="font-display font-bold text-xl text-[#383D36]">{contactEmail}</span>
+              </div>
             </div>
-            <div class="lg:col-6">
-              <label class="mb-2 block" for="email"
-                >Email <span class="text-red-600">*</span></label
-              >
-              <input
-                class="form-input w-full"
-                name="email"
-                type="email"
-                required
-              />
-            </div>
-            <div class="col-12">
-              <label class="mb-2 block" for="subject">Subject</label>
-              <input class="form-input w-full" name="subject" type="text" />
-            </div>
-            <div class="col-12">
-              <label class="mb-2 block" for="message"
-                >Message <span class="text-red-600">*</span></label
-              >
-              <textarea name="message" required class="form-textarea w-full" rows="4"></textarea>
-            </div>
-            <div class="col-12">
-              <button class="btn btn-primary mt-2">Submit Now</button>
-            </div>
-          </form>
+            <a
+              href={`mailto:${contactEmail}?subject=Wondoodle%20Inquiry`}
+              class="btn btn-primary text-sm py-2.5 px-6 shrink-0"
+            >
+              Open Email App
+            </a>
+          </div>
         </div>
+
+        <!-- Inquiry Types -->
+        <div class="pt-6 border-t border-[#E5DCCF]">
+          <h3 class="font-display font-bold text-lg text-[#383D36] mb-4">
+            Common Reasons to Reach Out
+          </h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs sm:text-sm text-[#383D36]/80">
+            <div class="p-4 rounded-xl bg-[#F8F2E7] border border-[#E5DCCF]">
+              <div class="w-8 h-8 rounded-lg bg-[#EAE3D2] text-[#365C4B] flex items-center justify-center mb-2">
+                <Icon name="bulb" class="w-4 h-4 text-[#365C4B]" />
+              </div>
+              <strong class="text-[#383D36] font-display block mb-1">Printable Suggestions</strong>
+              <p>Is there a specific theme, holiday, or skill your preschooler or classroom needs? Tell us what you'd like to see next!</p>
+            </div>
+            <div class="p-4 rounded-xl bg-[#F8F2E7] border border-[#E5DCCF]">
+              <div class="w-8 h-8 rounded-lg bg-[#EAE3D2] text-[#365C4B] flex items-center justify-center mb-2">
+                <Icon name="tools" class="w-4 h-4 text-[#365C4B]" />
+              </div>
+              <strong class="text-[#383D36] font-display block mb-1">Technical or PDF Assistance</strong>
+              <p>If you encounter difficulty printing or opening a PDF file, let us know and we'll be glad to help diagnose.</p>
+            </div>
+            <div class="p-4 rounded-xl bg-[#F8F2E7] border border-[#E5DCCF]">
+              <div class="w-8 h-8 rounded-lg bg-[#EAE3D2] text-[#365C4B] flex items-center justify-center mb-2">
+                <Icon name="school" class="w-4 h-4 text-[#365C4B]" />
+              </div>
+              <strong class="text-[#383D36] font-display block mb-1">Classroom &amp; Co-op Licensing</strong>
+              <p>Questions regarding printing permissions for district workshops or homeschool co-ops.</p>
+            </div>
+            <div class="p-4 rounded-xl bg-[#F8F2E7] border border-[#E5DCCF]">
+              <div class="w-8 h-8 rounded-lg bg-[#EAE3D2] text-[#365C4B] flex items-center justify-center mb-2">
+                <Icon name="scales" class="w-4 h-4 text-[#365C4B]" />
+              </div>
+              <strong class="text-[#383D36] font-display block mb-1">Copyright &amp; Legal Notices</strong>
+              <p>Inquiries regarding copyright, DMCA notices, or terms of use policies.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Response Notice -->
+        <div class="p-4 rounded-xl bg-[#EAE3D2] text-xs text-[#383D36]/80 leading-relaxed">
+          <strong class="text-[#383D36] font-semibold">Note on Response Times:</strong> We review all incoming messages during normal weekday business hours. While we cannot guarantee an immediate turnaround, we read every note and prioritize urgent printing or accessibility issues.
+        </div>
+
       </div>
     </div>
-  </section>
+  </div>
 </Base>

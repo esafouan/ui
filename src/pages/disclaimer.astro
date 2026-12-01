@@ -1,0 +1,77 @@
+---
+import Base from "@/layouts/Base.astro";
+import Breadcrumbs from "@/components/Breadcrumbs.astro";
+import config from "@/config/config.json";
+
+const breadcrumbs = [
+  { name: "Home", url: "/" },
+  { name: "Disclaimer", url: "/disclaimer/" },
+];
+
+const canonicalUrl = `${config.site.base_url}/disclaimer/`;
+const contactEmail = config.contactinfo.email || "hello@yarnideas.com";
+---
+
+<Base
+  title="Educational & Safety Disclaimer — Wondoodle"
+  description="Wondoodle Educational Disclaimer. General learning and recreational use information and child craft safety notices."
+  canonical={canonicalUrl}
+>
+  <div class="w-full bg-[#F8F2E7] pb-24">
+    <!-- Header -->
+    <section class="bg-[#EAE3D2] border-b border-[#E5DCCF] pt-8 pb-12 md:py-14 text-center">
+      <div class="container mx-auto px-4 md:px-8 max-w-4xl">
+        <div class="flex justify-center mb-2">
+          <Breadcrumbs items={breadcrumbs} />
+        </div>
+        <h1 class="font-display font-bold text-3xl sm:text-4xl text-[#383D36] mb-2">
+          Educational &amp; Safety Disclaimer
+        </h1>
+        <p class="text-xs sm:text-sm text-[#383D36]/80">
+          Last Updated: November 25, 2026
+        </p>
+      </div>
+    </section>
+
+    <!-- Main Content -->
+    <div class="container mx-auto px-4 md:px-8 max-w-3xl pt-12 prose prose-headings:font-display prose-headings:text-[#383D36] prose-p:text-[#383D36] prose-p:leading-relaxed text-sm md:text-base">
+      
+      <div class="p-4 rounded-xl bg-[#EAE3D2] border border-[#E5DCCF] text-xs text-[#383D36]/80 not-prose mb-8">
+        <strong>Important Notice &amp; Legal Template:</strong> The information and activities presented on Wondoodle (yarnideas.com) are shared for general educational and recreational purposes only. This policy should be reviewed by legal counsel and adapted to specific business practices.
+      </div>
+
+      <h2>1. General Educational and Recreational Use</h2>
+      <p>
+        All printables, worksheets, activity guides, and suggestions available on Wondoodle are provided for general educational, illustrative, and recreational use by parents, teachers, and caregivers.
+      </p>
+      <p>
+        While our materials are designed in accordance with standard early childhood educational milestones (such as visual discrimination, scissor motor control, and one-to-one counting), every child develops at their own individual rate. <strong>Wondoodle makes no guarantees, representations, or warranties regarding specific developmental, academic, or behavioral outcomes.</strong>
+      </p>
+
+      <h2>2. Not Professional Medical or Developmental Advice</h2>
+      <p>
+        The content on this website does not constitute formal pediatric, medical, psychological, or occupational therapy diagnosis or treatment. If you have concerns regarding your child's fine motor development, speech development, sensory processing, or academic readiness, you should always seek the personalized counsel of a qualified pediatrician, licensed occupational therapist, or educational specialist.
+      </p>
+
+      <h2>3. Safety and Adult Supervision Notice</h2>
+      <p>
+        Hands-on learning activities—particularly scissor cutting practice, gluing, small manipulative counting, and paper crafts—require continuous, active adult supervision:
+      </p>
+      <ul>
+        <li><strong>Scissors Safety:</strong> Always provide age-appropriate, child-safe scissors with blunt rounded tips. Never leave young children unattended with cutting tools.</li>
+        <li><strong>Small Objects:</strong> When using counters, coins, beads, or small game tokens alongside our worksheets, exercise extreme caution with children under 3 years old to prevent choking hazards.</li>
+        <li><strong>Non-Toxic Materials:</strong> Ensure that all glues, markers, paints, and crayons used by children are labeled non-toxic (such as AP-certified non-toxic products).</li>
+      </ul>
+
+      <h2>4. External Links and Third-Party Resources</h2>
+      <p>
+        From time to time, Wondoodle may reference or link to third-party educational websites, craft supply manufacturers, or book recommendations. We have no control over the content, privacy practices, or product availability of third-party websites, and we assume no liability for interactions or purchases made on external domains.
+      </p>
+
+      <h2>5. Contact Us</h2>
+      <p>
+        If you have any questions concerning this Disclaimer, please reach out to our team at <a href={`mailto:${contactEmail}`}>{contactEmail}</a>.
+      </p>
+    </div>
+  </div>
+</Base>

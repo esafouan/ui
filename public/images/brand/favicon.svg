@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none">
+  <!-- Rounded Background -->
+  <rect width="64" height="64" rx="16" fill="#355B4C" />
+  
+  <!-- Soft Inner Glow -->
+  <circle cx="32" cy="32" r="24" fill="#8BAA91" opacity="0.3" />
+
+  <!-- Playful W Doodle -->
+  <g transform="translate(10, 10)">
+    <!-- Yellow scribble path -->
+    <path d="M4 32 C6 38, 14 38, 18 32 C22 26, 26 26, 30 32 C34 38, 42 38, 44 32" stroke="#F3CB72" stroke-width="3" stroke-linecap="round" fill="none" />
+    
+    <!-- Pencil -->
+    <g transform="translate(18, 4) rotate(28)">
+      <rect x="0" y="0" width="7" height="6" rx="1.5" fill="#E99580" />
+      <rect x="0" y="6" width="7" height="2" fill="#DCECF3" />
+      <rect x="0" y="8" width="7" height="15" fill="#F3CB72" />
+      <polygon points="0,23 7,23 3.5,28" fill="#FFFDF7" />
+      <polygon points="1.5,25.5 5.5,25.5 3.5,28" fill="#355B4C" />
+    </g>
+
+    <!-- Sparkles -->
+    <path d="M34 2 L35.5 6 L39.5 7.5 L35.5 9 L34 13 L32.5 9 L28.5 7.5 L32.5 6 Z" fill="#F3CB72" />
+    <circle cx="8" cy="14" r="2" fill="#E99580" />
+  </g>
+</svg>

@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" fill="none">
+  <!-- Background -->
+  <rect width="1200" height="630" fill="#FFFDF7" />
+  
+  <!-- Subtle decorative background patterns -->
+  <rect x="40" y="40" width="1120" height="550" rx="32" fill="#E8F0E6" stroke="#8BAA91" stroke-width="2" stroke-dasharray="8 8" opacity="0.6" />
+  
+  <!-- Playful decorative shapes in background -->
+  <circle cx="150" cy="120" r="48" fill="#F3CB72" opacity="0.25" />
+  <circle cx="1060" cy="500" r="70" fill="#E99580" opacity="0.2" />
+  <circle cx="1040" cy="150" r="50" fill="#DCECF3" opacity="0.6" />
+  <circle cx="180" cy="520" r="60" fill="#8BAA91" opacity="0.2" />
+
+  <!-- Central Brand Container -->
+  <g transform="translate(180, 110)">
+    <!-- Logo Big -->
+    <g transform="translate(160, 40) scale(2.2)">
+      <!-- Pencil Icon -->
+      <g transform="translate(0, 0)">
+        <path d="M4 28 C10 34, 22 32, 24 24 C26 16, 18 14, 20 6" stroke="#F3CB72" stroke-width="2.5" stroke-linecap="round" fill="none" />
+        <g transform="translate(12, 0) rotate(25)">
+          <rect x="0" y="0" width="7" height="5" rx="1.5" fill="#E99580" />
+          <rect x="0" y="5" width="7" height="2" fill="#DCECF3" />
+          <rect x="0" y="7" width="7" height="13" fill="#F3CB72" />
+          <polygon points="0,20 7,20 3.5,25" fill="#F5EBDD" />
+          <polygon points="1.5,22.5 5.5,22.5 3.5,25" fill="#355B4C" />
+        </g>
+        <path d="M29 3 L30.5 6.5 L34 8 L30.5 9.5 L29 13 L27.5 9.5 L24 8 L27.5 6.5 Z" fill="#F3CB72" />
+      </g>
+      <!-- Typography -->
+      <text x="42" y="26" font-family="'Fredoka', 'Nunito', system-ui, sans-serif" font-weight="700" font-size="28" fill="#355B4C">Won</text>
+      <text x="100" y="26" font-family="'Fredoka', 'Nunito', system-ui, sans-serif" font-weight="600" font-size="28" fill="#8BAA91">doodle</text>
+      <path d="M102 31 Q135 35 170 31" stroke="#E99580" stroke-width="2" stroke-linecap="round" stroke-dasharray="0.5 3" fill="none" />
+    </g>
+
+    <!-- Tagline -->
+    <text x="420" y="195" text-anchor="middle" font-family="'Fredoka', 'Nunito', system-ui, sans-serif" font-size="38" font-weight="600" fill="#303A35" letter-spacing="-0.5">
+      Little Printables. Big Imaginations.
+    </text>
+
+    <!-- Subtitle -->
+    <text x="420" y="240" text-anchor="middle" font-family="'Inter', system-ui, sans-serif" font-size="22" font-weight="400" fill="#69736C">
+      Free printable worksheets, scissor cutting practice &amp; educational activities for ages 2–6
+    </text>
+
+    <!-- Three Category Pills -->
+    <g transform="translate(60, 280)">
+      <!-- Pill 1: Farm Animals -->
+      <rect x="0" y="0" width="220" height="54" rx="27" fill="#FFFFFF" stroke="#8BAA91" stroke-width="2" />
+      <text x="110" y="34" text-anchor="middle" font-family="'Fredoka', sans-serif" font-size="17" font-weight="600" fill="#355B4C">Farm Animals</text>
+
+      <!-- Pill 2: Cutting Practice -->
+      <rect x="250" y="0" width="220" height="54" rx="27" fill="#FFFFFF" stroke="#F3CB72" stroke-width="2" />
+      <text x="360" y="34" text-anchor="middle" font-family="'Fredoka', sans-serif" font-size="17" font-weight="600" fill="#355B4C">Cutting Practice</text>
+
+      <!-- Pill 3: Dinosaur Worksheets -->
+      <rect x="500" y="0" width="220" height="54" rx="27" fill="#FFFFFF" stroke="#E99580" stroke-width="2" />
+      <text x="610" y="34" text-anchor="middle" font-family="'Fredoka', sans-serif" font-size="17" font-weight="600" fill="#355B4C">Dinosaur Fun</text>
+    </g>
+
+    <!-- Footer pill -->
+    <g transform="translate(270, 360)">
+      <rect x="0" y="0" width="300" height="40" rx="20" fill="#355B4C" />
+      <text x="150" y="25" text-anchor="middle" font-family="'Inter', sans-serif" font-size="15" font-weight="600" fill="#FFFFFF">
+        100% Free Instant PDF Downloads
+      </text>
+    </g>
+  </g>
+</svg>

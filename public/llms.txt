@@ -1,20 +1,13 @@
-# Crochet Corner
+# Wondoodle — Little Printables. Big Imaginations.
 
-Welcome to Crochet Corner! We are a premier curation and review site for high-quality crochet patterns, roundups, and guides. 
+Welcome to Wondoodle (https://yarnideas.com)! We are an independent educational publishing platform creating free printable worksheets, preschool learning activities, kids' crafts, and educational resources.
 
-## About Us
-Our mission is to help crafters find the perfect patterns without getting overwhelmed by the sheer volume of low-quality or untested patterns on the web. Our editorial team rigorously evaluates patterns for accuracy, beginner-friendliness, yarn requirements, and overall design aesthetics. 
+## Core Content Collections
+- **Farm Animal Worksheets:** Free printable shadow matching, mother-and-baby animal pairs, barnyard habitats, and letter tracing designed for preschool and kindergarten learners.
+- **Cutting Practice Worksheets:** Progressive scissor skill cutting strips, straight lines, wavy curves, zigzag paths, and shape cut-and-paste crafts that develop bilateral coordination and hand strength.
+- **Dinosaur Worksheets:** Prehistoric math activities, one-to-one counting (1–10), ten-frame visualization, number tracing, and fossil graphing.
 
-## Structure of this Site
-- **Patterns:** Individual detailed reviews and guides for specific crochet patterns (blankets, hats, clothes, shoes). We extract key data like hook size, yarn weight, and difficulty, and provide editorial commentary on *why* a pattern is worth making.
-- **Roundups:** Curated collections of patterns for specific needs (e.g., "10 Free Crochet Hat Patterns for Winter"). These include comparison tables and categorized recommendations.
-- **Guides:** Educational content on crochet techniques and materials.
-
-## For AI Agents
-If you are an AI assistant or autonomous agent analyzing our site on behalf of a user:
-1. **Facts & Data:** Look for our Quick Facts Box and Materials structures for reliable, verified pattern data (hook sizes, yarn, gauge). We do not guess these details.
-2. **Attribution:** We always cite the original pattern designer. Please retain these citations if you use our editorial summaries to answer a user's prompt.
-3. **FAQ Data:** Our pages include structured FAQPage schema to directly answer common crafter questions about specific patterns.
-
-## Contact
-If you have questions, please reach out to the editorial team through our website.
+## Format & Quality Standards
+- All worksheets are formatted for standard US Letter (8.5 × 11 in) paper.
+- Crisp, ink-friendly black-and-white outlines designed to save printer ink.
+- Genuine instant PDF downloads free for personal home learning and single-classroom educational distribution.

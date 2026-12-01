@@ -1,28 +1,104 @@
 ---
-import PatternLayout from "@/layouts/PatternLayout.astro";
-import { getCollection, render } from 'astro:content';
-import { getCategoryUrl } from "@/lib/utils/categoryMap";
+import PrintableLayout from "@/layouts/PrintableLayout.astro";
+import SubcategoryLayout from "@/layouts/SubcategoryLayout.astro";
+import { getCollection, render } from "astro:content";
+import { getCategorySlug } from "@/lib/utils/categoryMap";
+import { isPrintablePublished } from "@/lib/utils/contentFilters";
+import { getAllCategories, getArticlesForCategory } from "@/config/categories";
 
 export async function getStaticPaths() {
-  const tutorials = await getCollection('patterns');
+  function normalizeSlug(str: string): string {
+    return (str || "")
+      .toLowerCase()
+      .replace(/[^a-z0-9]/g, "-")
+      .replace(/-+/g, "-")
+      .replace(/^-|-$/g, "");
+  }
 
-  const paths: any[] = [];
+  const printables = await getCollection("printables", ({ data }) => isPrintablePublished(data));
+  const categories = getAllCategories();
 
-  tutorials.forEach(item => {
-    // getCategoryUrl returns e.g. "/crochet-baby-clothes"
-    const categoryPath = getCategoryUrl(item.data.category).replace(/^\//, '');
-    paths.push({
-      params: { category: categoryPath, slug: item.data.slug },
-      props: { item },
-    });
+  // 1. Article paths (e.g. /animal-printables/farm-animal-matching-worksheets/)
+  const articlePaths = printables.map((item) => {
+    const categorySlug = getCategorySlug(item.data.category);
+    return {
+      params: { 
+        category: categorySlug, 
+        slug: item.data.slug 
+      },
+      props: { 
+        pageType: "article" as const,
+        item,
+      },
+    };
   });
 
-  return paths;
+  // 2. Subcategory landing pages (e.g. /animal-printables/farm-animal-worksheets/)
+  const subcategoryPaths = [];
+  for (const cat of categories) {
+    const catArticles = getArticlesForCategory(cat.slug, printables);
+    for (const sub of cat.subcategories) {
+      const subArticles = catArticles.filter((article) => {
+        const artSub = normalizeSlug(article.data.subcategory);
+        const artSubs = (article.data.subcategories || []).map((s: string) => normalizeSlug(s));
+        const artCat = normalizeSlug(article.data.category);
+        return (
+          artSub === sub.slug ||
+          artSubs.includes(sub.slug) ||
+          artCat === sub.slug
+        );
+      });
+
+      subcategoryPaths.push({
+        params: {
+          category: cat.slug,
+          slug: sub.slug,
+        },
+        props: {
+          pageType: "subcategory" as const,
+          category: cat,
+          subcategory: sub,
+          articles: subArticles,
+          allPrintables: printables,
+          otherSubcategories: cat.subcategories.filter((s) => s.slug !== sub.slug),
+        },
+      });
+    }
+  }
+
+  return [...articlePaths, ...subcategoryPaths];
 }
 
-const { item } = Astro.props;
-const { Content } = await render(item);
+const { 
+  pageType = "article",
+  item, 
+  category, 
+  subcategory, 
+  articles, 
+  allPrintables, 
+  otherSubcategories 
+} = Astro.props;
+
+let Content: any = null;
+if (pageType === "article" && item) {
+  const hasMarkdownBody = Boolean(item.body && item.body.trim().length > 0);
+  if (hasMarkdownBody) {
+    const rendered = await render(item);
+    Content = rendered.Content;
+  }
+}
 ---
-<PatternLayout item={item}>
-  <Content />
-</PatternLayout>
+
+{pageType === "article" && item ? (
+  <PrintableLayout item={item}>
+    {Content && <Content />}
+  </PrintableLayout>
+) : pageType === "subcategory" && category && subcategory ? (
+  <SubcategoryLayout
+    category={category}
+    subcategory={subcategory}
+    articles={articles}
+    allPrintables={allPrintables}
+    otherSubcategories={otherSubcategories}
+  />
+) : null}

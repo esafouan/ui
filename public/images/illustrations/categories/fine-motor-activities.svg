@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="100%" height="100%" fill="none" role="img" aria-label="Fine Motor Activities - Scissor cutting, tracing, and paper activities">
+  <defs>
+    <filter id="cat-shadow-2" x="-10%" y="-10%" width="120%" height="120%" filterUnits="userSpaceOnUse">
+      <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#383D36" flood-opacity="0.06" />
+    </filter>
+  </defs>
+
+  <!-- Circular Soft Background Badge -->
+  <circle cx="200" cy="150" r="120" fill="#E9A69B" fill-opacity="0.2" />
+  <circle cx="200" cy="150" r="105" fill="#FFFFFF" stroke="#E5DCCF" stroke-width="2" />
+
+  <!-- Dotted Cutting Paths -->
+  <path d="M110 130 Q150 90 200 130 T290 130" stroke="#383D36" stroke-width="2.5" stroke-dasharray="6 6" stroke-linecap="round" fill="none" />
+  <path d="M120 180 Q160 220 200 180 T280 180" stroke="#A9B98B" stroke-width="2.5" stroke-dasharray="6 6" stroke-linecap="round" fill="none" />
+
+  <!-- Decorative Sparkles -->
+  <path d="M130 80 Q135 88 143 88 Q135 88 130 96 Q125 88 117 88 Q125 88 130 80 Z" fill="#F2D28B" stroke="#383D36" stroke-width="1.5" />
+  <path d="M275 75 Q279 82 286 82 Q279 82 275 89 Q271 82 264 82 Q271 82 275 75 Z" fill="#365C4B" stroke="#383D36" stroke-width="1.5" />
+
+  <!-- Paper Strips with Pre-Writing Lines -->
+  <g transform="translate(130, 95) rotate(-8)" filter="url(#cat-shadow-2)">
+    <rect width="90" height="130" rx="10" fill="#F8F2E7" stroke="#383D36" stroke-width="2" />
+    <!-- Zigzag tracing strip -->
+    <path d="M15 25 L35 45 L15 65 L35 85 L15 105" stroke="#365C4B" stroke-width="2.2" stroke-dasharray="5 4" stroke-linecap="round" fill="none" />
+    <path d="M50 25 L75 25 M50 45 L75 45 M50 65 L75 65 M50 85 L75 85 M50 105 L75 105" stroke="#E5DCCF" stroke-width="2.5" stroke-linecap="round" />
+  </g>
+
+  <!-- Big Playful Child-Safe Scissors (Center-Right) -->
+  <g transform="translate(190, 110) rotate(18)" filter="url(#cat-shadow-2)">
+    <!-- Steel Blades -->
+    <path d="M30 40 L95 10 C100 8 105 12 103 17 L45 52 Z" fill="#FFFFFF" stroke="#383D36" stroke-width="2.5" />
+    <path d="M30 48 L95 72 C100 74 105 70 103 65 L45 36 Z" fill="#E8E0D1" stroke="#383D36" stroke-width="2.5" />
+    
+    <!-- Shiny Pivot Pin -->
+    <circle cx="42" cy="44" r="5" fill="#F2D28B" stroke="#383D36" stroke-width="2" />
+
+    <!-- Top Ergonomic Coral Loop Handle -->
+    <ellipse cx="18" cy="24" rx="20" ry="16" fill="#E9A69B" stroke="#383D36" stroke-width="2.5" />
+    <ellipse cx="18" cy="24" rx="10" ry="8" fill="#FFFFFF" stroke="#383D36" stroke-width="2" />
+
+    <!-- Bottom Ergonomic Sage Loop Handle -->
+    <ellipse cx="18" cy="64" rx="20" ry="16" fill="#A9B98B" stroke="#383D36" stroke-width="2.5" />
+    <ellipse cx="18" cy="64" rx="10" ry="8" fill="#FFFFFF" stroke="#383D36" stroke-width="2" />
+  </g>
+
+  <!-- Chunky Preschool Tracing Pencil (Foreground, Angled Left) -->
+  <g transform="translate(110, 160) rotate(-35)" filter="url(#cat-shadow-2)">
+    <!-- Eraser & Ferrule -->
+    <rect x="0" y="5" width="16" height="18" rx="4" fill="#E9A69B" stroke="#383D36" stroke-width="2" />
+    <rect x="0" y="23" width="16" height="10" fill="#E8E0D1" stroke="#383D36" stroke-width="1.8" />
+    
+    <!-- Wooden Pencil Body (Pastel Yellow) -->
+    <rect x="0" y="33" width="16" height="65" fill="#F2D28B" stroke="#383D36" stroke-width="2" />
+    <line x1="5" y1="33" x2="5" y2="98" stroke="#383D36" stroke-width="1.2" />
+    <line x1="11" y1="33" x2="11" y2="98" stroke="#383D36" stroke-width="1.2" />
+
+    <!-- Sharpened Tip -->
+    <polygon points="0,98 8,118 16,98" fill="#F8F2E7" stroke="#383D36" stroke-width="2" />
+    <!-- Graphite Lead Tip -->
+    <polygon points="4,108 8,118 12,108" fill="#365C4B" />
+  </g>
+
+  <!-- Curled Paper Cutting Confetti -->
+  <path d="M260 210 Q275 220 290 205 Q295 218 275 228 Z" fill="#F2D28B" stroke="#383D36" stroke-width="1.5" />
+  <circle cx="135" cy="225" r="4.5" fill="#E9A69B" />
+  <circle cx="280" cy="140" r="3.5" fill="#A9B98B" />
+</svg>

@@ -10,6 +10,8 @@
     "preview": "astro preview",
     "format": "prettier -w .",
     "check": "astro check",
+    "validate:printables": "node scripts/validate-printables.mjs",
+    "import:printable": "node scripts/import-printable.mjs",
     "deploy:cf-workers": "npm run build && wrangler deploy",
     "preview:cf-workers": "npm run build && wrangler dev"
   },

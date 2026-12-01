@@ -1,6 +1,7 @@
 # build output
 dist/
 .output/
+output/
 
 # dependencies
 node_modules/
@@ -28,6 +29,19 @@ package-lock.json
 
 **/raw/*
 download-images.sh
-process-images.jsscripts/bot_utils/
+process-images.js
+scripts/bot_utils/
 public/images/pinterest/
 workspace-utils/
+
+# Automation system, local storage & package inputs
+wondoodle-automation/
+storage/
+uploads/
+.pnpm-store/
+*.csv
+yarnideas_*_package*.json
+articles_package*.json
+pins_package*.json
+.env.*
+!.env.example

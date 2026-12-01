@@ -1,0 +1,49 @@
+---
+import { getCollection } from "astro:content";
+import ArticleCard from "@/components/ArticleCard.astro";
+import { isPrintablePublished } from "@/lib/utils/contentFilters";
+
+export interface Props {
+  currentSlug: string;
+  category?: string;
+  limit?: number;
+}
+
+const { currentSlug, category, limit = 2 } = Astro.props;
+
+const allPrintables = await getCollection("printables", ({ data }) => isPrintablePublished(data));
+
+// Filter out current article
+let related = allPrintables.filter((p) => p.data.slug !== currentSlug);
+
+// If category specified, prefer same category
+if (category) {
+  const sameCategory = related.filter((p) => p.data.category === category);
+  if (sameCategory.length > 0) {
+    related = sameCategory;
+  }
+}
+
+const finalArticles = related.slice(0, limit);
+---
+
+{finalArticles.length > 0 && (
+  <section class="my-16 pt-12 border-t border-[#E5DCCF]">
+    <div class="flex items-center justify-between mb-8">
+      <div>
+        <h2 class="font-display font-bold text-2xl md:text-3xl text-[#383D36] m-0">
+          Related Free Printables
+        </h2>
+        <p class="text-sm text-[#383D36]/75 mt-1">
+          Explore more playful worksheets for little learners.
+        </p>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-8">
+      {finalArticles.map((article) => (
+        <ArticleCard article={article} />
+      ))}
+    </div>
+  </section>
+)}

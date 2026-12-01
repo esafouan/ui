@@ -25,7 +25,7 @@ const collectionSchema = {
     "name": config.site.title,
     "logo": {
       "@type": "ImageObject",
-      "url": new URL("/images/logo.png", siteUrl).href
+      "url": new URL(config.site.logo, siteUrl).href
     }
   }
 };

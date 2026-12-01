@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="100%" height="100%" fill="none" role="img" aria-label="Animal Printables - Cute friendly animals and dinosaur">
+  <defs>
+    <filter id="cat-shadow-1" x="-10%" y="-10%" width="120%" height="120%" filterUnits="userSpaceOnUse">
+      <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#383D36" flood-opacity="0.06" />
+    </filter>
+  </defs>
+
+  <!-- Circular Soft Background Badge -->
+  <circle cx="200" cy="150" r="120" fill="#A9B98B" fill-opacity="0.2" />
+  <circle cx="200" cy="150" r="105" fill="#FFFFFF" stroke="#E5DCCF" stroke-width="2" />
+  
+  <!-- Subtle Grassy Mound -->
+  <path d="M100 215 Q200 190 300 215 C290 240 250 255 200 255 C150 255 110 240 100 215 Z" fill="#A9B98B" fill-opacity="0.35" />
+
+  <!-- Background Decorative Stars & Sparkles -->
+  <path d="M140 70 Q145 78 153 78 Q145 78 140 86 Q135 78 127 78 Q135 78 140 70 Z" fill="#F2D28B" stroke="#383D36" stroke-width="1.5" />
+  <path d="M280 80 Q284 86 290 86 Q284 86 280 92 Q276 86 270 86 Q276 86 280 80 Z" fill="#E9A69B" stroke="#383D36" stroke-width="1.5" />
+  <circle cx="120" cy="130" r="4" fill="#F2D28B" />
+  <circle cx="295" cy="140" r="4" fill="#365C4B" fill-opacity="0.4" />
+
+  <!-- Cute Baby Dinosaur (Left) -->
+  <g transform="translate(115, 95)" filter="url(#cat-shadow-1)">
+    <!-- Back Spikes -->
+    <polygon points="20,40 15,30 25,32" fill="#F2D28B" stroke="#383D36" stroke-width="2" />
+    <polygon points="12,52 6,43 17,45" fill="#F2D28B" stroke="#383D36" stroke-width="2" />
+    <polygon points="8,68 0,60 12,62" fill="#F2D28B" stroke="#383D36" stroke-width="2" />
+    
+    <!-- Tail & Body -->
+    <path d="M0 90 C15 85 25 95 35 95 C55 95 65 85 68 70 C72 55 60 40 45 40 C38 40 32 44 28 50 C24 45 15 45 10 52 C5 60 6 75 0 90 Z" fill="#A9B98B" stroke="#383D36" stroke-width="2.5" />
+    
+    <!-- Eye & Smile -->
+    <circle cx="48" cy="52" r="3.5" fill="#383D36" />
+    <circle cx="49" cy="51" r="1.2" fill="#FFFFFF" />
+    <path d="M52 60 Q57 63 60 58" stroke="#383D36" stroke-width="1.8" stroke-linecap="round" fill="none" />
+    <!-- Cheerful Cheek -->
+    <ellipse cx="44" cy="62" rx="4" ry="3" fill="#E9A69B" fill-opacity="0.6" />
+
+    <!-- Cute Belly -->
+    <path d="M30 65 Q42 62 48 75 Q42 88 32 85" stroke="#F8F2E7" stroke-width="3" stroke-linecap="round" fill="none" />
+    
+    <!-- Feet -->
+    <rect x="24" y="90" width="10" height="12" rx="4" fill="#A9B98B" stroke="#383D36" stroke-width="2" />
+    <rect x="42" y="90" width="10" height="12" rx="4" fill="#A9B98B" stroke="#383D36" stroke-width="2" />
+  </g>
+
+  <!-- Friendly Little Sheep / Farm Animal (Right) -->
+  <g transform="translate(195, 105)" filter="url(#cat-shadow-1)">
+    <!-- Fluffy Wool Clouds (Body) -->
+    <g fill="#F8F2E7" stroke="#383D36" stroke-width="2.2">
+      <circle cx="35" cy="40" r="16" />
+      <circle cx="55" cy="32" r="18" />
+      <circle cx="75" cy="42" r="16" />
+      <circle cx="80" cy="62" r="17" />
+      <circle cx="68" cy="80" r="18" />
+      <circle cx="45" cy="82" r="18" />
+      <circle cx="28" cy="65" r="16" />
+      <!-- Solid Center to mask inner strokes -->
+      <circle cx="54" cy="56" r="28" stroke="none" fill="#F8F2E7" />
+    </g>
+
+    <!-- Head -->
+    <ellipse cx="52" cy="56" rx="20" ry="18" fill="#365C4B" stroke="#383D36" stroke-width="2.2" />
+    
+    <!-- Fluffy Head Cap -->
+    <path d="M40 40 Q52 32 64 40" stroke="#F8F2E7" stroke-width="8" stroke-linecap="round" fill="none" />
+    <path d="M40 40 Q52 32 64 40" stroke="#383D36" stroke-width="2" stroke-linecap="round" fill="none" />
+
+    <!-- Droopy Cute Ears -->
+    <ellipse cx="32" cy="50" rx="8" ry="4" transform="rotate(-30, 32, 50)" fill="#365C4B" stroke="#383D36" stroke-width="2" />
+    <ellipse cx="72" cy="50" rx="8" ry="4" transform="rotate(30, 72, 50)" fill="#365C4B" stroke="#383D36" stroke-width="2" />
+
+    <!-- Big Happy Eyes -->
+    <circle cx="45" cy="54" r="3" fill="#FFFFFF" />
+    <circle cx="45" cy="54" r="1.8" fill="#383D36" />
+    <circle cx="59" cy="54" r="3" fill="#FFFFFF" />
+    <circle cx="59" cy="54" r="1.8" fill="#383D36" />
+
+    <!-- Muzzle / Smile -->
+    <ellipse cx="52" cy="64" rx="7" ry="5" fill="#E8E0D1" />
+    <path d="M49 63 Q52 66 55 63" stroke="#383D36" stroke-width="1.8" stroke-linecap="round" fill="none" />
+
+    <!-- Little Black Legs -->
+    <rect x="36" y="92" width="7" height="15" rx="3" fill="#383D36" />
+    <rect x="62" y="92" width="7" height="15" rx="3" fill="#383D36" />
+  </g>
+
+  <!-- Tiny Meadow Flowers (Foreground) -->
+  <g transform="translate(130, 220)">
+    <circle cx="0" cy="0" r="5" fill="#E9A69B" stroke="#383D36" stroke-width="1.5" />
+    <circle cx="0" cy="0" r="2" fill="#F2D28B" />
+    <path d="M0 5 L0 14" stroke="#365C4B" stroke-width="2" />
+  </g>
+  <g transform="translate(270, 225)">
+    <circle cx="0" cy="0" r="4.5" fill="#F2D28B" stroke="#383D36" stroke-width="1.5" />
+    <circle cx="0" cy="0" r="2" fill="#E9A69B" />
+    <path d="M0 4.5 L0 12" stroke="#365C4B" stroke-width="2" />
+  </g>
+</svg>

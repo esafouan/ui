@@ -8,43 +8,41 @@ interface Props {
   category?: string;
   currentPatternId?: string;
 }
-const { patternIds, category, currentPatternId } = Astro.props;
+const { category, currentPatternId } = Astro.props;
 
-const allTutorials = await getCollection('patterns');
-let relatedPatterns: CollectionEntry<'patterns'>[] = [];
+const allPrintables = await getCollection('printables');
+let relatedItems: CollectionEntry<'printables'>[] = [];
 
-if (patternIds && patternIds.length > 0) {
-  relatedPatterns = allTutorials.filter(t => patternIds.includes(t.id));
-} else if (category) {
-  relatedPatterns = allTutorials.filter(t => t.data.category === category && t.id !== currentPatternId).sort((a, b) => {
-    const aDate = a.data.updatedAt || a.data.publishedAt || new Date();
-    const bDate = b.data.updatedAt || b.data.publishedAt || new Date();
-    return new Date(bDate).getTime() - new Date(aDate).getTime();
-  }).slice(0, 3);
-  if (relatedPatterns.length < 3) {
-    const fallback = allTutorials.filter(t => t.data.category !== category && t.id !== currentPatternId).sort((a, b) => {
-      const aDate = a.data.updatedAt || a.data.publishedAt || new Date();
-      const bDate = b.data.updatedAt || b.data.publishedAt || new Date();
-      return new Date(bDate).getTime() - new Date(aDate).getTime();
-    }).slice(0, 3 - relatedPatterns.length);
-    relatedPatterns = [...relatedPatterns, ...fallback];
-  }
+if (category) {
+  relatedItems = allPrintables
+    .filter(t => t.data.category === category && t.id !== currentPatternId)
+    .sort((a, b) => new Date(b.data.publishedAt).getTime() - new Date(a.data.publishedAt).getTime())
+    .slice(0, 3);
 }
 
-if (relatedPatterns.length === 0) return null;
+if (relatedItems.length < 3) {
+  const fallback = allPrintables
+    .filter(t => t.id !== currentPatternId && !relatedItems.includes(t))
+    .slice(0, 3 - relatedItems.length);
+  relatedItems = [...relatedItems, ...fallback];
+}
 
+if (relatedItems.length === 0) return null;
 ---
-<div class="related-patterns my-16">
-  <h3 class="font-display text-2xl font-medium text-dark mb-6">You'll Love Also This</h3>
+<div class="related-printables my-16">
+  <h3 class="font-display text-2xl font-bold text-dark mb-6">You'll Also Love These Printables</h3>
   <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
-    {relatedPatterns.map(pattern => (
-      <a href={`${getCategoryUrl(pattern.data.category)}/${pattern.data.slug}`} class="block group relative overflow-hidden rounded-xl border border-border focus:ring-2 focus:ring-primary outline-none h-full bg-white shadow-sm hover:shadow-md transition">
+    {relatedItems.map(item => (
+      <a href={`${getCategoryUrl(item.data.category)}/${item.data.slug}`} class="block group relative overflow-hidden rounded-2xl border border-border focus:ring-2 focus:ring-primary outline-none h-full bg-white shadow-sm hover:shadow-md transition">
         <div class="aspect-[4/3] bg-light relative border-b border-border">
-          <img src={pattern.data.featuredImage?.src || "/images/image-placeholder.png"} alt={pattern.data.title} class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+          <img src={item.data.featuredImage?.src || "/images/image-placeholder.png"} alt={item.data.title} class="w-full h-full object-cover group-hover:scale-105 transition duration-500" loading="lazy" />
+          <span class="absolute top-3 right-3 bg-white/90 backdrop-blur-sm text-dark font-mono text-[10px] font-bold px-2 py-1 rounded-full shadow-sm">
+            {item.data.pdf?.pageCount || 4} Pages
+          </span>
         </div>
         <div class="p-5">
-          <span class="inline-block bg-primary/10 text-primary px-2.5 py-1 rounded-full text-xs font-bold font-mono mb-3">{pattern.data.curatedPatterns?.length || 0} Patterns</span>
-          <h3 class="font-display text-lg font-bold text-dark group-hover:text-primary transition line-clamp-2 leading-tight">{pattern.data.title}</h3>
+          <span class="inline-block bg-primary/10 text-primary px-2.5 py-1 rounded-full text-xs font-bold font-mono mb-2">{item.data.category}</span>
+          <h4 class="font-display text-base font-bold text-dark group-hover:text-primary transition line-clamp-2 leading-tight">{item.data.title}</h4>
         </div>
       </a>
     ))}

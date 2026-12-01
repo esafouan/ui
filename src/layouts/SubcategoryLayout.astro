@@ -1,0 +1,304 @@
+---
+import Base from "@/layouts/Base.astro";
+import Breadcrumbs from "@/components/Breadcrumbs.astro";
+import ArticleGrid from "@/components/ArticleGrid.astro";
+import Icon from "@/components/Icon.astro";
+import DecorativeShape from "@/components/DecorativeShape.astro";
+import type { CategoryConfig, Subcategory } from "@/config/categories";
+import config from "@/config/config.json";
+
+export interface Props {
+  category: CategoryConfig;
+  subcategory: Subcategory;
+  articles: any[];
+  allPrintables: any[];
+  otherSubcategories: Subcategory[];
+}
+
+const {
+  category,
+  subcategory,
+  articles = [],
+  allPrintables = [],
+  otherSubcategories = [],
+} = Astro.props;
+
+const subcategoryUrl = `${category.url}${subcategory.slug}/`;
+const canonicalUrl = `${config.site.base_url}${subcategoryUrl}`;
+
+// Breadcrumbs
+const breadcrumbs = [
+  { name: "Home", url: "/" },
+  { name: category.name, url: category.url },
+  { name: subcategory.name, url: subcategoryUrl },
+];
+
+const seoTitle = `${subcategory.name} — Free Preschool Printables & Activities | Wondoodle`;
+const metaDescription = `Download free printable ${subcategory.name.toLowerCase()} for preschool, kindergarten, and homeschool. ${subcategory.description}`;
+
+// Related printables fallback when this subcategory is coming soon
+const fallbackPrintables = allPrintables
+  .filter((p) => p.data.category === category.slug || p.data.category?.includes(category.slug))
+  .slice(0, 3);
+
+// BreadcrumbList JSON-LD Schema
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": breadcrumbs.map((crumb, idx) => ({
+    "@type": "ListItem",
+    "position": idx + 1,
+    "name": crumb.name,
+    "item": `${config.site.base_url}${crumb.url}`,
+  })),
+};
+
+// CollectionPage JSON-LD Schema
+const collectionSchema = {
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "name": seoTitle,
+  "description": metaDescription,
+  "url": canonicalUrl,
+  "publisher": {
+    "@type": "Organization",
+    "name": "Wondoodle",
+    "url": config.site.base_url,
+    "logo": {
+      "@type": "ImageObject",
+      "url": `${config.site.base_url}/images/brand/wondoodle-logo.svg`,
+    },
+  },
+  "mainEntity": {
+    "@type": "ItemList",
+    "itemListElement": articles.map((article, index) => ({
+      "@type": "ListItem",
+      "position": index + 1,
+      "url": `${config.site.base_url}${category.url}${article.data.slug}/`,
+      "name": article.data.title,
+    })),
+  },
+};
+---
+
+<Base
+  title={seoTitle}
+  description={metaDescription}
+  canonical={canonicalUrl}
+>
+  <Fragment slot="head">
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(collectionSchema)} />
+  </Fragment>
+
+  <div class="w-full bg-[#F8F2E7] pb-24">
+    
+    <!-- Hero Header -->
+    <section class="bg-[#EAE3D2] border-b border-[#E5DCCF] pt-8 pb-14 md:py-16 relative overflow-hidden">
+      <!-- Decorative background doodles -->
+      <div class="absolute top-8 left-8 opacity-25 pointer-events-none hidden sm:block">
+        <DecorativeShape name="cloud" size="w-20 h-12" color="#A9B98B" />
+      </div>
+      <div class="absolute bottom-6 right-10 opacity-30 pointer-events-none hidden md:block">
+        <DecorativeShape name="flower" size="w-14 h-14" color="#F2D28B" />
+      </div>
+
+      <div class="container mx-auto px-4 md:px-8 max-w-5xl relative z-10">
+        <Breadcrumbs items={breadcrumbs} />
+
+        <div class="mt-4 max-w-3xl">
+          <div class="flex flex-wrap items-center gap-2 mb-3">
+            <a
+              href={category.url}
+              class="inline-flex items-center gap-1.5 bg-white text-[#365C4B] font-mono text-xs font-bold uppercase tracking-wider px-3.5 py-1.5 rounded-full shadow-2xs hover:bg-[#F8F2E7] transition-colors"
+            >
+              <Icon name={category.icon} class="w-3.5 h-3.5 text-[#365C4B]" />
+              <span>{category.name}</span>
+            </a>
+
+            {subcategory.status === "available" ? (
+              <span class="inline-flex items-center gap-1 text-[11px] font-mono font-bold bg-[#365C4B] text-white px-3 py-1 rounded-full shadow-2xs">
+                <span>Active Curriculum</span>
+              </span>
+            ) : (
+              <span class="inline-flex items-center gap-1 text-[11px] font-mono font-bold bg-[#E8E0D1] text-[#383D36]/80 px-3 py-1 rounded-full border border-[#DCD3C3]">
+                <span>In Development</span>
+              </span>
+            )}
+          </div>
+
+          <h1 class="font-display font-bold text-3xl sm:text-4xl lg:text-5xl text-[#383D36] mb-4">
+            {subcategory.name}
+          </h1>
+
+          <p class="text-base sm:text-lg text-[#383D36]/85 leading-relaxed mb-6">
+            {subcategory.description}
+          </p>
+
+          <!-- Key Value Proposition Highlights -->
+          <div class="flex flex-wrap items-center gap-2 sm:gap-4 text-xs font-bold text-[#383D36]">
+            <span class="flex items-center gap-1.5 bg-white/80 px-3 py-1.5 rounded-full border border-[#E5DCCF]">
+              <svg class="w-4 h-4 text-[#365C4B]" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+              </svg>
+              100% Free Instant PDF
+            </span>
+            <span class="flex items-center gap-1.5 bg-white/80 px-3 py-1.5 rounded-full border border-[#E5DCCF]">
+              <svg class="w-4 h-4 text-[#365C4B]" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+              </svg>
+              US Letter (8.5 × 11 in)
+            </span>
+            <span class="flex items-center gap-1.5 bg-white/80 px-3 py-1.5 rounded-full border border-[#E5DCCF]">
+              <svg class="w-4 h-4 text-[#365C4B]" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+              </svg>
+              Ink-Friendly Clean Outlines
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Content Body -->
+    <div class="container mx-auto px-4 md:px-8 max-w-5xl pt-12 space-y-16">
+      
+      <!-- Printables Section -->
+      {articles.length > 0 ? (
+        <section id="published-worksheets">
+          <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 mb-8 pb-3 border-b border-[#E5DCCF]">
+            <div>
+              <span class="text-xs font-bold font-mono uppercase tracking-widest text-[#365C4B]">
+                Free Learning Packs
+              </span>
+              <h2 class="font-display font-bold text-2xl sm:text-3xl text-[#383D36] mt-0.5">
+                {subcategory.name} Worksheets
+              </h2>
+            </div>
+            <span class="text-xs font-mono font-bold text-white bg-[#365C4B] px-3.5 py-1.5 rounded-full shadow-xs">
+              {articles.length} {articles.length === 1 ? 'Pack Available' : 'Packs Available'}
+            </span>
+          </div>
+
+          <ArticleGrid articles={articles} columns={3} />
+        </section>
+      ) : (
+        <section class="p-8 md:p-12 rounded-[20px] bg-white border border-[#E5DCCF] shadow-xs text-center">
+          <div class="w-16 h-16 rounded-2xl bg-[#EAE3D2] flex items-center justify-center mx-auto mb-4 text-[#365C4B]">
+            <Icon name={subcategory.icon || category.icon} class="w-8 h-8 text-[#365C4B]" />
+          </div>
+          <h2 class="font-display font-bold text-2xl md:text-3xl text-[#383D36] mb-2">
+            New {subcategory.name} Packs In Development
+          </h2>
+          <p class="text-sm md:text-base text-[#383D36]/80 max-w-lg mx-auto leading-relaxed mb-6">
+            Our educational designers are actively illustrating and test-printing fresh worksheet packs for this theme. Explore active {category.name} printables below or search our complete library.
+          </p>
+          <div class="flex flex-wrap items-center justify-center gap-3">
+            <a href={category.url} class="btn btn-primary text-xs py-2.5 px-6">
+              Browse All {category.name} &rarr;
+            </a>
+            <a href="/search/" class="btn btn-outline text-xs py-2.5 px-6">
+              Search Printable Library
+            </a>
+          </div>
+
+          {fallbackPrintables.length > 0 && (
+            <div class="mt-12 pt-8 border-t border-[#E5DCCF] text-left">
+              <h3 class="font-display font-bold text-xl text-[#383D36] mb-6 text-center">
+                Popular Printables in {category.name}
+              </h3>
+              <ArticleGrid articles={fallbackPrintables} columns={3} />
+            </div>
+          )}
+        </section>
+      )}
+
+      <!-- Sibling Subcategories Navigation -->
+      {otherSubcategories.length > 0 && (
+        <section id="other-themes">
+          <div class="mb-6">
+            <span class="text-xs font-bold font-mono uppercase tracking-widest text-[#365C4B]">
+              Discover More
+            </span>
+            <h2 class="font-display font-bold text-2xl sm:text-3xl text-[#383D36] mt-1">
+              Explore More {category.name} Themes
+            </h2>
+            <p class="text-sm text-[#383D36]/75 mt-1">
+              Complement your preschool curriculum with these related activity themes:
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            {otherSubcategories.map((sub) => (
+              <a
+                href={`${category.url}${sub.slug}/`}
+                class="group p-5 rounded-[18px] bg-white border border-[#E5DCCF] hover:border-[#365C4B] shadow-xs hover:shadow-md hover:-translate-y-1 transition-all flex flex-col justify-between"
+              >
+                <div>
+                  <div class="flex items-center justify-between mb-3">
+                    <div class="w-9 h-9 rounded-lg bg-[#EAE3D2] text-[#365C4B] flex items-center justify-center group-hover:scale-110 transition-transform">
+                      <Icon name={sub.icon || category.icon} class="w-5 h-5 text-[#365C4B]" />
+                    </div>
+                    {sub.status === "available" ? (
+                      <span class="badge badge-sage text-[10px] py-0.5 px-2.5">
+                        Available
+                      </span>
+                    ) : (
+                      <span class="badge badge-beige text-[10px] py-0.5 px-2.5 text-[#383D36]/60 font-mono">
+                        Coming Soon
+                      </span>
+                    )}
+                  </div>
+                  <h3 class="font-display font-bold text-lg text-[#383D36] group-hover:text-[#365C4B] transition-colors mb-1.5">
+                    {sub.name}
+                  </h3>
+                  <p class="text-xs text-[#383D36]/75 leading-relaxed">
+                    {sub.description}
+                  </p>
+                </div>
+
+                <div class="pt-4 mt-4 border-t border-[#E5DCCF]/60 flex items-center justify-between text-xs font-bold text-[#365C4B]">
+                  <span>Explore Worksheets &rarr;</span>
+                  <span class="text-[#383D36]/50 font-normal font-mono">Free PDF</span>
+                </div>
+              </a>
+            ))}
+          </div>
+        </section>
+      )}
+
+      <!-- Pedagogical & Teacher Guidance -->
+      <section class="p-6 md:p-8 rounded-[20px] bg-white border border-[#E5DCCF] shadow-xs space-y-4">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-[#EAE3D2] text-[#365C4B] flex items-center justify-center shrink-0">
+            <Icon name="pencil" class="w-5 h-5 text-[#365C4B]" />
+          </div>
+          <div>
+            <h3 class="font-display font-bold text-xl text-[#383D36] m-0">
+              Tips for Using {subcategory.name} at Home &amp; School
+            </h3>
+            <p class="text-xs text-[#383D36]/70 mt-0.5 m-0">
+              Ideas for engaging little hands and reinforcing early learning milestones.
+            </p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2 text-xs sm:text-sm text-[#383D36]/80 leading-relaxed">
+          <div class="p-4 rounded-xl bg-[#F8F2E7] border border-[#E5DCCF]">
+            <strong class="text-[#383D36] font-display block mb-1">Print on Heavy Paper</strong>
+            <p>For cutting, painting, or heavy coloring, 28 lb to 65 lb paper prevents marker bleed and makes cutting lines easier for little fingers.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-[#F8F2E7] border border-[#E5DCCF]">
+            <strong class="text-[#383D36] font-display block mb-1">Make Reusable Tracing Centers</strong>
+            <p>Slip pages into transparent dry-erase pouches so children can practice lines, letters, or matching over and over with washable dry-erase markers.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-[#F8F2E7] border border-[#E5DCCF]">
+            <strong class="text-[#383D36] font-display block mb-1">Focus on Progress, Not Perfection</strong>
+            <p>Celebrate scissors grip, curiosity, and effort rather than cutting exactly along the dotted lines. Early motor confidence flourishes with encouragement.</p>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+</Base>
