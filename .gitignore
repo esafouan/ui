@@ -31,7 +31,6 @@ package-lock.json
 download-images.sh
 process-images.js
 scripts/bot_utils/
-public/images/pinterest/
 workspace-utils/
 
 # Automation system, local storage & package inputs
