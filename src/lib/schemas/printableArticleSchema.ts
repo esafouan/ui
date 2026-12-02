@@ -128,6 +128,7 @@ export const printableArticleSchema = z.object({
   profileStyle: z.enum(["clean-educational", "playful-farm", "default"]).default("default"),
   ctaTitle: z.string().optional(),
   ctaDescription: z.string().optional(),
+  downloadButton: z.string().optional(),
 
   // Target Keywords
   primaryKeyword: z.string().optional(),

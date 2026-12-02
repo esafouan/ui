@@ -4,9 +4,16 @@ export interface Props {
   title: string;
   slug: string;
   sheetCount?: number;
+  buttonLabel?: string;
 }
 
-const { printUrl, title, slug, sheetCount } = Astro.props;
+const {
+  printUrl,
+  title,
+  slug,
+  sheetCount,
+  buttonLabel = "Download Your Free Printable",
+} = Astro.props;
 ---
 
 <section
@@ -96,7 +103,7 @@ const { printUrl, title, slug, sheetCount } = Astro.props;
           <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
           </svg>
-          <span>Download Your Free Printable</span>
+          <span>{buttonLabel}</span>
         </button>
       </div>
     </div>
