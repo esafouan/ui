@@ -118,12 +118,16 @@ export const printableArticleSchema = z.object({
     message: "Slug must be lowercase alphanumeric with hyphens (kebab-case)",
   }),
   description: z.string().min(10),
+  intro: z.union([z.string(), z.array(z.string())]).optional(),
 
   // Taxonomy & Organization
   category: validCategorySchema,
   subcategory: z.string().optional(),
   subcategories: z.array(z.string()).default([]),
   tags: z.array(z.string()).default([]),
+  profileStyle: z.enum(["clean-educational", "playful-farm", "default"]).default("default"),
+  ctaTitle: z.string().optional(),
+  ctaDescription: z.string().optional(),
 
   // Target Keywords
   primaryKeyword: z.string().optional(),
@@ -131,6 +135,8 @@ export const printableArticleSchema = z.object({
 
   // Visual Assets
   featuredImage: imageSchema,
+  featuredPinterestImage: imageSchema.optional(),
+  worksheetImages: z.array(previewImageSchema).optional(),
   previewImages: z.array(previewImageSchema).default([]),
   gallery: z.array(previewImageSchema).optional(),
 
@@ -150,7 +156,10 @@ export const printableArticleSchema = z.object({
 
   // Article Content Sections
   materials: z.array(z.string()).default([]),
-  whatIsIncluded: z.array(z.string()).optional(),
+  whatIsIncluded: z.union([z.string(), z.array(z.string())]).optional(),
+  whatsIncluded: z.union([z.string(), z.array(z.string())]).optional(),
+  whoIsThisFor: z.union([z.string(), z.array(z.string())]).optional(),
+  whoIsItFor: z.union([z.string(), z.array(z.string())]).optional(),
   howToUse: z.array(z.string()).optional(),
   activities: z.array(activitySchema).default([]),
   sections: z.array(sectionSchema).default([]),

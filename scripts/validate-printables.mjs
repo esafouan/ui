@@ -170,8 +170,8 @@ export function validateArticleData(data, sourceFilePath, knownSlugs = new Set()
     checkFile(featuredSrc, "featuredImage", true);
   }
 
-  // Previews
-  const previewImages = data.previewImages || data.gallery || [];
+  // Previews / Worksheet Images
+  const previewImages = data.worksheetImages || data.previewImages || data.gallery || [];
   if (Array.isArray(previewImages) && previewImages.length > 0) {
     previewImages.forEach((p, idx) => {
       const src = p?.src || (typeof p === "string" ? p : null);
@@ -181,10 +181,10 @@ export function validateArticleData(data, sourceFilePath, knownSlugs = new Set()
     warnings.push("No worksheet preview images specified.");
   }
 
-  // PDF
+  // PDF (optional; browser Print / Save as PDF uses worksheet images directly)
   const pdfFile = data.pdf?.file || data.pdfUrl;
-  if (!pdfFile && shouldRequireAssets) {
-    errors.push("Missing required PDF printable file ('pdf.file' or 'pdfUrl').");
+  if (!pdfFile && (!Array.isArray(previewImages) || previewImages.length === 0) && shouldRequireAssets) {
+    errors.push("Published printables require either worksheet preview images or a PDF file.");
   } else if (pdfFile) {
     checkFile(pdfFile, "printable PDF file", shouldRequireAssets);
   }

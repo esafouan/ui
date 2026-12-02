@@ -137,9 +137,11 @@ export function validatePrintableArticle(
   verifyAssetPath(data.featuredImage?.src, "featuredImage.src", true);
 
   // Preview Images / Gallery
-  const previews = (data.previewImages && data.previewImages.length > 0)
-    ? data.previewImages
-    : (data.gallery || []);
+  const previews = (data.worksheetImages && data.worksheetImages.length > 0)
+    ? data.worksheetImages
+    : (data.previewImages && data.previewImages.length > 0)
+      ? data.previewImages
+      : (data.gallery || []);
 
   if (previews.length === 0) {
     warnings.push({
@@ -153,23 +155,15 @@ export function validatePrintableArticle(
     });
   }
 
-  // PDF Asset
+  // PDF Asset (optional; browser Print / Save as PDF uses worksheet images directly)
   const pdfPath = data.pdf?.file || data.pdfUrl;
-  if (!pdfPath) {
-    if (status === "published") {
-      errors.push({
-        field: "pdf.file",
-        message: "Published printables must provide a valid PDF file path.",
-        severity: "error",
-      });
-    } else {
-      warnings.push({
-        field: "pdf.file",
-        message: "No PDF file specified for this printable pack.",
-        severity: "warning",
-      });
-    }
-  } else {
+  if (!pdfPath && previews.length === 0 && status === "published") {
+    errors.push({
+      field: "previewImages",
+      message: "Published printables must provide worksheet preview images or a valid PDF file path.",
+      severity: "error",
+    });
+  } else if (pdfPath) {
     verifyAssetPath(pdfPath, "pdf.file", status === "published");
   }
 

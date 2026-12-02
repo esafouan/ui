@@ -1,0 +1,365 @@
+---
+export interface Props {
+  printUrl: string;
+  title: string;
+  slug: string;
+  sheetCount?: number;
+}
+
+const { printUrl, title, slug, sheetCount } = Astro.props;
+---
+
+<section
+  id="download-printable"
+  data-printable-countdown
+  data-slug={slug}
+  data-locked="true"
+  data-duration-seconds="30"
+  aria-hidden="true"
+  class="hidden my-12 p-6 sm:p-8 md:p-10 rounded-[24px] border-2 border-[#E5DCCF] shadow-sm scroll-mt-24 text-center"
+  style="background-color: var(--article-soft, #E8E0D1);"
+>
+  <div class="max-w-xl mx-auto">
+    <!-- Countdown State -->
+    <div data-countdown-panel class="space-y-4">
+      <div
+        class="inline-flex items-center gap-2 bg-white font-mono text-xs font-bold uppercase tracking-wider px-4 py-1.5 rounded-full border border-[#E5DCCF]"
+        style="color: var(--article-accent, #365C4B);"
+      >
+        <span
+          class="w-2 h-2 rounded-full animate-pulse"
+          style="background-color: var(--article-accent, #365C4B);"
+          aria-hidden="true"
+        ></span>
+        <span>Unlocked Printable Access</span>
+      </div>
+
+      <h2 class="font-display font-bold text-2xl sm:text-3xl text-[#383D36] m-0">
+        Preparing your free printable...
+      </h2>
+
+      <p class="text-sm sm:text-base text-[#383D36]/80 m-0">
+        Your download becomes available in 30 seconds.
+        {sheetCount && sheetCount > 0 && (
+          <span class="block text-xs font-mono text-[#383D36]/65 mt-1">
+            {title} &middot; {sheetCount} {sheetCount === 1 ? "sheet" : "sheets"}
+          </span>
+        )}
+      </p>
+
+      <div class="pt-2 space-y-2.5">
+        <div
+          class="w-full h-3.5 bg-white rounded-full overflow-hidden border border-[#DCD3C3]"
+          role="progressbar"
+          aria-valuemin="0"
+          aria-valuemax="30"
+          aria-valuenow="0"
+          data-progress-track
+        >
+          <div
+            data-progress-bar
+            class="h-full rounded-full transition-none"
+            style="width: 0%; background-color: var(--article-accent, #365C4B);"
+          ></div>
+        </div>
+
+        <p class="font-mono text-sm font-bold m-0" style="color: var(--article-accent, #365C4B);">
+          <span data-seconds-remaining aria-live="polite">30</span> seconds remaining
+        </p>
+      </div>
+    </div>
+
+    <!-- Completed / Ready State -->
+    <div data-ready-panel class="hidden space-y-5">
+      <div
+        class="inline-flex items-center gap-2 text-white font-mono text-xs font-bold uppercase tracking-wider px-4 py-1.5 rounded-full"
+        style="background-color: var(--article-accent, #365C4B);"
+      >
+        <svg class="w-3.5 h-3.5 text-[#F2D28B]" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
+        </svg>
+        <span>Ready to Print</span>
+      </div>
+
+      <h2 class="font-display font-bold text-2xl sm:text-3xl text-[#383D36] m-0">
+        {title}
+      </h2>
+
+      <div>
+        <button
+          type="button"
+          data-print-download-btn
+          data-print-url={printUrl}
+          class="inline-flex items-center justify-center gap-2.5 text-white font-display font-bold text-lg px-8 py-4 rounded-full shadow-md hover:shadow-lg hover:opacity-95 transition-all cursor-pointer disabled:opacity-60"
+          style="background-color: var(--article-accent, #365C4B);"
+        >
+          <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+          </svg>
+          <span>Download Your Free Printable</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  let activeCleanup: (() => void) | null = null;
+
+  function initPrintableCountdown() {
+    if (activeCleanup) {
+      activeCleanup();
+      activeCleanup = null;
+    }
+
+    const section = document.querySelector<HTMLElement>("[data-printable-countdown]");
+    if (!section) return;
+
+    const countdownPanel = section.querySelector<HTMLElement>("[data-countdown-panel]");
+    const readyPanel = section.querySelector<HTMLElement>("[data-ready-panel]");
+    const progressBar = section.querySelector<HTMLElement>("[data-progress-bar]");
+    const progressTrack = section.querySelector<HTMLElement>("[data-progress-track]");
+    const secondsEl = section.querySelector<HTMLElement>("[data-seconds-remaining]");
+    const printBtn = section.querySelector<HTMLButtonElement>("[data-print-download-btn]");
+
+    if (!countdownPanel || !readyPanel || !progressBar || !secondsEl) return;
+
+    let activePrintFrame: HTMLIFrameElement | null = null;
+
+    const waitForFrameImages = async (doc: Document): Promise<void> => {
+      const images = Array.from(doc.images || []);
+      await Promise.all(
+        images.map((img) => {
+          if (img.complete && img.naturalWidth > 0) {
+            return typeof img.decode === "function" ? img.decode().catch(() => {}) : Promise.resolve();
+          }
+          return new Promise<void>((resolve) => {
+            const done = () => resolve();
+            img.addEventListener("load", done, { once: true });
+            img.addEventListener("error", done, { once: true });
+            setTimeout(done, 8000);
+          });
+        }),
+      );
+    };
+
+    const handlePrintClick = async () => {
+      if (!printBtn) return;
+      const printUrl = printBtn.dataset.printUrl;
+      if (!printUrl) return;
+
+      const labelSpan = printBtn.querySelector("span");
+      const originalLabel = labelSpan?.textContent || "Download Your Free Printable";
+      printBtn.disabled = true;
+      if (labelSpan) labelSpan.textContent = "Opening Print...";
+
+      try {
+        if (activePrintFrame) {
+          activePrintFrame.remove();
+          activePrintFrame = null;
+        }
+
+        const iframe = document.createElement("iframe");
+        iframe.title = "Printable Worksheets";
+        iframe.setAttribute("aria-hidden", "true");
+        // Keep offscreen with opacity:0 rather than display:none so all browsers render print pages reliably.
+        iframe.style.cssText =
+          "position:fixed;right:0;bottom:0;width:1px;height:1px;border:0;opacity:0;pointer-events:none;";
+        activePrintFrame = iframe;
+
+        await new Promise<void>((resolve, reject) => {
+          const timeoutId = window.setTimeout(() => reject(new Error("Print load timeout")), 15000);
+          iframe.addEventListener(
+            "load",
+            () => {
+              window.clearTimeout(timeoutId);
+              resolve();
+            },
+            { once: true },
+          );
+          iframe.addEventListener(
+            "error",
+            () => {
+              window.clearTimeout(timeoutId);
+              reject(new Error("Failed to load print sheets"));
+            },
+            { once: true },
+          );
+          iframe.src = printUrl;
+          document.body.appendChild(iframe);
+        });
+
+        const frameDoc = iframe.contentDocument;
+        const frameWin = iframe.contentWindow;
+        if (frameDoc) {
+          await waitForFrameImages(frameDoc);
+        }
+        if (frameWin) {
+          frameWin.focus();
+          frameWin.print();
+        }
+      } catch (err) {
+        console.error("[printable] Failed to open print dialog:", err);
+      } finally {
+        printBtn.disabled = false;
+        if (labelSpan) labelSpan.textContent = originalLabel;
+      }
+    };
+
+    printBtn?.addEventListener("click", handlePrintClick);
+
+    const slug = section.dataset.slug || "";
+    const totalSeconds = Number(section.dataset.durationSeconds || "30");
+    const totalMs = totalSeconds * 1000;
+
+    let elapsedMs = 0;
+    let isVisible = false;
+    let isCompleted = false;
+    let isObserving = false;
+    let rafId: number | null = null;
+    let lastTimestamp: number | null = null;
+
+    const checkUnlocked = (): boolean => {
+      if (section.dataset.locked === "false" && !section.classList.contains("hidden")) {
+        return true;
+      }
+      if (!slug) return false;
+      try {
+        return window.localStorage.getItem(`wondoodle_printable_unlocked:${slug}`) === "true";
+      } catch {
+        return false;
+      }
+    };
+
+    const renderProgress = () => {
+      const clampedMs = Math.min(elapsedMs, totalMs);
+      const ratio = totalMs > 0 ? clampedMs / totalMs : 1;
+      const remainingSeconds = Math.max(0, Math.ceil((totalMs - clampedMs) / 1000));
+
+      progressBar.style.width = `${(ratio * 100).toFixed(2)}%`;
+      if (progressTrack) {
+        progressTrack.setAttribute("aria-valuenow", String(Math.floor(clampedMs / 1000)));
+      }
+      if (secondsEl.textContent !== String(remainingSeconds)) {
+        secondsEl.textContent = String(remainingSeconds);
+      }
+    };
+
+    const stopLoop = () => {
+      if (rafId !== null) {
+        cancelAnimationFrame(rafId);
+        rafId = null;
+      }
+      lastTimestamp = null;
+    };
+
+    const completeCountdown = () => {
+      if (isCompleted) return;
+      isCompleted = true;
+      elapsedMs = totalMs;
+      renderProgress();
+      stopLoop();
+      observer.disconnect();
+      isObserving = false;
+      countdownPanel.classList.add("hidden");
+      readyPanel.classList.remove("hidden");
+    };
+
+    const tick = (now: number) => {
+      if (!checkUnlocked() || !isVisible || isCompleted || document.hidden) {
+        stopLoop();
+        return;
+      }
+
+      if (lastTimestamp !== null) {
+        elapsedMs += Math.max(0, now - lastTimestamp);
+      }
+      lastTimestamp = now;
+
+      if (elapsedMs >= totalMs) {
+        completeCountdown();
+        return;
+      }
+
+      renderProgress();
+      rafId = requestAnimationFrame(tick);
+    };
+
+    const startLoop = () => {
+      if (!checkUnlocked() || !isVisible || isCompleted || document.hidden || rafId !== null) {
+        return;
+      }
+      lastTimestamp = performance.now();
+      rafId = requestAnimationFrame(tick);
+    };
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (!checkUnlocked()) return;
+        for (const entry of entries) {
+          if (entry.target !== section) continue;
+          if (entry.isIntersecting) {
+            isVisible = true;
+            startLoop();
+          } else {
+            isVisible = false;
+            stopLoop();
+          }
+        }
+      },
+      { threshold: 0.2 },
+    );
+
+    const startObservingIfUnlocked = () => {
+      if (!checkUnlocked() || isObserving || isCompleted) return;
+      section.classList.remove("hidden");
+      section.removeAttribute("aria-hidden");
+      section.dataset.locked = "false";
+      isObserving = true;
+      observer.observe(section);
+    };
+
+    const handleUnlockedEvent = (event: Event) => {
+      const detail = (event as CustomEvent<{ slug?: string }>).detail;
+      if (detail?.slug && slug && detail.slug !== slug) return;
+      startObservingIfUnlocked();
+    };
+
+    const handleVisibilityChange = () => {
+      if (document.hidden) {
+        stopLoop();
+      } else if (checkUnlocked() && isVisible && !isCompleted) {
+        startLoop();
+      }
+    };
+
+    document.addEventListener("wondoodle:printable-unlocked", handleUnlockedEvent);
+    document.addEventListener("visibilitychange", handleVisibilityChange);
+    renderProgress();
+
+    // Only begin observing on load if already unlocked in localStorage
+    startObservingIfUnlocked();
+
+    const cleanup = () => {
+      stopLoop();
+      observer.disconnect();
+      isObserving = false;
+      printBtn?.removeEventListener("click", handlePrintClick);
+      if (activePrintFrame) {
+        activePrintFrame.remove();
+        activePrintFrame = null;
+      }
+      document.removeEventListener("wondoodle:printable-unlocked", handleUnlockedEvent);
+      document.removeEventListener("visibilitychange", handleVisibilityChange);
+    };
+
+    activeCleanup = cleanup;
+    document.addEventListener("astro:before-swap", cleanup, { once: true });
+    window.addEventListener("pagehide", cleanup, { once: true });
+  }
+
+  document.addEventListener("astro:page-load", initPrintableCountdown);
+  if (document.readyState !== "loading") {
+    initPrintableCountdown();
+  }
+</script>

@@ -1,0 +1,237 @@
+---
+export interface Props {
+  articleTitle: string;
+  slug: string;
+}
+
+const { articleTitle, slug } = Astro.props;
+---
+
+<dialog
+  id="printable-email-modal"
+  data-slug={slug}
+  class="bg-white rounded-3xl p-0 backdrop:bg-black/70 backdrop:backdrop-blur-xs shadow-2xl w-[92vw] max-w-md border border-[#E5DCCF] m-auto overflow-visible"
+  aria-modal="true"
+  aria-labelledby="printable-modal-heading"
+>
+  <div class="p-6 sm:p-8 relative">
+    <button
+      id="printable-modal-close"
+      type="button"
+      class="absolute top-4 right-4 w-9 h-9 flex items-center justify-center rounded-full bg-[#F8F2E7] border border-[#E5DCCF] text-[#383D36] hover:bg-[#EAE3D2] transition-colors cursor-pointer"
+      aria-label="Close modal"
+    >
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12" />
+      </svg>
+    </button>
+
+    <div class="text-center mb-6 pt-2">
+      <div
+        class="w-12 h-12 rounded-2xl border border-[#E5DCCF] flex items-center justify-center mx-auto mb-3"
+        style="background-color: var(--article-soft, #F8F2E7); color: var(--article-accent, #365C4B);"
+      >
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+        </svg>
+      </div>
+      <h2 id="printable-modal-heading" class="font-display font-bold text-2xl text-[#383D36] mb-1.5">
+        Get Your Free Printable
+      </h2>
+      <p class="text-sm text-[#383D36]/75 leading-snug m-0">
+        {articleTitle}
+      </p>
+    </div>
+
+    <form id="printable-email-form" action="/api/subscribe/" method="post" novalidate class="space-y-4">
+      <input
+        type="text"
+        name="website"
+        tabindex="-1"
+        autocomplete="off"
+        aria-hidden="true"
+        class="sr-only"
+      />
+
+      <div>
+        <label for="printable-email-input" class="block text-xs font-mono font-bold uppercase tracking-wider text-[#383D36] mb-1.5">
+          Email Address
+        </label>
+        <input
+          id="printable-email-input"
+          type="email"
+          name="email"
+          required
+          autocomplete="email"
+          placeholder="Enter your email address"
+          class="w-full px-4 py-3 rounded-xl bg-[#F8F2E7] border border-[#DCD3C3] text-[#383D36] placeholder:text-[#383D36]/50 focus:outline-none focus:ring-2 focus:ring-[#365C4B] text-sm"
+        />
+      </div>
+
+      <p
+        id="printable-modal-error"
+        role="status"
+        aria-live="polite"
+        class="hidden text-xs font-semibold text-red-700 bg-red-50 border border-red-200 rounded-xl px-3.5 py-2.5 m-0"
+      ></p>
+
+      <button
+        type="submit"
+        class="w-full text-white font-display font-bold text-base py-3.5 px-6 rounded-full shadow-sm hover:shadow-md transition-all cursor-pointer disabled:opacity-60"
+        style="background-color: var(--article-accent, #365C4B);"
+      >
+        Get Your Free Printable
+      </button>
+
+      <p class="text-[11px] text-center text-[#383D36]/65 leading-relaxed m-0">
+        We respect your privacy. No spam, unsubscribe anytime. See our{" "}
+        <a href="/privacy-policy/" class="underline hover:text-[#365C4B]">Privacy Policy</a>.
+      </p>
+    </form>
+  </div>
+</dialog>
+
+<script>
+  import { submitNewsletterForm } from "@/lib/newsletter";
+
+  const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+  function getUnlockKey(slug: string): string {
+    return `wondoodle_printable_unlocked:${slug}`;
+  }
+
+  function isUnlocked(slug: string): boolean {
+    if (!slug) return false;
+    try {
+      return window.localStorage.getItem(getUnlockKey(slug)) === "true";
+    } catch {
+      return false;
+    }
+  }
+
+  function persistUnlock(slug: string): void {
+    if (!slug) return;
+    try {
+      window.localStorage.setItem(getUnlockKey(slug), "true");
+    } catch {
+      // Ignore storage errors in restricted browsing modes
+    }
+  }
+
+  function revealUnlockedUI(slug: string): void {
+    const successBanner = document.getElementById("printable-cta-success");
+    const downloadSection = document.querySelector<HTMLElement>("[data-printable-countdown]");
+
+    successBanner?.classList.remove("hidden");
+
+    if (downloadSection) {
+      downloadSection.classList.remove("hidden");
+      downloadSection.removeAttribute("aria-hidden");
+      downloadSection.dataset.locked = "false";
+    }
+
+    document.dispatchEvent(
+      new CustomEvent("wondoodle:printable-unlocked", { detail: { slug } }),
+    );
+  }
+
+  function initPrintableEmailModal() {
+    const triggerBtn = document.getElementById("open-printable-cta-btn");
+    const modal = document.getElementById("printable-email-modal") as HTMLDialogElement | null;
+    const closeBtn = document.getElementById("printable-modal-close");
+    const form = document.getElementById("printable-email-form") as HTMLFormElement | null;
+    const emailInput = document.getElementById("printable-email-input") as HTMLInputElement | null;
+    const errorEl = document.getElementById("printable-modal-error");
+
+    if (!triggerBtn || !modal || !form) return;
+
+    const slug = modal.dataset.slug || "";
+
+    // Restore persistent unlock across refreshes
+    if (isUnlocked(slug)) {
+      revealUnlockedUI(slug);
+    }
+
+    if (modal.dataset.printableModalBound === "true") return;
+    modal.dataset.printableModalBound = "true";
+
+    const showError = (msg: string) => {
+      if (!errorEl) return;
+      errorEl.textContent = msg;
+      errorEl.classList.remove("hidden");
+    };
+
+    const clearError = () => {
+      if (!errorEl) return;
+      errorEl.textContent = "";
+      errorEl.classList.add("hidden");
+    };
+
+    triggerBtn.addEventListener("click", () => {
+      clearError();
+      if (typeof modal.showModal === "function") {
+        modal.showModal();
+      } else {
+        modal.setAttribute("open", "");
+      }
+      emailInput?.focus();
+    });
+
+    closeBtn?.addEventListener("click", () => modal.close());
+
+    modal.addEventListener("click", (event) => {
+      const rect = modal.getBoundingClientRect();
+      const clickedOutside =
+        event.clientX < rect.left ||
+        event.clientX > rect.right ||
+        event.clientY < rect.top ||
+        event.clientY > rect.bottom;
+      if (clickedOutside) {
+        modal.close();
+      }
+    });
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      clearError();
+
+      const email = emailInput?.value.trim() ?? "";
+      if (!email || email.length > 254 || !EMAIL_PATTERN.test(email)) {
+        showError("Please enter a valid email address.");
+        emailInput?.focus();
+        return;
+      }
+
+      const submitBtn = form.querySelector<HTMLButtonElement>('button[type="submit"]');
+      const originalText = submitBtn?.textContent?.trim() || "Get Your Free Printable";
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Sending...";
+      }
+
+      try {
+        const result = await submitNewsletterForm(form);
+        if (result.ok) {
+          persistUnlock(slug);
+          form.reset();
+          modal.close();
+          revealUnlockedUI(slug);
+        } else {
+          showError(result.message);
+        }
+      } catch {
+        showError("Unable to save your email right now. Please try again.");
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = originalText;
+        }
+      }
+    });
+  }
+
+  document.addEventListener("astro:page-load", initPrintableEmailModal);
+  if (document.readyState !== "loading") {
+    initPrintableEmailModal();
+  }
+</script>

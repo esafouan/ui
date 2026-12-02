@@ -1,6 +1,7 @@
 ---
 import Logo from "@/components/Logo.astro";
 import Icon from "@/components/Icon.astro";
+import NewsletterForm from "@/components/NewsletterForm.astro";
 import menu from "@/config/menu.json";
 import config from "@/config/config.json";
 ---
@@ -20,26 +21,7 @@ import config from "@/config/config.json";
         Free worksheets, early childhood activity packs, and creative printables for home and classroom. No spam, ever.
       </p>
 
-      <form 
-        action="/contact/" 
-        method="get" 
-        class="flex flex-col sm:flex-row items-center justify-center gap-3 max-w-md mx-auto"
-      >
-        <input 
-          type="email" 
-          name="email"
-          placeholder="Enter your email address" 
-          required
-          aria-label="Email address for printable updates"
-          class="w-full px-5 py-3 rounded-full bg-white border border-[#DCD3C3] text-[#383D36] placeholder:text-[#5D635A]/70 focus:outline-none focus:ring-2 focus:ring-[#365C4B] text-sm"
-        />
-        <button 
-          type="submit" 
-          class="btn btn-primary w-full sm:w-auto shrink-0 py-3 px-7 text-sm"
-        >
-          Subscribe Free
-        </button>
-      </form>
+      <NewsletterForm variant="footer" />
       <p class="text-xs text-[#5D635A] mt-3">
         By subscribing, you agree to our <a href="/privacy-policy/" class="underline hover:text-[#383D36]">Privacy Policy</a>. Intended for parents &amp; educators.
       </p>

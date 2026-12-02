@@ -1,0 +1,64 @@
+---
+export interface Props {
+  variant?: "home" | "footer";
+}
+
+const { variant = "footer" } = Astro.props;
+
+const STYLES = {
+  footer: {
+    form: "flex flex-col sm:flex-row items-center justify-center gap-3 max-w-md mx-auto",
+    input:
+      "w-full px-5 py-3 rounded-full bg-white border border-[#DCD3C3] text-[#383D36] placeholder:text-[#5D635A]/70 focus:outline-none focus:ring-2 focus:ring-[#365C4B] text-sm",
+    button: "btn btn-primary w-full sm:w-auto shrink-0 py-3 px-7 text-sm cursor-pointer disabled:opacity-60",
+    statusAlign: "text-center",
+  },
+  home: {
+    form: "flex flex-col sm:flex-row items-center gap-2.5 pt-2",
+    input:
+      "w-full px-4 py-2.5 rounded-full bg-[#F8F2E7] border border-[#E5DCCF] text-[#383D36] placeholder:text-[#383D36]/50 focus:outline-none focus:ring-2 focus:ring-[#365C4B] text-xs sm:text-sm",
+    button:
+      "btn btn-primary w-full sm:w-auto shrink-0 py-2.5 px-6 text-xs sm:text-sm font-bold cursor-pointer disabled:opacity-60",
+    statusAlign: "text-center md:text-left",
+  },
+}[variant];
+---
+
+<div data-newsletter-wrapper>
+  <form action="/api/subscribe/" method="post" data-newsletter-form class={STYLES.form}>
+    <input
+      type="text"
+      name="website"
+      tabindex="-1"
+      autocomplete="off"
+      aria-hidden="true"
+      class="sr-only"
+    />
+    <input
+      type="email"
+      name="email"
+      placeholder="Enter your email address"
+      required
+      aria-label="Email address for printable updates"
+      class={STYLES.input}
+    />
+    <button type="submit" class={STYLES.button}>
+      Subscribe Free
+    </button>
+  </form>
+  <p
+    data-newsletter-status
+    role="status"
+    aria-live="polite"
+    class={`hidden mt-2.5 text-xs font-semibold ${STYLES.statusAlign}`}
+  ></p>
+</div>
+
+<script>
+  import { bindInlineNewsletterForms } from "@/lib/newsletter";
+
+  document.addEventListener("astro:page-load", bindInlineNewsletterForms);
+  if (document.readyState !== "loading") {
+    bindInlineNewsletterForms();
+  }
+</script>

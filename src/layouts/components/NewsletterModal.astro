@@ -24,19 +24,21 @@
     
     <form 
       id="newsletter-form"
-      action="https://app.kit.com/forms/9835996/subscriptions" 
+      action="/api/subscribe/" 
       class="flex flex-col gap-5" 
       method="post" 
     >
+      <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="sr-only">
       <div>
         <label for="username" class="block text-[11px] font-bold font-mono text-dark uppercase tracking-wider mb-2">First Name</label>
-        <input type="text" name="fields[first_name]" id="username" class="w-full bg-light border border-border/50 rounded-xl px-4 py-3.5 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all font-primary text-dark" placeholder="e.g. Sarah">
+        <input type="text" name="firstName" id="username" class="w-full bg-light border border-border/50 rounded-xl px-4 py-3.5 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all font-primary text-dark" placeholder="e.g. Sarah">
       </div>
       <div>
         <label for="email" class="block text-[11px] font-bold font-mono text-dark uppercase tracking-wider mb-2">Email Address</label>
-        <input type="email" name="email_address" id="email" required class="w-full bg-light border border-border/50 rounded-xl px-4 py-3.5 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all font-primary text-dark" placeholder="hello@example.com">
+        <input type="email" name="email" id="email" required class="w-full bg-light border border-border/50 rounded-xl px-4 py-3.5 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all font-primary text-dark" placeholder="hello@example.com">
       </div>
-      <button type="submit" class="w-full bg-primary hover:bg-primary-dark text-white font-bold py-4 rounded-xl mt-4 transition-colors flex items-center justify-center gap-2 font-display text-lg shadow-sm cursor-pointer">
+      <p id="newsletter-modal-error" role="status" aria-live="polite" class="hidden text-xs font-semibold text-red-700 text-center"></p>
+      <button type="submit" class="w-full bg-primary hover:bg-primary-dark text-white font-bold py-4 rounded-xl mt-2 transition-colors flex items-center justify-center gap-2 font-display text-lg shadow-sm cursor-pointer disabled:opacity-60">
         <span>Get Free Printables</span>
       </button>
       <p class="text-[10px] text-center text-text/50 font-mono mt-2">We respect your privacy. 100% free forever. Unsubscribe at any time.</p>
@@ -55,69 +57,76 @@
 </dialog>
 
 <script>
-  // Support Astro View Transitions
-  document.addEventListener('astro:page-load', () => {
-    const modal = document.getElementById('newsletter-modal') as HTMLDialogElement;
-    const closeBtn = document.getElementById('close-modal');
-    const form = document.getElementById('newsletter-form') as HTMLFormElement;
-    const success = document.getElementById('newsletter-success');
-    
-    // Expose function globally so any button can call it
+  import { submitNewsletterForm } from "@/lib/newsletter";
+
+  function initNewsletterModal() {
+    const modal = document.getElementById("newsletter-modal") as HTMLDialogElement | null;
+    const closeBtn = document.getElementById("close-modal");
+    const form = document.getElementById("newsletter-form") as HTMLFormElement | null;
+    const success = document.getElementById("newsletter-success");
+    const errorEl = document.getElementById("newsletter-modal-error");
+
     (window as any).openNewsletterModal = () => {
       if (modal) modal.showModal();
     };
-    
-    if (closeBtn && modal) {
-      closeBtn.addEventListener('click', () => {
-        modal.close();
-      });
-    }
-    
-    // Close on backdrop click
-    if (modal) {
-      modal.addEventListener('click', (e) => {
-        const dialogDimensions = modal.getBoundingClientRect();
-        if (
-          e.clientX < dialogDimensions.left ||
-          e.clientX > dialogDimensions.right ||
-          e.clientY < dialogDimensions.top ||
-          e.clientY > dialogDimensions.bottom
-        ) {
-          modal.close();
-        }
-      });
-    }
 
-    // Handle AJAX submission to prevent page redirection if desired
-    if (form) {
-      form.addEventListener('submit', async (e) => {
-        e.preventDefault();
-        const submitBtn = form.querySelector('button[type="submit"]') as HTMLButtonElement;
+    if (!modal || modal.dataset.modalBound === "true") return;
+    modal.dataset.modalBound = "true";
+
+    closeBtn?.addEventListener("click", () => modal.close());
+
+    modal.addEventListener("click", (e) => {
+      const rect = modal.getBoundingClientRect();
+      if (
+        e.clientX < rect.left ||
+        e.clientX > rect.right ||
+        e.clientY < rect.top ||
+        e.clientY > rect.bottom
+      ) {
+        modal.close();
+      }
+    });
+
+    form?.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const submitBtn = form.querySelector<HTMLButtonElement>('button[type="submit"]');
+      const originalHtml = submitBtn?.innerHTML || "<span>Get Free Printables</span>";
+
+      if (submitBtn) {
         submitBtn.disabled = true;
-        submitBtn.innerHTML = 'Subscribing...';
-        
-        try {
-          const formData = new FormData(form);
-          const response = await fetch(form.action, {
-            method: 'POST',
-            body: formData,
-            headers: {
-              'Accept': 'application/json'
-            }
-          });
-          
-          if (response.ok) {
-            form.classList.add('hidden');
-            if (success) success.classList.remove('hidden');
-            success?.classList.add('flex');
-          } else {
-            // If CORS or error, submit natively
-            form.submit();
-          }
-        } catch (error) {
-          form.submit();
+        submitBtn.textContent = "Subscribing...";
+      }
+      if (errorEl) {
+        errorEl.textContent = "";
+        errorEl.classList.add("hidden");
+      }
+
+      try {
+        const result = await submitNewsletterForm(form);
+        if (result.ok) {
+          form.classList.add("hidden");
+          success?.classList.remove("hidden");
+          success?.classList.add("flex");
+        } else if (errorEl) {
+          errorEl.textContent = result.message;
+          errorEl.classList.remove("hidden");
         }
-      });
-    }
-  });
+      } catch {
+        if (errorEl) {
+          errorEl.textContent = "Connection error. Please try again in a moment.";
+          errorEl.classList.remove("hidden");
+        }
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = originalHtml;
+        }
+      }
+    });
+  }
+
+  document.addEventListener("astro:page-load", initNewsletterModal);
+  if (document.readyState !== "loading") {
+    initNewsletterModal();
+  }
 </script>

@@ -1,17 +1,13 @@
 ---
 import Base from "@/layouts/Base.astro";
-import ArticleHeader from "@/components/ArticleHeader.astro";
-import ResourceOverview from "@/components/ResourceOverview.astro";
+import Breadcrumbs from "@/components/Breadcrumbs.astro";
 import WorksheetPreviewGallery from "@/components/WorksheetPreviewGallery.astro";
+import PrintableEmailModal from "@/components/PrintableEmailModal.astro";
+import PrintableCountdownDownload from "@/components/PrintableCountdownDownload.astro";
 import ActivityExplanations from "@/components/ActivityExplanations.astro";
-import StepByStepInstructions from "@/components/StepByStepInstructions.astro";
-import PrintingInstructions from "@/components/PrintingInstructions.astro";
-import PrintableDownload from "@/components/PrintableDownload.astro";
 import LearningBenefits from "@/components/LearningBenefits.astro";
 import MaterialsList from "@/components/MaterialsList.astro";
 import FAQ from "@/components/FAQ.astro";
-import RelatedArticles from "@/components/RelatedArticles.astro";
-import Icon from "@/components/Icon.astro";
 import { getCategoryUrl, getCategoryName } from "@/lib/utils/categoryMap";
 import config from "@/config/config.json";
 
@@ -21,71 +17,136 @@ export interface Props {
 
 const { item } = Astro.props;
 
-// Required fields validation
 if (!item || !item.data) {
   throw new Error("PrintableLayout requires a valid article item with frontmatter data.");
 }
 
 const data = item.data;
 
-// Normalize structured data fields (supports both frontmatter and future automated JSON pipelines)
 const title = data.title;
 const slug = data.slug;
 const description = data.description || "";
+const introText = Array.isArray(data.intro)
+  ? data.intro.join(" ")
+  : data.intro || description;
+
 const category = data.category;
 const subcategory = data.subcategory || (data.subcategories && data.subcategories[0]) || "";
-
 const publishedAt = data.publishedAt || data.publicationDate || new Date("2026-11-20");
 const updatedAt = data.updatedAt || data.updatedDate;
 const author = data.author || "Wondoodle";
-
-const ageRange = data.ageRange && data.ageRange.length > 0 ? data.ageRange : ["Ages 3–6"];
+const ageRange = data.ageRange && data.ageRange.length > 0 ? data.ageRange : [];
 const duration = data.duration;
-const paperSize = data.paperSize || "US Letter (8.5 × 11 in)";
-const colorMode = data.colorMode || "Black & White (Ink-Friendly)";
-const fileFormat = data.fileFormat || "High-Resolution PDF";
 
-// PDF asset normalization
-const pdf = data.pdf || (data.pdfUrl ? {
-  file: data.pdfUrl,
-  title: title,
-  pageCount: data.pageCount || 4,
-  fileSize: data.fileSize || "PDF Document",
-} : undefined);
+// Profile-specific color tokens preserving individual article identity
+const PROFILE_THEMES = {
+  "clean-educational": {
+    accent: "#2F5D50",
+    soft: "#EAF2EF",
+    pillBg: "#EBF2F7",
+    pillText: "#2C4A70",
+    cardBorder: "#D7E3DF",
+  },
+  "playful-farm": {
+    accent: "#365C4B",
+    soft: "#FFF6DC",
+    pillBg: "#FBECE8",
+    pillText: "#9E3B2C",
+    cardBorder: "#EAE0C6",
+  },
+  default: {
+    accent: "#365C4B",
+    soft: "#E8E0D1",
+    pillBg: "#E8E0D1",
+    pillText: "#365C4B",
+    cardBorder: "#E5DCCF",
+  },
+} as const;
 
-const pageCount = pdf?.pageCount || data.pageCount || 4;
+type ProfileStyleKey = keyof typeof PROFILE_THEMES;
+const inferredProfile: ProfileStyleKey =
+  category === "preschool-worksheets"
+    ? "clean-educational"
+    : category === "animal-printables"
+      ? "playful-farm"
+      : "default";
+const profileKey: ProfileStyleKey =
+  data.profileStyle && data.profileStyle in PROFILE_THEMES
+    ? (data.profileStyle as ProfileStyleKey)
+    : inferredProfile;
+const theme = PROFILE_THEMES[profileKey];
+const themeVars = `--article-accent:${theme.accent};--article-soft:${theme.soft};--article-pill-bg:${theme.pillBg};--article-pill-text:${theme.pillText};--article-card-border:${theme.cardBorder};`;
 
-// Images normalization
+// Featured Pinterest image (falls back to pinterestPin.image or featuredImage)
 const featuredImage = data.featuredImage;
-const previewSheets = (data.previewImages && data.previewImages.length > 0)
-  ? data.previewImages
-  : (data.gallery || []);
+const heroPinImage = data.featuredPinterestImage
+  ? data.featuredPinterestImage
+  : data.pinterestPin?.image
+    ? {
+        src: data.pinterestPin.image,
+        alt: data.pinterestPin.altText || featuredImage?.alt || title,
+        width: featuredImage?.width || 1000,
+        height: featuredImage?.height || 1500,
+      }
+    : featuredImage;
 
-// Educational and Activity structures
+// Ordered worksheet gallery images
+const worksheetSheets =
+  data.worksheetImages && data.worksheetImages.length > 0
+    ? data.worksheetImages
+    : data.previewImages && data.previewImages.length > 0
+      ? data.previewImages
+      : data.gallery && data.gallery.length > 0
+        ? data.gallery
+        : [];
+
+// Description sections supplied in frontmatter (render verbatim)
+const whatsIncludedContent = data.whatsIncluded ?? data.whatIsIncluded;
+const whoIsThisForContent = data.whoIsThisFor ?? data.whoIsItFor;
+const howToUseContent = data.howToUse;
+
+const hasContent = (val: unknown): val is string | string[] =>
+  typeof val === "string"
+    ? val.trim().length > 0
+    : Array.isArray(val) && val.length > 0;
+
+function splitLead(entry: string, delimiter: string): { lead: string; rest: string } | null {
+  const idx = entry.indexOf(delimiter);
+  if (idx === -1) return null;
+  const keepDelim = delimiter === ". " ? "." : "";
+  const lead = entry.slice(0, idx) + keepDelim;
+  const rest = entry.slice(idx + delimiter.length).trim();
+  return rest ? { lead, rest } : null;
+}
+
+// Optional legacy structured sections
 const skills = data.skills || [];
-const activityTypes = (data.activityTypes && data.activityTypes.length > 0)
-  ? data.activityTypes
-  : skills;
 const materials = data.materials || [];
-const whatIsIncluded = data.whatIsIncluded;
-const howToUse = data.howToUse;
 const activities = data.activities || [];
 const sections = data.sections || [];
-const printingTips = data.printingTips || [];
+const hasBody = Boolean(item.body && item.body.trim().length > 0);
 
 // FAQ normalization
-const faqList = (data.faq && data.faq.length > 0)
-  ? data.faq
-  : (data.faqs || []);
-
+const faqList = data.faq && data.faq.length > 0 ? data.faq : data.faqs || [];
 const seo = data.seo || {};
+
+// CTA card supplied copy
+const ctaTitle = data.ctaTitle || title;
+const ctaDescription = data.ctaDescription || description;
 
 // URLs & Breadcrumbs
 const catUrl = getCategoryUrl(category);
 const catName = getCategoryName(category);
 const articleUrl = `${config.site.base_url}${catUrl}${slug}/`;
+const printUrl = `${catUrl}${slug}/print/`;
 
-const subcategorySlug = subcategory ? subcategory.toLowerCase().replace(/[^a-z0-9]/g, "-").replace(/-+/g, "-").replace(/^-|-$/g, "") : "";
+const subcategorySlug = subcategory
+  ? subcategory
+      .toLowerCase()
+      .replace(/[^a-z0-9]/g, "-")
+      .replace(/-+/g, "-")
+      .replace(/^-|-$/g, "")
+  : "";
 const subcategoryUrl = subcategorySlug ? `${catUrl}${subcategorySlug}/` : "";
 
 const breadcrumbsData = [
@@ -95,71 +156,79 @@ const breadcrumbsData = [
   { name: title, url: `${catUrl}${slug}/` },
 ];
 
-// Rich Educational Article & LearningResource JSON-LD Schema
+const formattedDate = new Date(publishedAt).toLocaleDateString("en-US", {
+  year: "numeric",
+  month: "long",
+  day: "numeric",
+});
+
+const schemaImage = (heroPinImage?.src || featuredImage?.src || "").startsWith("http")
+  ? heroPinImage?.src || featuredImage?.src
+  : `${config.site.base_url}${heroPinImage?.src || featuredImage?.src}`;
+
 const articleSchema = {
   "@context": "https://schema.org",
   "@type": ["Article", "LearningResource"],
-  "mainEntityOfPage": {
+  mainEntityOfPage: {
     "@type": "WebPage",
     "@id": articleUrl,
   },
-  "headline": title,
-  "description": description,
-  "image": featuredImage?.src?.startsWith("http")
-    ? featuredImage.src
-    : `${config.site.base_url}${featuredImage.src}`,
-  "author": {
+  headline: title,
+  description: seo?.description || description,
+  image: schemaImage,
+  author: {
     "@type": "Organization",
-    "name": author,
-    "url": `${config.site.base_url}/`,
+    name: author,
+    url: `${config.site.base_url}/`,
   },
-  "publisher": {
+  publisher: {
     "@type": "Organization",
-    "name": "Wondoodle",
-    "logo": {
+    name: "Wondoodle",
+    logo: {
       "@type": "ImageObject",
-      "url": `${config.site.base_url}/images/brand/wondoodle-logo.svg`,
+      url: `${config.site.base_url}/images/brand/wondoodle-logo.svg`,
     },
   },
-  "datePublished": new Date(publishedAt).toISOString(),
-  ...(updatedAt && { "dateModified": new Date(updatedAt).toISOString() }),
-  "articleSection": catName,
-  "learningResourceType": "Worksheet",
-  "educationalLevel": ageRange,
-  "inLanguage": "en-US",
+  datePublished: new Date(publishedAt).toISOString(),
+  ...(updatedAt && { dateModified: new Date(updatedAt).toISOString() }),
+  articleSection: catName,
+  learningResourceType: "Worksheet",
+  ...(ageRange.length > 0 && { educationalLevel: ageRange }),
+  inLanguage: "en-US",
 };
 
-// BreadcrumbList JSON-LD Schema
 const breadcrumbSchema = {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
-  "itemListElement": breadcrumbsData.map((crumb, idx) => ({
+  itemListElement: breadcrumbsData.map((crumb, idx) => ({
     "@type": "ListItem",
-    "position": idx + 1,
-    "name": crumb.name,
-    "item": `${config.site.base_url}${crumb.url}`,
+    position: idx + 1,
+    name: crumb.name,
+    item: `${config.site.base_url}${crumb.url}`,
   })),
 };
 
-// FAQPage JSON-LD Schema (only if FAQs exist)
-const faqSchema = faqList.length > 0 ? {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": faqList.map((f: { question: string; answer: string }) => ({
-    "@type": "Question",
-    "name": f.question,
-    "acceptedAnswer": {
-      "@type": "Answer",
-      "text": f.answer,
-    },
-  })),
-} : null;
+const faqSchema =
+  faqList.length > 0
+    ? {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        mainEntity: faqList.map((f: { question: string; answer: string }) => ({
+          "@type": "Question",
+          name: f.question,
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: f.answer,
+          },
+        })),
+      }
+    : null;
 ---
 
 <Base
   title={seo?.title || `${title} | Wondoodle`}
   description={seo?.description || description}
-  image={featuredImage?.src}
+  image={heroPinImage?.src || featuredImage?.src}
   canonical={seo?.canonical || articleUrl}
   noindex={seo?.noindex}
   ogType="article"
@@ -172,180 +241,340 @@ const faqSchema = faqList.length > 0 ? {
     )}
   </Fragment>
 
-  <article class="w-full bg-[#F8F2E7] pb-24">
-    <div class="container mx-auto px-4 md:px-8 max-w-4xl pt-8 md:pt-12">
-      
-      <!-- ==================== 1 & 2: BREADCRUMBS & ARTICLE HEADER ==================== -->
-      <ArticleHeader
-        title={title}
-        description={description}
-        categoryName={catName}
-        categoryUrl={catUrl}
-        subcategory={subcategory}
-        breadcrumbs={breadcrumbsData}
-        publishedAt={publishedAt}
-        updatedAt={updatedAt}
-        ageRange={ageRange}
-        duration={duration}
-        author={author}
-      />
+  <article class="w-full bg-[#F8F2E7] pb-20" style={themeVars}>
+    <div class="container mx-auto px-4 md:px-8 max-w-5xl pt-8 md:pt-12">
+      <!-- 1. Product Hero: Title, Short Intro, Featured Pinterest Image & Prominent CTA Card -->
+      <header class="mb-10">
+        <Breadcrumbs items={breadcrumbsData} />
 
-      <!-- ==================== 3: FEATURED IMAGE ==================== -->
-      {featuredImage && (
-        <figure class="my-8 rounded-[20px] overflow-hidden border border-[#E5DCCF] shadow-sm bg-white">
-          <img
-            src={featuredImage.src}
-            alt={featuredImage.alt || title}
-            width={featuredImage.width || 1200}
-            height={featuredImage.height || 800}
-            class="w-full h-auto object-cover"
-            loading="eager"
-            fetchpriority="high"
-          />
-        </figure>
-      )}
-
-      <!-- ==================== 4: JUMP-TO-DOWNLOAD BUTTON ==================== -->
-      {pdf && (
-        <div class="my-6 p-4 rounded-2xl bg-[#E8E0D1] border border-[#E5DCCF] flex flex-col sm:flex-row items-center justify-between gap-4 shadow-xs">
-          <div class="flex items-center gap-2.5 text-sm font-semibold text-[#383D36]">
-            <Icon name="file" class="w-5 h-5 text-[#365C4B] shrink-0" />
-            <span>Includes <strong>{pageCount} printable sheets</strong> in one free, ink-friendly PDF pack.</span>
-          </div>
+        <div class="flex flex-wrap items-center gap-2.5 mt-4 mb-5">
           <a
-            href="#download-printable"
-            class="shrink-0 text-xs font-bold font-mono uppercase bg-[#365C4B] text-white px-5 py-2.5 rounded-full hover:bg-[#284437] shadow-xs hover:shadow-md transition-all"
+            href={category ? catUrl : "/"}
+            class="inline-block font-mono text-xs font-bold uppercase tracking-wider px-3.5 py-1.5 rounded-full transition-colors"
+            style="background-color: var(--article-pill-bg); color: var(--article-pill-text);"
           >
-            Jump to Free Download &darr;
+            {catName}
           </a>
+
+          {ageRange.length > 0 && (
+            <span class="inline-block bg-white border border-[#E5DCCF] text-[#383D36] font-mono text-xs font-semibold px-3 py-1.5 rounded-full">
+              {ageRange.join(" • ")}
+            </span>
+          )}
+
+          {worksheetSheets.length > 0 && (
+            <span class="inline-block bg-white border border-[#E5DCCF] text-[#383D36] font-mono text-xs font-semibold px-3 py-1.5 rounded-full">
+              {worksheetSheets.length} Printable Pages
+            </span>
+          )}
+
+          {duration && (
+            <span class="inline-block bg-white border border-[#E5DCCF] text-[#383D36]/75 font-mono text-xs px-3 py-1.5 rounded-full">
+              {duration}
+            </span>
+          )}
         </div>
-      )}
 
-      <!-- ==================== 5: RESOURCE OVERVIEW ==================== -->
-      <ResourceOverview
-        ageRange={ageRange}
-        pageCount={pageCount}
-        fileFormat={fileFormat}
-        paperSize={paperSize}
-        activityTypes={activityTypes}
-        colorMode={colorMode}
-        fileSize={pdf?.fileSize}
-      />
+        <h1 class="font-display font-bold text-3xl sm:text-4xl lg:text-5xl text-[#383D36] leading-tight mb-4">
+          {title}
+        </h1>
 
-      <!-- ==================== WHAT'S INCLUDED CHECKLIST ==================== -->
-      {whatIsIncluded && whatIsIncluded.length > 0 && (
-        <div class="my-8 p-6 md:p-8 rounded-[18px] bg-white border border-[#E5DCCF] shadow-xs">
-          <h3 class="font-display font-bold text-xl md:text-2xl text-[#383D36] mb-4 flex items-center gap-2.5">
-            <Icon name="gift" class="w-6 h-6 text-[#365C4B] shrink-0" />
-            <span>What's Included in This Printable Pack</span>
-          </h3>
-          <ul class="space-y-2.5 text-sm md:text-base text-[#383D36]/80">
-            {whatIsIncluded.map((item: string) => (
-              <li class="flex items-start gap-2.5">
-                <svg class="w-5 h-5 text-[#365C4B] shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
+        <p class="text-base sm:text-lg text-[#383D36]/80 leading-relaxed max-w-3xl mb-4">
+          {introText}
+        </p>
+
+        <div class="flex flex-wrap items-center gap-2.5 text-xs text-[#383D36]/60">
+          <span class="font-semibold text-[#383D36]">By {author}</span>
+          <span>•</span>
+          <time datetime={new Date(publishedAt).toISOString()}>{formattedDate}</time>
+          {updatedAt && (
+            <>
+              <span>•</span>
+              <span class="italic">
+                Updated {new Date(updatedAt).toLocaleDateString("en-US", { month: "short", year: "numeric" })}
+              </span>
+            </>
+          )}
+        </div>
+      </header>
+
+      <!-- Visual-First Showcase: Featured Pinterest Image + Prominent CTA Card -->
+      <section class="mb-14 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        {heroPinImage && (
+          <div class="lg:col-span-5 flex justify-center">
+            <figure
+              class="w-full max-w-sm rounded-[24px] overflow-hidden border bg-white p-2.5 shadow-md"
+              style="border-color: var(--article-card-border);"
+            >
+              <img
+                src={heroPinImage.src}
+                alt={heroPinImage.alt || title}
+                width={heroPinImage.width || 1000}
+                height={heroPinImage.height || 1500}
+                class="w-full h-auto rounded-[16px] block"
+                loading="eager"
+                fetchpriority="high"
+                decoding="sync"
+              />
+            </figure>
+          </div>
+        )}
+
+        <div class={heroPinImage ? "lg:col-span-7" : "lg:col-span-12"}>
+          <div
+            class="rounded-[24px] bg-white border p-6 sm:p-8 md:p-10 shadow-sm space-y-5"
+            style="border-color: var(--article-card-border);"
+          >
+            <div
+              class="inline-flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-wider px-3.5 py-1.5 rounded-full"
+              style="background-color: var(--article-soft); color: var(--article-accent);"
+            >
+              <span>Free Printable Pack</span>
+            </div>
+
+            <h2 class="font-display font-bold text-2xl sm:text-3xl text-[#383D36] leading-snug m-0">
+              {ctaTitle}
+            </h2>
+
+            <p class="text-sm sm:text-base text-[#383D36]/80 leading-relaxed m-0">
+              {ctaDescription}
+            </p>
+
+            <div class="pt-2 flex flex-col items-start gap-3">
+              <button
+                id="open-printable-cta-btn"
+                type="button"
+                class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 text-white font-display font-bold text-lg px-8 py-4 rounded-full shadow-md hover:shadow-lg hover:opacity-95 transition-all cursor-pointer"
+                style="background-color: var(--article-accent);"
+              >
+                <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
                 </svg>
-                <span>{item}</span>
-              </li>
-            ))}
-          </ul>
+                <span>Get Your Free Printable</span>
+              </button>
+
+              <div
+                id="printable-cta-success"
+                role="status"
+                aria-live="polite"
+                class="hidden w-full rounded-2xl border px-5 py-4 text-sm sm:text-base font-semibold text-[#383D36] shadow-xs"
+                style="background-color: var(--article-soft); border-color: var(--article-card-border);"
+              >
+                <p class="m-0">
+                  You're all set! Scroll down to the download section. Your printable will be ready shortly.
+                </p>
+                <a
+                  href="#download-printable"
+                  class="inline-block mt-2 text-xs font-mono font-bold uppercase tracking-wider underline"
+                  style="color: var(--article-accent);"
+                >
+                  Go to Download Section &darr;
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <PrintableEmailModal articleTitle={title} slug={slug} />
+
+      <!-- 2. Responsive Worksheet Preview Gallery -->
+      {worksheetSheets.length > 0 && (
+        <section class="mb-14">
+          <WorksheetPreviewGallery sheets={worksheetSheets} />
+        </section>
+      )}
+
+      <!-- 3. Short Info Sections: What's Included, Who Is This Printable For?, How to Use These Worksheets -->
+      {(hasContent(whatsIncludedContent) || hasContent(whoIsThisForContent) || hasContent(howToUseContent)) && (
+        <div class="my-12 space-y-6">
+          {hasContent(whatsIncludedContent) && (
+            <section
+              class="p-6 sm:p-8 rounded-[24px] bg-white border shadow-xs"
+              style="border-color: var(--article-card-border);"
+            >
+              <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+                <div class="flex items-center gap-3">
+                  <span
+                    class="w-10 h-10 rounded-xl flex items-center justify-center shrink-0"
+                    style="background-color: var(--article-soft); color: var(--article-accent);"
+                  >
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                    </svg>
+                  </span>
+                  <h2 class="font-display font-bold text-xl sm:text-2xl text-[#383D36] m-0">
+                    What's Included
+                  </h2>
+                </div>
+                {Array.isArray(whatsIncludedContent) && (
+                  <span
+                    class="font-mono text-xs font-bold px-3 py-1 rounded-full"
+                    style="background-color: var(--article-pill-bg); color: var(--article-pill-text);"
+                  >
+                    {whatsIncludedContent.length} Activities
+                  </span>
+                )}
+              </div>
+
+              {Array.isArray(whatsIncludedContent) ? (
+                <ul class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 m-0 p-0 list-none">
+                  {whatsIncludedContent.map((entry, idx) => {
+                    const parsed = splitLead(entry, " — ");
+                    return (
+                      <li class="rounded-2xl bg-[#FDFBF7] border border-[#EDE6D8] p-4 flex items-start gap-3.5 hover:border-[#DCD3C3] transition-colors">
+                        <span
+                          class="w-8 h-8 rounded-xl font-mono text-xs font-bold flex items-center justify-center shrink-0 mt-0.5"
+                          style="background-color: var(--article-soft); color: var(--article-accent);"
+                        >
+                          {String(idx + 1).padStart(2, "0")}
+                        </span>
+                        <div class="text-sm leading-relaxed">
+                          {parsed ? (
+                            <>
+                              <strong class="font-display font-bold text-[#383D36]">{parsed.lead}</strong>
+                              <span class="text-[#383D36]/75"> — {parsed.rest}</span>
+                            </>
+                          ) : (
+                            <span class="text-[#383D36]/85">{entry}</span>
+                          )}
+                        </div>
+                      </li>
+                    );
+                  })}
+                </ul>
+              ) : (
+                <p class="text-sm sm:text-base text-[#383D36]/85 leading-relaxed m-0">
+                  {whatsIncludedContent}
+                </p>
+              )}
+            </section>
+          )}
+
+          {hasContent(whoIsThisForContent) && (
+            <section
+              class="p-6 sm:p-7 rounded-[24px] border shadow-xs flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-5"
+              style="background-color: var(--article-soft); border-color: var(--article-card-border);"
+            >
+              <div
+                class="w-12 h-12 rounded-2xl bg-white border border-[#E5DCCF] flex items-center justify-center shrink-0 shadow-xs"
+                style="color: var(--article-accent);"
+              >
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
+                </svg>
+              </div>
+              <div class="space-y-1.5">
+                <h2 class="font-display font-bold text-xl sm:text-2xl text-[#383D36] m-0">
+                  Who Is This Printable For?
+                </h2>
+                {Array.isArray(whoIsThisForContent) ? (
+                  <ul class="space-y-1 text-sm sm:text-base text-[#383D36]/85 m-0 p-0 list-none">
+                    {whoIsThisForContent.map((entry) => (
+                      <li>{entry}</li>
+                    ))}
+                  </ul>
+                ) : (
+                  <p class="text-sm sm:text-base text-[#383D36]/85 leading-relaxed m-0">
+                    {whoIsThisForContent}
+                  </p>
+                )}
+              </div>
+            </section>
+          )}
+
+          {hasContent(howToUseContent) && (
+            <section
+              class="p-6 sm:p-8 rounded-[24px] bg-white border shadow-xs"
+              style="border-color: var(--article-card-border);"
+            >
+              <div class="flex items-center gap-3 mb-6">
+                <span
+                  class="w-10 h-10 rounded-xl flex items-center justify-center shrink-0"
+                  style="background-color: var(--article-soft); color: var(--article-accent);"
+                >
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+                  </svg>
+                </span>
+                <h2 class="font-display font-bold text-xl sm:text-2xl text-[#383D36] m-0">
+                  How to Use These Worksheets
+                </h2>
+              </div>
+
+              {Array.isArray(howToUseContent) ? (
+                <ol class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 m-0 p-0 list-none">
+                  {howToUseContent.map((entry, idx) => {
+                    const parsed = splitLead(entry, ". ");
+                    return (
+                      <li class="rounded-2xl bg-[#FDFBF7] border border-[#EDE6D8] p-5 flex flex-col gap-3 hover:border-[#DCD3C3] transition-colors">
+                        <span
+                          class="w-7 h-7 rounded-full text-xs font-mono font-bold text-white flex items-center justify-center shrink-0"
+                          style="background-color: var(--article-accent);"
+                        >
+                          {idx + 1}
+                        </span>
+                        <div class="text-sm leading-relaxed">
+                          {parsed ? (
+                            <>
+                              <strong class="block font-display font-bold text-[#383D36] mb-1">
+                                {parsed.lead}
+                              </strong>
+                              <span class="block text-[#383D36]/75 leading-relaxed">
+                                {parsed.rest}
+                              </span>
+                            </>
+                          ) : (
+                            <span class="text-[#383D36]/85">{entry}</span>
+                          )}
+                        </div>
+                      </li>
+                    );
+                  })}
+                </ol>
+              ) : (
+                <p class="text-sm sm:text-base text-[#383D36]/85 leading-relaxed m-0">
+                  {howToUseContent}
+                </p>
+              )}
+            </section>
+          )}
         </div>
       )}
 
-      <!-- ==================== 6: PRINTABLE PREVIEW GALLERY WITH LIGHTBOX ==================== -->
-      {previewSheets && previewSheets.length > 0 && (
-        <WorksheetPreviewGallery
-          sheets={previewSheets}
-          pdfDownloadUrl={pdf?.file}
-        />
-      )}
+      <!-- Optional Structured Content (only rendered when supplied) -->
+      {activities.length > 0 && <ActivityExplanations activities={activities} />}
 
-      <!-- ==================== 7: ACTIVITY EXPLANATIONS ==================== -->
-      {activities && activities.length > 0 && (
-        <ActivityExplanations activities={activities} />
-      )}
-
-      <!-- Structured Editorial Sections (if provided in JSON packages) -->
-      {sections && sections.length > 0 && (
-        <div class="my-10 space-y-8">
+      {sections.length > 0 && (
+        <div class="my-10 space-y-6">
           {sections.map((section: { title: string; content: string }) => (
             <div class="bg-white p-6 md:p-8 rounded-[18px] border border-[#E5DCCF] shadow-xs">
-              <h2 class="font-display font-bold text-2xl text-[#383D36] mb-4">{section.title}</h2>
-              <div class="prose prose-lg text-[#383D36]/85 leading-relaxed" set:html={section.content} />
+              <h2 class="font-display font-bold text-2xl text-[#383D36] mb-3 mt-0">{section.title}</h2>
+              <div class="prose text-[#383D36]/85 leading-relaxed" set:html={section.content} />
             </div>
           ))}
         </div>
       )}
 
-      <!-- Editorial Body Copy (Slot for MDX or rich Markdown) -->
-      <div class="prose prose-lg max-w-none my-10 prose-headings:font-display prose-headings:font-bold prose-headings:text-[#383D36] prose-p:text-[#383D36] prose-p:leading-relaxed prose-a:text-[#365C4B] hover:prose-a:underline">
-        <slot />
-      </div>
-
-      <!-- Developmental Learning Benefits -->
-      {skills && skills.length > 0 && (
-        <LearningBenefits skills={skills} />
-      )}
-
-      <!-- Materials Needed -->
-      {materials && materials.length > 0 && (
-        <MaterialsList materials={materials} />
-      )}
-
-      <!-- ==================== 8: HOW TO USE ==================== -->
-      <StepByStepInstructions steps={howToUse} />
-
-      <!-- ==================== 9: PRINTING INSTRUCTIONS ==================== -->
-      <PrintingInstructions
-        paperSize={paperSize}
-        customTips={printingTips}
-      />
-
-      <!-- ==================== 10: DOWNLOAD SECTION ==================== -->
-      {pdf && (
-        <PrintableDownload
-          pdf={pdf}
-          title={title}
-          coverImage={featuredImage?.src}
-          ageRange={ageRange}
-          paperSize={paperSize}
-        />
-      )}
-
-      <!-- Terms of Use & Fair License Notice -->
-      <div class="my-8 p-6 rounded-xl bg-white border border-[#E5DCCF] text-xs text-[#383D36]/75 leading-relaxed">
-        <strong class="text-[#383D36] block text-sm font-display mb-1">Printable Usage Policy:</strong>
-        All educational worksheets on Wondoodle are provided free for personal home learning and non-commercial classroom use. You are welcome to print copies for your children or students. Re-selling, digital redistribution, or hosting these PDF files on other websites or cloud storage is strictly prohibited. For more details, see our <a href="/terms-of-use/" class="text-[#365C4B] underline font-semibold">Terms of Use</a>.
-      </div>
-
-      <!-- ==================== 12: FAQS ==================== -->
-      {faqList && faqList.length > 0 && (
-        <FAQ faqs={faqList} />
-      )}
-
-      <!-- ==================== 11: RELATED PRINTABLES ==================== -->
-      <RelatedArticles
-        currentSlug={slug}
-        category={category}
-        limit={2}
-      />
-
-      <!-- Cross-Category Exploration CTA Banner -->
-      <div class="my-12 p-8 rounded-[20px] bg-[#E8E0D1] text-center border border-[#E5DCCF]">
-        <h3 class="font-display font-bold text-2xl text-[#383D36] mb-2">
-          Looking for More Learning Printables?
-        </h3>
-        <p class="text-sm text-[#383D36]/75 max-w-md mx-auto mb-6">
-          Explore our complete library of farm animal activities, scissor cutting practice, and dinosaur worksheets.
-        </p>
-        <div class="flex flex-wrap items-center justify-center gap-3">
-          <a href="/animal-printables/" class="btn btn-secondary text-sm">Animal Printables</a>
-          <a href="/fine-motor-activities/" class="btn btn-primary text-sm">Fine Motor Activities</a>
-          <a href="/alphabet-and-numbers/" class="btn btn-outline text-sm">Alphabet &amp; Numbers</a>
-          <a href="/preschool-worksheets/" class="btn btn-primary text-sm">Preschool Worksheets</a>
+      {hasBody && (
+        <div class="prose prose-lg max-w-none my-10 prose-headings:font-display prose-headings:font-bold prose-headings:text-[#383D36] prose-p:text-[#383D36] prose-p:leading-relaxed prose-a:text-[#365C4B] hover:prose-a:underline">
+          <slot />
         </div>
-      </div>
+      )}
 
+      {skills.length > 0 && <LearningBenefits skills={skills} />}
+      {materials.length > 0 && <MaterialsList materials={materials} />}
+
+      <!-- 4. Email-Gated Download Section & 30-Second Viewport Countdown -->
+      <PrintableCountdownDownload
+        printUrl={printUrl}
+        title={title}
+        slug={slug}
+        sheetCount={worksheetSheets.length}
+      />
+
+      <!-- 5. Compact FAQ Section at Bottom -->
+      {faqList.length > 0 && <FAQ faqs={faqList} />}
     </div>
   </article>
 </Base>

@@ -1,10 +1,10 @@
 ---
-import Icon from "@/components/Icon.astro";
-
 export interface PreviewSheet {
   src: string;
   alt: string;
   caption?: string;
+  width?: number;
+  height?: number;
 }
 
 export interface Props {
@@ -15,75 +15,53 @@ export interface Props {
 const { sheets, pdfDownloadUrl } = Astro.props;
 ---
 
-<section id="worksheet-gallery" class="my-12">
-  <div class="flex flex-col sm:flex-row sm:items-center justify-between border-b border-[#E5DCCF] pb-4 mb-8 gap-2">
-    <div>
-      <h2 class="font-display font-bold text-2xl md:text-3xl text-[#383D36] m-0">
-        Worksheet Preview Gallery ({sheets.length} Sheets Included)
-      </h2>
-      <p class="text-sm text-[#383D36]/75 mt-1 m-0">
-        Click any sheet to zoom and preview the high-resolution vector outlines before printing.
-      </p>
-    </div>
-    <span class="inline-flex items-center gap-1.5 text-xs font-mono font-bold bg-[#EAE3D2] text-[#365C4B] px-3.5 py-1.5 rounded-full shrink-0">
-      <Icon name="printer" class="w-3.5 h-3.5 text-[#365C4B]" />
-      <span>US Letter Ready</span>
-    </span>
-  </div>
-
+<section id="worksheet-gallery" class="my-10">
   <!-- Gallery Grid -->
-  <div class="grid grid-cols-1 sm:grid-cols-2 gap-8">
+  <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 md:gap-8">
     {sheets.map((sheet, index) => (
       <figure class="bg-white rounded-[20px] border border-[#E5DCCF] overflow-hidden shadow-xs hover:shadow-md transition-shadow flex flex-col group">
-        <div 
-          class="relative aspect-[612/792] bg-[#F8F2E7] p-4 border-b border-[#E5DCCF] overflow-hidden cursor-zoom-in gallery-trigger"
+        <div
+          class="relative aspect-[8.5/11] bg-[#FFFDF8] p-3 sm:p-4 overflow-hidden cursor-zoom-in gallery-trigger"
           data-index={index}
           data-src={sheet.src}
-          data-alt={sheet.alt || `Worksheet Sheet #${index + 1}`}
-          data-caption={sheet.caption || sheet.alt}
+          data-alt={sheet.alt || `Worksheet ${index + 1}`}
+          data-caption={sheet.caption || ""}
           role="button"
           tabindex="0"
-          aria-label={`Zoom Sheet #${index + 1}`}
+          aria-label={sheet.alt ? `Preview: ${sheet.alt}` : `Preview worksheet ${index + 1}`}
         >
           <img
             src={sheet.src}
-            alt={sheet.alt || `Worksheet sheet #${index + 1}`}
-            class="w-full h-full object-contain group-hover:scale-102 transition-transform duration-300"
-            loading="lazy"
+            alt={sheet.alt}
+            width={sheet.width || 816}
+            height={sheet.height || 1056}
+            class="w-full h-full object-contain group-hover:scale-[1.02] transition-transform duration-300"
+            loading={index < 2 ? "eager" : "lazy"}
+            decoding="async"
           />
 
-          <span class="absolute top-4 left-4 bg-[#365C4B] text-white font-mono text-[11px] font-bold px-3 py-1 rounded-full shadow-sm">
-            Sheet #{index + 1}
+          <span
+            class="absolute top-3 left-3 text-white font-mono text-[11px] font-bold px-2.5 py-1 rounded-full shadow-xs"
+            style="background-color: var(--article-accent, #365C4B);"
+          >
+            {index + 1} / {sheets.length}
           </span>
 
-          <span class="absolute bottom-4 right-4 bg-white/90 backdrop-blur-xs text-[#383D36] text-xs font-bold font-mono px-3 py-1.5 rounded-full shadow-xs opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity flex items-center gap-1.5">
+          <span class="absolute bottom-3 right-3 bg-white/95 text-[#383D36] text-xs font-bold font-mono px-3 py-1.5 rounded-full shadow-xs opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity flex items-center gap-1.5 border border-[#E5DCCF]">
             <svg class="w-3.5 h-3.5 text-[#365C4B]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7" />
             </svg>
-            <span>Click to Zoom</span>
+            <span>Zoom</span>
           </span>
         </div>
 
-        <figcaption class="p-5 flex flex-col flex-grow bg-white">
-          <p class="text-sm font-semibold text-[#383D36] leading-snug mb-3">
-            {sheet.caption || sheet.alt}
-          </p>
-          {pdfDownloadUrl && (
-            <div class="mt-auto pt-3 border-t border-[#E5DCCF] flex items-center justify-between text-xs">
-              <a
-                href={pdfDownloadUrl}
-                download
-                class="font-bold text-[#365C4B] hover:text-[#284437] hover:underline inline-flex items-center gap-1"
-              >
-                <span>Download full PDF pack</span>
-                <svg class="w-3.5 h-3.5 text-[#365C4B]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
-                </svg>
-              </a>
-              <span class="text-[#383D36]/60 font-mono text-[11px]">300 DPI Vector</span>
-            </div>
-          )}
-        </figcaption>
+        {sheet.caption && (
+          <figcaption class="px-4 py-3.5 border-t border-[#E5DCCF] bg-white">
+            <p class="text-sm font-medium text-[#383D36] leading-snug m-0">
+              {sheet.caption}
+            </p>
+          </figcaption>
+        )}
       </figure>
     ))}
   </div>
@@ -171,7 +149,8 @@ const { sheets, pdfDownloadUrl } = Astro.props;
 <script is:inline>
   document.addEventListener("astro:page-load", () => {
     const dialog = document.getElementById("worksheet-lightbox-dialog");
-    if (!dialog) return;
+    if (!dialog || dialog.dataset.lightboxBound === "true") return;
+    dialog.dataset.lightboxBound = "true";
 
     const modalImg = document.getElementById("lightbox-modal-img");
     const modalCaption = document.getElementById("lightbox-modal-caption");

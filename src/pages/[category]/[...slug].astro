@@ -1,10 +1,12 @@
 ---
 import PrintableLayout from "@/layouts/PrintableLayout.astro";
+import PrintSheetsLayout from "@/layouts/PrintSheetsLayout.astro";
 import SubcategoryLayout from "@/layouts/SubcategoryLayout.astro";
 import { getCollection, render } from "astro:content";
-import { getCategorySlug } from "@/lib/utils/categoryMap";
+import { getCategorySlug, getCategoryUrl } from "@/lib/utils/categoryMap";
 import { isPrintablePublished } from "@/lib/utils/contentFilters";
 import { getAllCategories, getArticlesForCategory } from "@/config/categories";
+import config from "@/config/config.json";
 
 export async function getStaticPaths() {
   function normalizeSlug(str: string): string {
@@ -15,7 +17,9 @@ export async function getStaticPaths() {
       .replace(/^-|-$/g, "");
   }
 
-  const printables = await getCollection("printables", ({ data }) => isPrintablePublished(data));
+  const printables = await getCollection("printables", ({ data }) =>
+    import.meta.env.DEV || isPrintablePublished(data),
+  );
   const categories = getAllCategories();
 
   // 1. Article paths (e.g. /animal-printables/farm-animal-matching-worksheets/)
@@ -28,6 +32,21 @@ export async function getStaticPaths() {
       },
       props: { 
         pageType: "article" as const,
+        item,
+      },
+    };
+  });
+
+  // 1b. Print-friendly worksheet paths (e.g. /animal-printables/farm-animal-matching-worksheets/print/)
+  const printPaths = printables.map((item) => {
+    const categorySlug = getCategorySlug(item.data.category);
+    return {
+      params: {
+        category: categorySlug,
+        slug: `${item.data.slug}/print`,
+      },
+      props: {
+        pageType: "print" as const,
         item,
       },
     };
@@ -66,7 +85,7 @@ export async function getStaticPaths() {
     }
   }
 
-  return [...articlePaths, ...subcategoryPaths];
+  return [...articlePaths, ...printPaths, ...subcategoryPaths];
 }
 
 const { 
@@ -87,12 +106,36 @@ if (pageType === "article" && item) {
     Content = rendered.Content;
   }
 }
+
+const printSheets =
+  pageType === "print" && item
+    ? (item.data.worksheetImages && item.data.worksheetImages.length > 0
+        ? item.data.worksheetImages
+        : item.data.previewImages && item.data.previewImages.length > 0
+          ? item.data.previewImages
+          : item.data.gallery && item.data.gallery.length > 0
+            ? item.data.gallery
+            : item.data.featuredImage
+              ? [item.data.featuredImage]
+              : [])
+    : [];
+
+const printCanonicalUrl =
+  pageType === "print" && item
+    ? `${config.site.base_url}${getCategoryUrl(item.data.category)}${item.data.slug}/`
+    : "";
 ---
 
 {pageType === "article" && item ? (
   <PrintableLayout item={item}>
     {Content && <Content />}
   </PrintableLayout>
+) : pageType === "print" && item ? (
+  <PrintSheetsLayout
+    title={item.data.title}
+    canonicalUrl={printCanonicalUrl}
+    sheets={printSheets}
+  />
 ) : pageType === "subcategory" && category && subcategory ? (
   <SubcategoryLayout
     category={category}
