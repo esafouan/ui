@@ -68,15 +68,15 @@ export function bindInlineNewsletterForms(): void {
       if (statusEl) {
         statusEl.textContent = "";
         statusEl.classList.add("hidden");
-        statusEl.classList.remove("text-[#365C4B]", "text-red-700");
+        statusEl.classList.remove("text-[#0D9488]", "text-red-700");
       }
 
       try {
         const result = await submitNewsletterForm(form);
         if (statusEl) {
           statusEl.textContent = result.message;
-          statusEl.classList.remove("hidden", "text-[#365C4B]", "text-red-700");
-          statusEl.classList.add(result.ok ? "text-[#365C4B]" : "text-red-700");
+          statusEl.classList.remove("hidden", "text-[#0D9488]", "text-red-700");
+          statusEl.classList.add(result.ok ? "text-[#0D9488]" : "text-red-700");
         }
         if (result.ok) {
           form.reset();
@@ -84,7 +84,7 @@ export function bindInlineNewsletterForms(): void {
       } catch {
         if (statusEl) {
           statusEl.textContent = "Connection error. Please try again in a moment.";
-          statusEl.classList.remove("hidden", "text-[#365C4B]");
+          statusEl.classList.remove("hidden", "text-[#0D9488]");
           statusEl.classList.add("text-red-700");
         }
       } finally {

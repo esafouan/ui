@@ -57,16 +57,16 @@ const items = [
 ---
 
 {items.length > 0 && (
-  <section class="my-8 p-6 md:p-8 rounded-[20px] bg-white border border-[#E5DCCF] shadow-xs">
-    <div class="flex items-center gap-2.5 mb-6 pb-3 border-b border-[#E5DCCF]">
-      <div class="w-8 h-8 rounded-lg bg-[#EAE3D2] flex items-center justify-center text-[#365C4B]">
-        <Icon name="file" class="w-4 h-4 text-[#365C4B]" />
+  <section class="my-8 p-6 md:p-8 rounded-[20px] bg-white border border-[#E2E8F0] shadow-xs">
+    <div class="flex items-center gap-2.5 mb-6 pb-3 border-b border-[#E2E8F0]">
+      <div class="w-8 h-8 rounded-lg bg-[#F1F5F9] flex items-center justify-center text-[#0D9488]">
+        <Icon name="file" class="w-4 h-4 text-[#0D9488]" />
       </div>
       <div>
-        <h2 class="font-display font-bold text-xl text-[#383D36] m-0">
+        <h2 class="font-display font-bold text-xl text-[#1E293B] m-0">
           Printable Resource Overview
         </h2>
-        <p class="text-xs text-[#383D36]/80 mt-0.5 m-0">
+        <p class="text-xs text-[#1E293B]/80 mt-0.5 m-0">
           Key specifications and educational format details for this activity set.
         </p>
       </div>
@@ -74,15 +74,15 @@ const items = [
 
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
       {items.map((item) => (
-        <div class="p-4 rounded-xl bg-[#F8F2E7] border border-[#E5DCCF] flex items-start gap-3.5">
-          <div class="w-9 h-9 rounded-lg bg-white border border-[#E5DCCF] flex items-center justify-center text-[#365C4B] shrink-0 mt-0.5">
-            <Icon name={item.icon} class="w-4 h-4 text-[#365C4B]" />
+        <div class="p-4 rounded-xl bg-[#FAFBFD] border border-[#E2E8F0] flex items-start gap-3.5">
+          <div class="w-9 h-9 rounded-lg bg-white border border-[#E2E8F0] flex items-center justify-center text-[#0D9488] shrink-0 mt-0.5">
+            <Icon name={item.icon} class="w-4 h-4 text-[#0D9488]" />
           </div>
           <div class="min-w-0">
-            <span class="block text-[11px] font-mono font-bold uppercase tracking-wider text-[#383D36]/70 mb-0.5">
+            <span class="block text-[11px] font-mono font-bold uppercase tracking-wider text-[#1E293B]/70 mb-0.5">
               {item.label}
             </span>
-            <span class="block text-sm font-bold text-[#383D36] leading-snug">
+            <span class="block text-sm font-bold text-[#1E293B] leading-snug">
               {item.value}
             </span>
           </div>

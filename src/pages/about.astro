@@ -34,33 +34,40 @@ const aboutSchema = {
     <script is:inline type="application/ld+json" set:html={JSON.stringify(aboutSchema)} />
   </Fragment>
 
-  <div class="w-full bg-[#F8F2E7] pb-24">
+  <div class="w-full bg-[#FAFBFD] pb-24">
     <!-- Header Hero -->
-    <section class="bg-[#EAE3D2] border-b border-[#E5DCCF] pt-8 pb-12 md:py-16">
+    <section class="bg-[#F1F5F9] border-b border-[#E2E8F0] pt-8 pb-12 md:py-16">
       <div class="container mx-auto px-4 md:px-8 max-w-5xl">
         <div class="flex justify-center mb-2">
           <Breadcrumbs items={breadcrumbs} />
         </div>
         <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center mt-4">
           <div class="md:col-span-7 text-center md:text-left">
-            <span class="inline-block bg-white text-[#365C4B] font-mono text-xs font-bold uppercase tracking-wider px-3.5 py-1.5 rounded-full mb-3 shadow-xs">
+            <span class="inline-block bg-white text-[#0D9488] font-mono text-xs font-bold uppercase tracking-wider px-3.5 py-1.5 rounded-full mb-3 shadow-xs">
               About Wondoodle
             </span>
-            <h1 class="font-display font-bold text-3xl sm:text-4xl lg:text-5xl text-[#383D36] mb-4">
+            <h1 class="font-display font-bold text-3xl sm:text-4xl lg:text-5xl text-[#1E293B] mb-4">
               Little Printables. Big Imaginations.
             </h1>
-            <p class="text-base sm:text-lg text-[#383D36]/80 leading-relaxed">
+            <p class="text-base sm:text-lg text-[#1E293B]/80 leading-relaxed">
               A creative educational destination providing free, screen-free printable worksheets, preschool activities, and learning resources designed to nurture curiosity at home and in the classroom.
             </p>
           </div>
           <div class="md:col-span-5 flex justify-center">
-            <img
-              src="/images/illustrations/about-illustration.svg"
-              alt="Creative craft and learning tools at Wondoodle"
-              class="w-full max-w-[280px] sm:max-w-[320px] h-auto drop-shadow-sm"
-              width="320"
-              height="280"
-            />
+            <div class="grid grid-cols-2 gap-3 p-3.5 rounded-[26px] bg-white border border-[#E2E8F0] shadow-md max-w-[320px] w-full">
+              <div class="rounded-xl overflow-hidden bg-[#EFF6FF] p-1.5 border border-[#BFDBFE]">
+                <img src="/images/content/number-tracing-worksheets/previews/page-1.png" alt="Number tracing worksheet" class="w-full aspect-[8.5/11] object-contain bg-white rounded-lg" loading="eager" />
+              </div>
+              <div class="rounded-xl overflow-hidden bg-[#ECFDF5] p-1.5 border border-[#A7F3D0]">
+                <img src="/images/content/farm-animal-matching-worksheets/previews/page-1.png" alt="Farm animal matching sheet" class="w-full aspect-[8.5/11] object-contain bg-white rounded-lg" loading="eager" />
+              </div>
+              <div class="rounded-xl overflow-hidden bg-[#F5F3FF] p-1.5 border border-[#DDD6FE]">
+                <img src="/images/content/farm-animal-coloring-pages/previews/page-1.png" alt="Cow coloring page" class="w-full aspect-[8.5/11] object-contain bg-white rounded-lg" loading="eager" />
+              </div>
+              <div class="rounded-xl overflow-hidden bg-[#FEFCE8] p-1.5 border border-[#FDE68A]">
+                <img src="/images/content/shape-recognition-preschool/previews/page-1.png" alt="Shape recognition sheet" class="w-full aspect-[8.5/11] object-contain bg-white rounded-lg" loading="eager" />
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -71,47 +78,47 @@ const aboutSchema = {
       
       <!-- Section 1: What Wondoodle Provides -->
       <section class="space-y-4">
-        <h2 class="font-display font-bold text-2xl sm:text-3xl text-[#383D36]">
+        <h2 class="font-display font-bold text-2xl sm:text-3xl text-[#1E293B]">
           What We Provide
         </h2>
-        <p class="text-base text-[#383D36]/85 leading-relaxed">
+        <p class="text-base text-[#1E293B]/85 leading-relaxed">
           Wondoodle is an independent educational publishing resource dedicated to creating high-quality, instant printable activities for young children. We design thoughtful worksheets covering early scissor cutting practice, visual shadow matching, early counting, handwriting tracing, and thematic animal explorations.
         </p>
-        <p class="text-base text-[#383D36]/85 leading-relaxed">
+        <p class="text-base text-[#1E293B]/85 leading-relaxed">
           All of our printable packs are formatted specifically for standard <strong>US Letter (8.5 × 11 in)</strong> paper with crisp black-and-white outlines. We prioritize clean layouts that save printer ink while remaining visually delightful, accessible, and engaging for little hands.
         </p>
       </section>
 
       <!-- Section 2: Who We Serve -->
-      <section class="p-8 rounded-[20px] bg-[#EAE3D2] border border-[#E5DCCF] space-y-4">
-        <h2 class="font-display font-bold text-2xl text-[#383D36]">
+      <section class="p-8 rounded-[20px] bg-[#F1F5F9] border border-[#E2E8F0] space-y-4">
+        <h2 class="font-display font-bold text-2xl text-[#1E293B]">
           Who We Serve
         </h2>
-        <p class="text-sm sm:text-base text-[#383D36]/80 leading-relaxed">
+        <p class="text-sm sm:text-base text-[#1E293B]/80 leading-relaxed">
           Our printables are tailored to meet the developmental needs of children ages 2 through 6 in the United States and worldwide. We proudly support:
         </p>
-        <ul class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm font-medium text-[#383D36]">
-          <li class="flex items-center gap-3 bg-white p-3.5 rounded-xl border border-[#E5DCCF] shadow-xs">
-            <span class="w-9 h-9 rounded-lg bg-[#EAE3D2] flex items-center justify-center text-[#365C4B] shrink-0">
-              <Icon name="family" class="w-5 h-5 text-[#365C4B]" />
+        <ul class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm font-medium text-[#1E293B]">
+          <li class="flex items-center gap-3 bg-white p-3.5 rounded-xl border border-[#E2E8F0] shadow-xs">
+            <span class="w-9 h-9 rounded-lg bg-[#F1F5F9] flex items-center justify-center text-[#0D9488] shrink-0">
+              <Icon name="family" class="w-5 h-5 text-[#0D9488]" />
             </span>
             <span>Parents of toddlers &amp; preschoolers</span>
           </li>
-          <li class="flex items-center gap-3 bg-white p-3.5 rounded-xl border border-[#E5DCCF] shadow-xs">
-            <span class="w-9 h-9 rounded-lg bg-[#EAE3D2] flex items-center justify-center text-[#365C4B] shrink-0">
-              <Icon name="school" class="w-5 h-5 text-[#365C4B]" />
+          <li class="flex items-center gap-3 bg-white p-3.5 rounded-xl border border-[#E2E8F0] shadow-xs">
+            <span class="w-9 h-9 rounded-lg bg-[#F1F5F9] flex items-center justify-center text-[#0D9488] shrink-0">
+              <Icon name="school" class="w-5 h-5 text-[#0D9488]" />
             </span>
             <span>Preschool &amp; Daycare Educators</span>
           </li>
-          <li class="flex items-center gap-3 bg-white p-3.5 rounded-xl border border-[#E5DCCF] shadow-xs">
-            <span class="w-9 h-9 rounded-lg bg-[#EAE3D2] flex items-center justify-center text-[#365C4B] shrink-0">
-              <Icon name="backpack" class="w-5 h-5 text-[#365C4B]" />
+          <li class="flex items-center gap-3 bg-white p-3.5 rounded-xl border border-[#E2E8F0] shadow-xs">
+            <span class="w-9 h-9 rounded-lg bg-[#F1F5F9] flex items-center justify-center text-[#0D9488] shrink-0">
+              <Icon name="backpack" class="w-5 h-5 text-[#0D9488]" />
             </span>
             <span>Kindergarten Teachers</span>
           </li>
-          <li class="flex items-center gap-3 bg-white p-3.5 rounded-xl border border-[#E5DCCF] shadow-xs">
-            <span class="w-9 h-9 rounded-lg bg-[#EAE3D2] flex items-center justify-center text-[#365C4B] shrink-0">
-              <Icon name="home" class="w-5 h-5 text-[#365C4B]" />
+          <li class="flex items-center gap-3 bg-white p-3.5 rounded-xl border border-[#E2E8F0] shadow-xs">
+            <span class="w-9 h-9 rounded-lg bg-[#F1F5F9] flex items-center justify-center text-[#0D9488] shrink-0">
+              <Icon name="home" class="w-5 h-5 text-[#0D9488]" />
             </span>
             <span>Homeschooling Families &amp; Co-ops</span>
           </li>
@@ -120,23 +127,23 @@ const aboutSchema = {
 
       <!-- Section 3: Educational Purpose -->
       <section class="space-y-4">
-        <h2 class="font-display font-bold text-2xl sm:text-3xl text-[#383D36]">
+        <h2 class="font-display font-bold text-2xl sm:text-3xl text-[#1E293B]">
           Our Educational &amp; Creative Purpose
         </h2>
-        <p class="text-base text-[#383D36]/85 leading-relaxed">
+        <p class="text-base text-[#1E293B]/85 leading-relaxed">
           In an era where screens dominate children's attention, tactile physical activities remain critical for cognitive and motor development. Holding child-safe scissors, tracking a dotted path with a crayon, and manipulating paper build essential neural pathways that digital swiping simply cannot replicate.
         </p>
-        <p class="text-base text-[#383D36]/85 leading-relaxed">
+        <p class="text-base text-[#1E293B]/85 leading-relaxed">
           Our design philosophy balances focused learning goals with joyful exploration. Worksheets feature cheerful characters, forgiving line widths, and positive reinforcement to help children build confidence at their own individual pace.
         </p>
       </section>
 
       <!-- Section 4: How to Use Wondoodle Resources -->
-      <section class="p-8 rounded-[20px] bg-white border border-[#E5DCCF] shadow-xs space-y-4">
-        <h2 class="font-display font-bold text-2xl text-[#383D36]">
+      <section class="p-8 rounded-[20px] bg-white border border-[#E2E8F0] shadow-xs space-y-4">
+        <h2 class="font-display font-bold text-2xl text-[#1E293B]">
           How Parents and Educators Use Our Resources
         </h2>
-        <div class="space-y-3 text-sm text-[#383D36]/80 leading-relaxed">
+        <div class="space-y-3 text-sm text-[#1E293B]/80 leading-relaxed">
           <p>
             <strong>In the Home:</strong> Perfect for morning baskets, rainy afternoon quiet time, fine motor practice, or fun weekend crafts. Simply download, print on demand, and provide crayons or child scissors.
           </p>
@@ -150,15 +157,15 @@ const aboutSchema = {
       </section>
 
       <!-- Section 5: Usage Rights & Trust -->
-      <section class="border-t border-[#E5DCCF] pt-8 space-y-3 text-sm text-[#383D36]/80">
-        <h3 class="font-display font-bold text-xl text-[#383D36]">
+      <section class="border-t border-[#E2E8F0] pt-8 space-y-3 text-sm text-[#1E293B]/80">
+        <h3 class="font-display font-bold text-xl text-[#1E293B]">
           Our Commitment to Trust
         </h3>
         <p>
           Wondoodle never locks free printables behind forced account creation, hidden subscription walls, or misleading download gates. Every downloadable PDF advertised on this website is 100% free for personal home and single-classroom educational use.
         </p>
         <p>
-          Have questions or printable suggestions? We would love to hear from you at <a href="/contact/" class="text-[#365C4B] font-semibold underline hover:text-[#A9B98B]">our contact page</a>.
+          Have questions or printable suggestions? We would love to hear from you at <a href="/contact/" class="text-[#0D9488] font-semibold underline hover:text-[#5EEAD4]">our contact page</a>.
         </p>
       </section>
 

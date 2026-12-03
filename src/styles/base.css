@@ -5,20 +5,20 @@
 
 :root {
   /* ------------------------------------------------------------------------
-     1. Brand Color Tokens
+     1. Brand Color Tokens (Clean White & Playful Pastel)
      ------------------------------------------------------------------------ */
-  --color-cream: #F8F2E7;
-  --color-beige: #E8E0D1;
-  --color-dark-green: #365C4B;
-  --color-dark-green-hover: #284437;
-  --color-sage: #A9B98B;
-  --color-sage-dark: #8A9C6C;
-  --color-yellow: #F2D28B;
-  --color-yellow-dark: #E2BF6F;
-  --color-coral: #E9A69B;
-  --color-coral-dark: #D48E83;
-  --color-dark: #383D36;
-  --color-dark-subtle: #5D635A;
+  --color-cream: #FAFBFD;
+  --color-beige: #F1F5F9;
+  --color-dark-green: #0D9488;
+  --color-dark-green-hover: #0F766E;
+  --color-sage: #5EEAD4;
+  --color-sage-dark: #2DD4BF;
+  --color-yellow: #FDE68A;
+  --color-yellow-dark: #FBBF24;
+  --color-coral: #FB7185;
+  --color-coral-dark: #F43F5E;
+  --color-dark: #1E293B;
+  --color-dark-subtle: #475569;
   --color-white: #FFFFFF;
 
   /* ------------------------------------------------------------------------
@@ -27,8 +27,8 @@
   --color-body: var(--color-cream);
   --color-surface: var(--color-white);
   --color-surface-alt: var(--color-beige);
-  --color-border: #E5DCCF;
-  --color-border-hover: var(--color-sage);
+  --color-border: #E2E8F0;
+  --color-border-hover: #5EEAD4;
   --color-primary: var(--color-dark-green);
   --color-primary-hover: var(--color-dark-green-hover);
   --color-secondary: var(--color-sage);
@@ -40,10 +40,10 @@
   /* ------------------------------------------------------------------------
      3. Typography Tokens
      ------------------------------------------------------------------------ */
-  --font-heading: 'Nunito', system-ui, -apple-system, sans-serif;
-  --font-display: 'Nunito', system-ui, -apple-system, sans-serif;
-  --font-body: 'Inter', system-ui, -apple-system, sans-serif;
-  --font-primary: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-heading: 'Fredoka', 'Nunito', system-ui, -apple-system, sans-serif;
+  --font-display: 'Fredoka', 'Nunito', system-ui, -apple-system, sans-serif;
+  --font-body: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
+  --font-primary: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
 
   /* ------------------------------------------------------------------------
      4. Layout & Spacing Tokens

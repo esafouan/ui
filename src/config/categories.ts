@@ -48,13 +48,13 @@ export const CATEGORIES: Record<string, CategoryConfig> = {
     shortDescription: "Delightful farm, dinosaur & creature activities for early learners.",
     description: "Explore free printable animal worksheets and activities for young children. From farm animals and prehistoric dinosaurs to gentle ocean creatures, our ink-friendly printables help toddlers, preschoolers, and kindergarteners develop early vocabulary, visual discrimination, and hand-eye coordination.",
     tagline: "Explore horses, cows, dinosaurs & wildlife through hands-on learning.",
-    featuredImage: "/images/illustrations/categories/animal-printables.svg",
-    illustration: "/images/illustrations/categories/animal-printables.svg",
+    featuredImage: "/images/ui/cat-animals.svg",
+    illustration: "/images/ui/cat-animals.svg",
     seoTitle: "Free Animal Printables & Worksheets for Kids | Wondoodle",
     metaDescription: "Download free animal printables for preschool, kindergarten, and homeschool. Includes farm animal matching, dinosaur counting, ocean life, and coloring pages.",
     icon: "farm",
-    accentColor: "#F8F2E7",
-    borderColor: "#A9B98B",
+    accentColor: "#ECFDF5",
+    borderColor: "#A7F3D0",
     subcategories: [
       {
         name: "Farm Animal Worksheets",
@@ -153,13 +153,13 @@ export const CATEGORIES: Record<string, CategoryConfig> = {
     shortDescription: "Scissor skills, cutting strips & pre-writing coordination sheets.",
     description: "Build scissor confidence, finger dexterity, and pencil grip with developmentally sequenced fine motor worksheets. Our clean cutting strips, wavy paths, zigzag trails, and cut-and-paste crafts follow pediatric occupational therapy best practices to help young children gain independent hand control.",
     tagline: "Scissor confidence, steady lines & hands-on coordination.",
-    featuredImage: "/images/illustrations/categories/fine-motor-activities.svg",
-    illustration: "/images/illustrations/categories/fine-motor-activities.svg",
+    featuredImage: "/images/ui/cat-fine-motor.png",
+    illustration: "/images/ui/cat-fine-motor.png",
     seoTitle: "Free Fine Motor Activities & Cutting Practice Worksheets | Wondoodle",
     metaDescription: "Download free fine motor worksheets for preschool and kindergarten. Build scissor skills, pencil grip, line tracing, and cut-and-paste coordination.",
     icon: "scissors",
-    accentColor: "#F8F2E7",
-    borderColor: "#E9A69B",
+    accentColor: "#FCE6E8",
+    borderColor: "#FECDD3",
     subcategories: [
       {
         name: "Cutting Practice Worksheets",
@@ -258,13 +258,13 @@ export const CATEGORIES: Record<string, CategoryConfig> = {
     shortDescription: "Early literacy, phonics, counting & number formation printables.",
     description: "Lay strong early literacy and math foundations with playful, screen-free alphabet and number worksheets. Our materials focus on uppercase and lowercase letter tracing, phonics picture cues, one-to-one number correspondence, ten-frame visualization, and correct handwriting stroke order.",
     tagline: "ABC letter adventures, 1-10 counting & number sense.",
-    featuredImage: "/images/illustrations/categories/alphabet-and-numbers.svg",
-    illustration: "/images/illustrations/categories/alphabet-and-numbers.svg",
+    featuredImage: "/images/ui/cat-alphabet.svg",
+    illustration: "/images/ui/cat-alphabet.svg",
     seoTitle: "Free Alphabet & Numbers Worksheets for Kids | Wondoodle",
     metaDescription: "Download free alphabet and number worksheets for preschool and kindergarten. Learn ABC letter tracing, 1-10 counting, ten-frames, and number handwriting.",
     icon: "numbers",
-    accentColor: "#F8F2E7",
-    borderColor: "#F2D28B",
+    accentColor: "#EFF6FF",
+    borderColor: "#BFDBFE",
     subcategories: [
       {
         name: "Alphabet Worksheets",
@@ -359,13 +359,13 @@ export const CATEGORIES: Record<string, CategoryConfig> = {
     shortDescription: "Matching, sorting, patterns & foundational early learning printables.",
     description: "Support holistic preschool development with clean, ink-friendly worksheets designed around essential early childhood milestones. From shadow matching and size sorting to geometric pattern completion, our activities keep little minds engaged and curious.",
     tagline: "Sorting, matching, patterns & problem solving.",
-    featuredImage: "/images/illustrations/categories/animal-printables.svg",
-    illustration: "/images/illustrations/categories/preschool-worksheets.svg",
+    featuredImage: "/images/ui/cat-preschool.png",
+    illustration: "/images/ui/cat-preschool.png",
     seoTitle: "Free Preschool Worksheets & Early Learning Activities | Wondoodle",
     metaDescription: "Download free preschool learning worksheets. Develop visual discrimination, pattern recognition, matching skills, and shape sorting.",
     icon: "puzzle",
-    accentColor: "#F8F2E7",
-    borderColor: "#365C4B",
+    accentColor: "#FBE99F",
+    borderColor: "#FDE047",
     subcategories: [
       {
         name: "Matching Worksheets",
@@ -460,13 +460,13 @@ export const CATEGORIES: Record<string, CategoryConfig> = {
     shortDescription: "Preschool coloring sheets, paper crafts & cut-and-paste fun.",
     description: "Spark creativity and artistic confidence with screen-free coloring pages and simple paper crafts. Every sheet is created with bold, clean outlines to prevent overwhelm, giving young children the joy of self-expression while practicing hand endurance.",
     tagline: "Bold coloring outlines, simple crafts & hands-on art.",
-    featuredImage: "/images/illustrations/categories/fine-motor-activities.svg",
-    illustration: "/images/illustrations/categories/coloring-and-crafts.svg",
+    featuredImage: "/images/ui/cat-coloring.svg",
+    illustration: "/images/ui/cat-coloring.svg",
     seoTitle: "Free Coloring Pages & Easy Printable Crafts for Kids | Wondoodle",
     metaDescription: "Discover free printable coloring sheets and simple cut-and-paste crafts for toddlers, preschoolers, and kindergarten artists. Ink-friendly and fun.",
     icon: "palette",
-    accentColor: "#F8F2E7",
-    borderColor: "#E9A69B",
+    accentColor: "#F5F3FF",
+    borderColor: "#DDD6FE",
     subcategories: [
       {
         name: "Preschool Coloring Pages",
@@ -554,13 +554,13 @@ export const CATEGORIES: Record<string, CategoryConfig> = {
     shortDescription: "Festive holiday worksheets, seasonal crafts & classroom packs.",
     description: "Celebrate the joy of changing seasons and beloved holidays with themed learning printables. Our seasonal collections make it easy for parents and teachers to bring holiday cheer into morning routines, math centers, and rainy day homeschool afternoons.",
     tagline: "Celebrate holidays, seasons & festive learning together.",
-    featuredImage: "/images/illustrations/categories/animal-printables.svg",
-    illustration: "/images/illustrations/categories/seasonal-activities.svg",
+    featuredImage: "/images/ui/cat-seasonal.svg",
+    illustration: "/images/ui/cat-seasonal.svg",
     seoTitle: "Free Seasonal & Holiday Printables for Kids | Wondoodle",
     metaDescription: "Celebrate Christmas, Halloween, Easter, Valentine's Day, and changing seasons with free holiday-themed educational printables and crafts.",
     icon: "gift",
-    accentColor: "#F8F2E7",
-    borderColor: "#F2D28B",
+    accentColor: "#FFF7ED",
+    borderColor: "#FED7AA",
     subcategories: [
       {
         name: "Christmas Printables",
@@ -713,6 +713,29 @@ export function getCategoryUrl(category: string): string {
 export function getCategoryName(category: string): string {
   const cat = getCategoryBySlug(category);
   return cat ? cat.name : "Preschool Worksheets";
+}
+
+/**
+ * Resolves a human-friendly subcategory display label from category config or slug fallback.
+ */
+export function getSubcategoryLabel(category: string, rawSubcategory: string): string {
+  const raw = (rawSubcategory || "").trim();
+  if (!raw) return "";
+  const cat = getCategoryBySlug(category);
+  const normalized = raw
+    .toLowerCase()
+    .replace(/[^a-z0-9]/g, "-")
+    .replace(/-+/g, "-")
+    .replace(/^-|-$/g, "");
+  const match = cat?.subcategories?.find(
+    (s) => s.slug === normalized || s.name.toLowerCase() === raw.toLowerCase()
+  );
+  if (match) return match.name;
+  return raw
+    .split(/[-_\s]+/)
+    .filter(Boolean)
+    .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
+    .join(" ");
 }
 
 /**

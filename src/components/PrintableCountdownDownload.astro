@@ -23,32 +23,32 @@ const {
   data-locked="true"
   data-duration-seconds="30"
   aria-hidden="true"
-  class="hidden my-12 p-6 sm:p-8 md:p-10 rounded-[24px] border-2 border-[#E5DCCF] shadow-sm scroll-mt-24 text-center"
-  style="background-color: var(--article-soft, #E8E0D1);"
+  class="hidden my-12 p-6 sm:p-8 md:p-10 rounded-[24px] border-2 border-[#E2E8F0] shadow-sm scroll-mt-24 text-center"
+  style="background-color: var(--article-soft, #F1F5F9);"
 >
   <div class="max-w-xl mx-auto">
     <!-- Countdown State -->
     <div data-countdown-panel class="space-y-4">
       <div
-        class="inline-flex items-center gap-2 bg-white font-mono text-xs font-bold uppercase tracking-wider px-4 py-1.5 rounded-full border border-[#E5DCCF]"
-        style="color: var(--article-accent, #365C4B);"
+        class="inline-flex items-center gap-2 bg-white font-mono text-xs font-bold uppercase tracking-wider px-4 py-1.5 rounded-full border border-[#E2E8F0]"
+        style="color: var(--article-accent, #0D9488);"
       >
         <span
           class="w-2 h-2 rounded-full animate-pulse"
-          style="background-color: var(--article-accent, #365C4B);"
+          style="background-color: var(--article-accent, #0D9488);"
           aria-hidden="true"
         ></span>
         <span>Unlocked Printable Access</span>
       </div>
 
-      <h2 class="font-display font-bold text-2xl sm:text-3xl text-[#383D36] m-0">
+      <h2 class="font-display font-bold text-2xl sm:text-3xl text-[#1E293B] m-0">
         Preparing your free printable...
       </h2>
 
-      <p class="text-sm sm:text-base text-[#383D36]/80 m-0">
+      <p class="text-sm sm:text-base text-[#1E293B]/80 m-0">
         Your download becomes available in 30 seconds.
         {sheetCount && sheetCount > 0 && (
-          <span class="block text-xs font-mono text-[#383D36]/65 mt-1">
+          <span class="block text-xs font-mono text-[#1E293B]/65 mt-1">
             {title} &middot; {sheetCount} {sheetCount === 1 ? "sheet" : "sheets"}
           </span>
         )}
@@ -56,7 +56,7 @@ const {
 
       <div class="pt-2 space-y-2.5">
         <div
-          class="w-full h-3.5 bg-white rounded-full overflow-hidden border border-[#DCD3C3]"
+          class="w-full h-3.5 bg-white rounded-full overflow-hidden border border-[#E2E8F0]"
           role="progressbar"
           aria-valuemin="0"
           aria-valuemax="30"
@@ -66,11 +66,11 @@ const {
           <div
             data-progress-bar
             class="h-full rounded-full transition-none"
-            style="width: 0%; background-color: var(--article-accent, #365C4B);"
+            style="width: 0%; background-color: var(--article-accent, #0D9488);"
           ></div>
         </div>
 
-        <p class="font-mono text-sm font-bold m-0" style="color: var(--article-accent, #365C4B);">
+        <p class="font-mono text-sm font-bold m-0" style="color: var(--article-accent, #0D9488);">
           <span data-seconds-remaining aria-live="polite">30</span> seconds remaining
         </p>
       </div>
@@ -80,15 +80,15 @@ const {
     <div data-ready-panel class="hidden space-y-5">
       <div
         class="inline-flex items-center gap-2 text-white font-mono text-xs font-bold uppercase tracking-wider px-4 py-1.5 rounded-full"
-        style="background-color: var(--article-accent, #365C4B);"
+        style="background-color: var(--article-accent, #0D9488);"
       >
-        <svg class="w-3.5 h-3.5 text-[#F2D28B]" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+        <svg class="w-3.5 h-3.5 text-[#FDE68A]" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
         </svg>
         <span>Ready to Print</span>
       </div>
 
-      <h2 class="font-display font-bold text-2xl sm:text-3xl text-[#383D36] m-0">
+      <h2 class="font-display font-bold text-2xl sm:text-3xl text-[#1E293B] m-0">
         {title}
       </h2>
 
@@ -98,7 +98,7 @@ const {
           data-print-download-btn
           data-print-url={printUrl}
           class="inline-flex items-center justify-center gap-2.5 text-white font-display font-bold text-lg px-8 py-4 rounded-full shadow-md hover:shadow-lg hover:opacity-95 transition-all cursor-pointer disabled:opacity-60"
-          style="background-color: var(--article-accent, #365C4B);"
+          style="background-color: var(--article-accent, #0D9488);"
         >
           <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />

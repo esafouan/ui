@@ -19,9 +19,9 @@ const { sheets, pdfDownloadUrl } = Astro.props;
   <!-- Gallery Grid -->
   <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 md:gap-8">
     {sheets.map((sheet, index) => (
-      <figure class="bg-white rounded-[20px] border border-[#E5DCCF] overflow-hidden shadow-xs hover:shadow-md transition-shadow flex flex-col group">
+      <figure class="bg-white rounded-[20px] border border-[#E2E8F0] overflow-hidden shadow-xs hover:shadow-md transition-shadow flex flex-col group">
         <div
-          class="relative aspect-[8.5/11] bg-[#FFFDF8] p-3 sm:p-4 overflow-hidden cursor-zoom-in gallery-trigger"
+          class="relative aspect-[8.5/11] bg-[#FFFFFF] p-3 sm:p-4 overflow-hidden cursor-zoom-in gallery-trigger"
           data-index={index}
           data-src={sheet.src}
           data-alt={sheet.alt || `Worksheet ${index + 1}`}
@@ -42,13 +42,13 @@ const { sheets, pdfDownloadUrl } = Astro.props;
 
           <span
             class="absolute top-3 left-3 text-white font-mono text-[11px] font-bold px-2.5 py-1 rounded-full shadow-xs"
-            style="background-color: var(--article-accent, #365C4B);"
+            style="background-color: var(--article-accent, #0D9488);"
           >
             {index + 1} / {sheets.length}
           </span>
 
-          <span class="absolute bottom-3 right-3 bg-white/95 text-[#383D36] text-xs font-bold font-mono px-3 py-1.5 rounded-full shadow-xs opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity flex items-center gap-1.5 border border-[#E5DCCF]">
-            <svg class="w-3.5 h-3.5 text-[#365C4B]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <span class="absolute bottom-3 right-3 bg-white/95 text-[#1E293B] text-xs font-bold font-mono px-3 py-1.5 rounded-full shadow-xs opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity flex items-center gap-1.5 border border-[#E2E8F0]">
+            <svg class="w-3.5 h-3.5 text-[#0D9488]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7" />
             </svg>
             <span>Zoom</span>
@@ -56,8 +56,8 @@ const { sheets, pdfDownloadUrl } = Astro.props;
         </div>
 
         {sheet.caption && (
-          <figcaption class="px-4 py-3.5 border-t border-[#E5DCCF] bg-white">
-            <p class="text-sm font-medium text-[#383D36] leading-snug m-0">
+          <figcaption class="px-4 py-3.5 border-t border-[#E2E8F0] bg-white">
+            <p class="text-sm font-medium text-[#1E293B] leading-snug m-0">
               {sheet.caption}
             </p>
           </figcaption>
@@ -75,18 +75,18 @@ const { sheets, pdfDownloadUrl } = Astro.props;
   >
     <div class="bg-white rounded-[20px] overflow-hidden flex flex-col max-h-[90vh]">
       <!-- Modal Header -->
-      <div class="flex items-center justify-between px-6 py-4 border-b border-[#E5DCCF] bg-[#F8F2E7]">
+      <div class="flex items-center justify-between px-6 py-4 border-b border-[#E2E8F0] bg-[#FAFBFD]">
         <div class="flex items-center gap-2">
-          <span id="lightbox-sheet-badge" class="bg-[#365C4B] text-white font-mono text-xs font-bold px-3 py-1 rounded-full">
+          <span id="lightbox-sheet-badge" class="bg-[#0D9488] text-white font-mono text-xs font-bold px-3 py-1 rounded-full">
             Sheet Preview
           </span>
-          <span id="lightbox-counter" class="text-xs font-mono text-[#383D36]/75 font-semibold"></span>
+          <span id="lightbox-counter" class="text-xs font-mono text-[#1E293B]/75 font-semibold"></span>
         </div>
         
         <button
           id="lightbox-close-btn"
           type="button"
-          class="w-9 h-9 rounded-full bg-white border border-[#E5DCCF] text-[#383D36] hover:bg-[#EAE3D2] flex items-center justify-center cursor-pointer transition-colors"
+          class="w-9 h-9 rounded-full bg-white border border-[#E2E8F0] text-[#1E293B] hover:bg-[#F1F5F9] flex items-center justify-center cursor-pointer transition-colors"
           aria-label="Close Preview"
         >
           <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -99,16 +99,16 @@ const { sheets, pdfDownloadUrl } = Astro.props;
       <div class="relative p-4 md:p-8 flex items-center justify-center bg-[#FFFDF7] overflow-auto flex-grow min-h-[300px]">
         <img
           id="lightbox-modal-img"
-          src=""
-          alt=""
-          class="max-h-[65vh] w-auto max-w-full object-contain rounded-lg border border-[#E5DCCF] shadow-xs"
+          src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+          alt="Worksheet preview"
+          class="max-h-[65vh] w-auto max-w-full object-contain rounded-lg border border-[#E2E8F0] shadow-xs"
         />
 
         <!-- Prev / Next Navigation Arrows -->
         <button
           id="lightbox-prev-btn"
           type="button"
-          class="absolute left-4 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-white/95 border border-[#E5DCCF] text-[#383D36] shadow-md hover:bg-white hover:scale-105 flex items-center justify-center cursor-pointer transition-all"
+          class="absolute left-4 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-white/95 border border-[#E2E8F0] text-[#1E293B] shadow-md hover:bg-white hover:scale-105 flex items-center justify-center cursor-pointer transition-all"
           aria-label="Previous sheet"
         >
           <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -119,7 +119,7 @@ const { sheets, pdfDownloadUrl } = Astro.props;
         <button
           id="lightbox-next-btn"
           type="button"
-          class="absolute right-4 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-white/95 border border-[#E5DCCF] text-[#383D36] shadow-md hover:bg-white hover:scale-105 flex items-center justify-center cursor-pointer transition-all"
+          class="absolute right-4 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-white/95 border border-[#E2E8F0] text-[#1E293B] shadow-md hover:bg-white hover:scale-105 flex items-center justify-center cursor-pointer transition-all"
           aria-label="Next sheet"
         >
           <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -129,8 +129,8 @@ const { sheets, pdfDownloadUrl } = Astro.props;
       </div>
 
       <!-- Modal Footer -->
-      <div class="px-6 py-4 border-t border-[#E5DCCF] bg-[#F8F2E7] flex flex-col sm:flex-row items-center justify-between gap-3">
-        <p id="lightbox-modal-caption" class="text-xs sm:text-sm text-[#383D36] font-medium m-0 truncate max-w-md"></p>
+      <div class="px-6 py-4 border-t border-[#E2E8F0] bg-[#FAFBFD] flex flex-col sm:flex-row items-center justify-between gap-3">
+        <p id="lightbox-modal-caption" class="text-xs sm:text-sm text-[#1E293B] font-medium m-0 truncate max-w-md"></p>
         
         {pdfDownloadUrl && (
           <a

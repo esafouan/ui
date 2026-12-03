@@ -23,39 +23,39 @@ const { activities = [] } = Astro.props;
 
 {activities.length > 0 && (
   <section class="my-12 space-y-10">
-    <div class="border-b border-[#E5DCCF] pb-4">
-      <h2 class="font-display font-bold text-2xl md:text-3xl text-[#383D36] m-0">
+    <div class="border-b border-[#E2E8F0] pb-4">
+      <h2 class="font-display font-bold text-2xl md:text-3xl text-[#1E293B] m-0">
         Detailed Activity Explanations &amp; Variations
       </h2>
-      <p class="text-sm text-[#383D36]/75 mt-1 m-0">
+      <p class="text-sm text-[#1E293B]/75 mt-1 m-0">
         In-depth guidance for each worksheet sheet to maximize engagement and learning outcomes.
       </p>
     </div>
 
     <div class="space-y-8">
       {activities.map((act, index) => (
-        <div class="p-6 md:p-8 rounded-[20px] bg-white border border-[#E5DCCF] shadow-xs hover:border-[#365C4B] transition-colors">
+        <div class="p-6 md:p-8 rounded-[20px] bg-white border border-[#E2E8F0] shadow-xs hover:border-[#0D9488] transition-colors">
           
           <div class="flex items-center gap-2 mb-3">
-            <span class="w-7 h-7 rounded-full bg-[#365C4B] text-white flex items-center justify-center text-xs font-bold font-mono">
+            <span class="w-7 h-7 rounded-full bg-[#0D9488] text-white flex items-center justify-center text-xs font-bold font-mono">
               {index + 1}
             </span>
-            <span class="text-xs font-mono font-bold uppercase tracking-wider text-[#365C4B]">
+            <span class="text-xs font-mono font-bold uppercase tracking-wider text-[#0D9488]">
               Activity Sheet #{index + 1}
             </span>
           </div>
 
-          <h3 class="font-display font-bold text-xl md:text-2xl text-[#383D36] mb-3">
+          <h3 class="font-display font-bold text-xl md:text-2xl text-[#1E293B] mb-3">
             {act.heading}
           </h3>
 
-          <p class="text-sm md:text-base text-[#383D36]/80 leading-relaxed mb-6">
+          <p class="text-sm md:text-base text-[#1E293B]/80 leading-relaxed mb-6">
             {act.description}
           </p>
 
           <!-- Optional Activity Image -->
           {act.image?.src && (
-            <figure class="my-6 rounded-xl overflow-hidden border border-[#E5DCCF] bg-[#F8F2E7] p-3 max-w-lg mx-auto sm:mx-0">
+            <figure class="my-6 rounded-xl overflow-hidden border border-[#E2E8F0] bg-[#FAFBFD] p-3 max-w-lg mx-auto sm:mx-0">
               <img
                 src={act.image.src}
                 alt={act.image.alt || act.heading}
@@ -63,7 +63,7 @@ const { activities = [] } = Astro.props;
                 loading="lazy"
               />
               {act.image.caption && (
-                <figcaption class="text-xs text-[#383D36]/70 mt-2 text-center">
+                <figcaption class="text-xs text-[#1E293B]/70 mt-2 text-center">
                   {act.image.caption}
                 </figcaption>
               )}
@@ -72,17 +72,17 @@ const { activities = [] } = Astro.props;
 
           <!-- Step Instructions -->
           {act.instructions && act.instructions.length > 0 && (
-            <div class="my-5 p-5 rounded-xl bg-[#F8F2E7] border border-[#E5DCCF]">
-              <h4 class="font-display font-bold text-sm text-[#383D36] uppercase tracking-wide mb-3 flex items-center gap-2">
-                <svg class="w-4 h-4 text-[#365C4B]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <div class="my-5 p-5 rounded-xl bg-[#FAFBFD] border border-[#E2E8F0]">
+              <h4 class="font-display font-bold text-sm text-[#1E293B] uppercase tracking-wide mb-3 flex items-center gap-2">
+                <svg class="w-4 h-4 text-[#0D9488]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7" />
                 </svg>
                 <span>Instructions for Parents &amp; Teachers</span>
               </h4>
-              <ul class="space-y-2 text-sm text-[#383D36]/80">
+              <ul class="space-y-2 text-sm text-[#1E293B]/80">
                 {act.instructions.map((inst) => (
                   <li class="flex items-start gap-2">
-                    <span class="text-[#365C4B] font-bold">•</span>
+                    <span class="text-[#0D9488] font-bold">•</span>
                     <span>{inst}</span>
                   </li>
                 ))}
@@ -92,13 +92,13 @@ const { activities = [] } = Astro.props;
 
           <!-- Learning Purpose Callout -->
           {act.learningPurpose && (
-            <div class="p-4 rounded-xl bg-[#EAE3D2] border-l-4 border-[#365C4B] my-4 flex items-start gap-3">
-              <Icon name="bulb" class="w-5 h-5 text-[#365C4B] shrink-0 mt-0.5" />
+            <div class="p-4 rounded-xl bg-[#F1F5F9] border-l-4 border-[#0D9488] my-4 flex items-start gap-3">
+              <Icon name="bulb" class="w-5 h-5 text-[#0D9488] shrink-0 mt-0.5" />
               <div>
-                <strong class="block text-xs font-bold font-mono uppercase tracking-wider text-[#383D36]">
+                <strong class="block text-xs font-bold font-mono uppercase tracking-wider text-[#1E293B]">
                   Learning Purpose:
                 </strong>
-                <p class="text-xs sm:text-sm text-[#383D36]/80 mt-0.5 leading-relaxed m-0">
+                <p class="text-xs sm:text-sm text-[#1E293B]/80 mt-0.5 leading-relaxed m-0">
                   {act.learningPurpose}
                 </p>
               </div>
@@ -107,15 +107,15 @@ const { activities = [] } = Astro.props;
 
           <!-- Optional Variations -->
           {act.variations && act.variations.length > 0 && (
-            <div class="mt-5 pt-4 border-t border-[#E5DCCF]">
-              <h4 class="font-display font-bold text-sm text-[#383D36] mb-2 flex items-center gap-1.5">
-                <Icon name="sparkle" class="w-4 h-4 text-[#F2D28B]" />
+            <div class="mt-5 pt-4 border-t border-[#E2E8F0]">
+              <h4 class="font-display font-bold text-sm text-[#1E293B] mb-2 flex items-center gap-1.5">
+                <Icon name="sparkle" class="w-4 h-4 text-[#FDE68A]" />
                 <span>Playful Activity Variations</span>
               </h4>
-              <ul class="space-y-1.5 text-xs text-[#383D36]/75">
+              <ul class="space-y-1.5 text-xs text-[#1E293B]/75">
                 {act.variations.map((v) => (
                   <li class="flex items-start gap-2">
-                    <span class="text-[#365C4B] font-bold">★</span>
+                    <span class="text-[#0D9488] font-bold">★</span>
                     <span>{v}</span>
                   </li>
                 ))}

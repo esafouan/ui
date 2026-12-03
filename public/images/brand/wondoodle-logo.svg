@@ -15,19 +15,17 @@
       <!-- Wood sharpened tip -->
       <polygon points="0,23.5 8,23.5 4,29" fill="#F5EBDD" />
       <!-- Lead tip -->
-      <polygon points="2,26.5 6,26.5 4,29" fill="#355B4C" />
+      <polygon points="2,26.5 6,26.5 4,29" fill="#0D9488" />
     </g>
 
     <!-- Tiny Star Sparkle -->
-    <path d="M33 5 L34.5 9 L38.5 10.5 L34.5 12 L33 16 L31.5 12 L27.5 10.5 L31.5 9 Z" fill="#F3CB72" />
+    <path d="M33 5 L34.5 9 L38.5 10.5 L34.5 12 L33 16 L31.5 12 L27.5 10.5 L31.5 9 Z" fill="#FBBF24" />
   </g>
 
   <!-- Brand Typography -->
-  <!-- "Won" in Forest Green -->
-  <text x="56" y="34" font-family="'Fredoka', 'Nunito', 'Segoe UI', system-ui, sans-serif" font-weight="700" font-size="29" fill="#355B4C" letter-spacing="-0.5">Won</text>
-  <!-- "doodle" in Sage Green -->
-  <text x="116" y="34" font-family="'Fredoka', 'Nunito', 'Segoe UI', system-ui, sans-serif" font-weight="600" font-size="29" fill="#8BAA91" letter-spacing="-0.5">doodle</text>
+  <text x="56" y="34" font-family="'Fredoka', 'Nunito', 'Segoe UI', system-ui, sans-serif" font-weight="700" font-size="29" fill="#1E293B" letter-spacing="-0.5">Won</text>
+  <text x="116" y="34" font-family="'Fredoka', 'Nunito', 'Segoe UI', system-ui, sans-serif" font-weight="600" font-size="29" fill="#0D9488" letter-spacing="-0.5">doodle</text>
 
   <!-- Playful dotted doodle accent under "doodle" -->
-  <path d="M120 40 Q160 44 205 39" stroke="#E99580" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="0.5 4" fill="none" />
+  <path d="M120 40 Q160 44 205 39" stroke="#FB7185" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="0.5 4" fill="none" />
 </svg>

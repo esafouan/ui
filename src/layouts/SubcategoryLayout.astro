@@ -5,6 +5,7 @@ import ArticleGrid from "@/components/ArticleGrid.astro";
 import Icon from "@/components/Icon.astro";
 import DecorativeShape from "@/components/DecorativeShape.astro";
 import type { CategoryConfig, Subcategory } from "@/config/categories";
+import { formatWorksheetsHeading } from "@/lib/utils/printableMeta";
 import config from "@/config/config.json";
 
 export interface Props {
@@ -91,16 +92,16 @@ const collectionSchema = {
     <script is:inline type="application/ld+json" set:html={JSON.stringify(collectionSchema)} />
   </Fragment>
 
-  <div class="w-full bg-[#F8F2E7] pb-24">
+  <div class="w-full bg-[#FAFBFD] pb-24">
     
     <!-- Hero Header -->
-    <section class="bg-[#EAE3D2] border-b border-[#E5DCCF] pt-8 pb-14 md:py-16 relative overflow-hidden">
+    <section class="bg-[#F1F5F9] border-b border-[#E2E8F0] pt-8 pb-14 md:py-16 relative overflow-hidden">
       <!-- Decorative background doodles -->
       <div class="absolute top-8 left-8 opacity-25 pointer-events-none hidden sm:block">
-        <DecorativeShape name="cloud" size="w-20 h-12" color="#A9B98B" />
+        <DecorativeShape name="cloud" size="w-20 h-12" color="#5EEAD4" />
       </div>
       <div class="absolute bottom-6 right-10 opacity-30 pointer-events-none hidden md:block">
-        <DecorativeShape name="flower" size="w-14 h-14" color="#F2D28B" />
+        <DecorativeShape name="flower" size="w-14 h-14" color="#FDE68A" />
       </div>
 
       <div class="container mx-auto px-4 md:px-8 max-w-5xl relative z-10">
@@ -110,47 +111,47 @@ const collectionSchema = {
           <div class="flex flex-wrap items-center gap-2 mb-3">
             <a
               href={category.url}
-              class="inline-flex items-center gap-1.5 bg-white text-[#365C4B] font-mono text-xs font-bold uppercase tracking-wider px-3.5 py-1.5 rounded-full shadow-2xs hover:bg-[#F8F2E7] transition-colors"
+              class="inline-flex items-center gap-1.5 bg-white text-[#0D9488] font-mono text-xs font-bold uppercase tracking-wider px-3.5 py-1.5 rounded-full shadow-2xs hover:bg-[#FAFBFD] transition-colors"
             >
-              <Icon name={category.icon} class="w-3.5 h-3.5 text-[#365C4B]" />
+              <Icon name={category.icon} class="w-3.5 h-3.5 text-[#0D9488]" />
               <span>{category.name}</span>
             </a>
 
             {subcategory.status === "available" ? (
-              <span class="inline-flex items-center gap-1 text-[11px] font-mono font-bold bg-[#365C4B] text-white px-3 py-1 rounded-full shadow-2xs">
+              <span class="inline-flex items-center gap-1 text-[11px] font-mono font-bold bg-[#0D9488] text-white px-3 py-1 rounded-full shadow-2xs">
                 <span>Active Curriculum</span>
               </span>
             ) : (
-              <span class="inline-flex items-center gap-1 text-[11px] font-mono font-bold bg-[#E8E0D1] text-[#383D36]/80 px-3 py-1 rounded-full border border-[#DCD3C3]">
+              <span class="inline-flex items-center gap-1 text-[11px] font-mono font-bold bg-[#F1F5F9] text-[#1E293B]/80 px-3 py-1 rounded-full border border-[#E2E8F0]">
                 <span>In Development</span>
               </span>
             )}
           </div>
 
-          <h1 class="font-display font-bold text-3xl sm:text-4xl lg:text-5xl text-[#383D36] mb-4">
+          <h1 class="font-display font-bold text-3xl sm:text-4xl lg:text-5xl text-[#1E293B] mb-4">
             {subcategory.name}
           </h1>
 
-          <p class="text-base sm:text-lg text-[#383D36]/85 leading-relaxed mb-6">
+          <p class="text-base sm:text-lg text-[#1E293B]/85 leading-relaxed mb-6">
             {subcategory.description}
           </p>
 
           <!-- Key Value Proposition Highlights -->
-          <div class="flex flex-wrap items-center gap-2 sm:gap-4 text-xs font-bold text-[#383D36]">
-            <span class="flex items-center gap-1.5 bg-white/80 px-3 py-1.5 rounded-full border border-[#E5DCCF]">
-              <svg class="w-4 h-4 text-[#365C4B]" fill="currentColor" viewBox="0 0 20 20">
+          <div class="flex flex-wrap items-center gap-2 sm:gap-4 text-xs font-bold text-[#1E293B]">
+            <span class="flex items-center gap-1.5 bg-white/80 px-3 py-1.5 rounded-full border border-[#E2E8F0]">
+              <svg class="w-4 h-4 text-[#0D9488]" fill="currentColor" viewBox="0 0 20 20">
                 <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
               </svg>
-              100% Free Instant PDF
+              100% Free Print-Ready
             </span>
-            <span class="flex items-center gap-1.5 bg-white/80 px-3 py-1.5 rounded-full border border-[#E5DCCF]">
-              <svg class="w-4 h-4 text-[#365C4B]" fill="currentColor" viewBox="0 0 20 20">
+            <span class="flex items-center gap-1.5 bg-white/80 px-3 py-1.5 rounded-full border border-[#E2E8F0]">
+              <svg class="w-4 h-4 text-[#0D9488]" fill="currentColor" viewBox="0 0 20 20">
                 <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
               </svg>
               US Letter (8.5 × 11 in)
             </span>
-            <span class="flex items-center gap-1.5 bg-white/80 px-3 py-1.5 rounded-full border border-[#E5DCCF]">
-              <svg class="w-4 h-4 text-[#365C4B]" fill="currentColor" viewBox="0 0 20 20">
+            <span class="flex items-center gap-1.5 bg-white/80 px-3 py-1.5 rounded-full border border-[#E2E8F0]">
+              <svg class="w-4 h-4 text-[#0D9488]" fill="currentColor" viewBox="0 0 20 20">
                 <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
               </svg>
               Ink-Friendly Clean Outlines
@@ -166,16 +167,16 @@ const collectionSchema = {
       <!-- Printables Section -->
       {articles.length > 0 ? (
         <section id="published-worksheets">
-          <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 mb-8 pb-3 border-b border-[#E5DCCF]">
+          <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 mb-8 pb-3 border-b border-[#E2E8F0]">
             <div>
-              <span class="text-xs font-bold font-mono uppercase tracking-widest text-[#365C4B]">
+              <span class="text-xs font-bold font-mono uppercase tracking-widest text-[#0D9488]">
                 Free Learning Packs
               </span>
-              <h2 class="font-display font-bold text-2xl sm:text-3xl text-[#383D36] mt-0.5">
-                {subcategory.name} Worksheets
+              <h2 class="font-display font-bold text-2xl sm:text-3xl text-[#1E293B] mt-0.5">
+                {formatWorksheetsHeading(subcategory.name)}
               </h2>
             </div>
-            <span class="text-xs font-mono font-bold text-white bg-[#365C4B] px-3.5 py-1.5 rounded-full shadow-xs">
+            <span class="text-xs font-mono font-bold text-white bg-[#0D9488] px-3.5 py-1.5 rounded-full shadow-xs">
               {articles.length} {articles.length === 1 ? 'Pack Available' : 'Packs Available'}
             </span>
           </div>
@@ -183,14 +184,14 @@ const collectionSchema = {
           <ArticleGrid articles={articles} columns={3} />
         </section>
       ) : (
-        <section class="p-8 md:p-12 rounded-[20px] bg-white border border-[#E5DCCF] shadow-xs text-center">
-          <div class="w-16 h-16 rounded-2xl bg-[#EAE3D2] flex items-center justify-center mx-auto mb-4 text-[#365C4B]">
-            <Icon name={subcategory.icon || category.icon} class="w-8 h-8 text-[#365C4B]" />
+        <section class="p-8 md:p-12 rounded-[20px] bg-white border border-[#E2E8F0] shadow-xs text-center">
+          <div class="w-16 h-16 rounded-2xl bg-[#F1F5F9] flex items-center justify-center mx-auto mb-4 text-[#0D9488]">
+            <Icon name={subcategory.icon || category.icon} class="w-8 h-8 text-[#0D9488]" />
           </div>
-          <h2 class="font-display font-bold text-2xl md:text-3xl text-[#383D36] mb-2">
+          <h2 class="font-display font-bold text-2xl md:text-3xl text-[#1E293B] mb-2">
             New {subcategory.name} Packs In Development
           </h2>
-          <p class="text-sm md:text-base text-[#383D36]/80 max-w-lg mx-auto leading-relaxed mb-6">
+          <p class="text-sm md:text-base text-[#1E293B]/80 max-w-lg mx-auto leading-relaxed mb-6">
             Our educational designers are actively illustrating and test-printing fresh worksheet packs for this theme. Explore active {category.name} printables below or search our complete library.
           </p>
           <div class="flex flex-wrap items-center justify-center gap-3">
@@ -203,8 +204,8 @@ const collectionSchema = {
           </div>
 
           {fallbackPrintables.length > 0 && (
-            <div class="mt-12 pt-8 border-t border-[#E5DCCF] text-left">
-              <h3 class="font-display font-bold text-xl text-[#383D36] mb-6 text-center">
+            <div class="mt-12 pt-8 border-t border-[#E2E8F0] text-left">
+              <h3 class="font-display font-bold text-xl text-[#1E293B] mb-6 text-center">
                 Popular Printables in {category.name}
               </h3>
               <ArticleGrid articles={fallbackPrintables} columns={3} />
@@ -217,13 +218,13 @@ const collectionSchema = {
       {otherSubcategories.length > 0 && (
         <section id="other-themes">
           <div class="mb-6">
-            <span class="text-xs font-bold font-mono uppercase tracking-widest text-[#365C4B]">
+            <span class="text-xs font-bold font-mono uppercase tracking-widest text-[#0D9488]">
               Discover More
             </span>
-            <h2 class="font-display font-bold text-2xl sm:text-3xl text-[#383D36] mt-1">
+            <h2 class="font-display font-bold text-2xl sm:text-3xl text-[#1E293B] mt-1">
               Explore More {category.name} Themes
             </h2>
-            <p class="text-sm text-[#383D36]/75 mt-1">
+            <p class="text-sm text-[#1E293B]/75 mt-1">
               Complement your preschool curriculum with these related activity themes:
             </p>
           </div>
@@ -232,34 +233,34 @@ const collectionSchema = {
             {otherSubcategories.map((sub) => (
               <a
                 href={`${category.url}${sub.slug}/`}
-                class="group p-5 rounded-[18px] bg-white border border-[#E5DCCF] hover:border-[#365C4B] shadow-xs hover:shadow-md hover:-translate-y-1 transition-all flex flex-col justify-between"
+                class="group p-5 rounded-[18px] bg-white border border-[#E2E8F0] hover:border-[#0D9488] shadow-xs hover:shadow-md hover:-translate-y-1 transition-all flex flex-col justify-between"
               >
                 <div>
                   <div class="flex items-center justify-between mb-3">
-                    <div class="w-9 h-9 rounded-lg bg-[#EAE3D2] text-[#365C4B] flex items-center justify-center group-hover:scale-110 transition-transform">
-                      <Icon name={sub.icon || category.icon} class="w-5 h-5 text-[#365C4B]" />
+                    <div class="w-9 h-9 rounded-lg bg-[#F1F5F9] text-[#0D9488] flex items-center justify-center group-hover:scale-110 transition-transform">
+                      <Icon name={sub.icon || category.icon} class="w-5 h-5 text-[#0D9488]" />
                     </div>
                     {sub.status === "available" ? (
                       <span class="badge badge-sage text-[10px] py-0.5 px-2.5">
                         Available
                       </span>
                     ) : (
-                      <span class="badge badge-beige text-[10px] py-0.5 px-2.5 text-[#383D36]/60 font-mono">
+                      <span class="badge badge-beige text-[10px] py-0.5 px-2.5 text-[#1E293B]/60 font-mono">
                         Coming Soon
                       </span>
                     )}
                   </div>
-                  <h3 class="font-display font-bold text-lg text-[#383D36] group-hover:text-[#365C4B] transition-colors mb-1.5">
+                  <h3 class="font-display font-bold text-lg text-[#1E293B] group-hover:text-[#0D9488] transition-colors mb-1.5">
                     {sub.name}
                   </h3>
-                  <p class="text-xs text-[#383D36]/75 leading-relaxed">
+                  <p class="text-xs text-[#1E293B]/75 leading-relaxed">
                     {sub.description}
                   </p>
                 </div>
 
-                <div class="pt-4 mt-4 border-t border-[#E5DCCF]/60 flex items-center justify-between text-xs font-bold text-[#365C4B]">
+                <div class="pt-4 mt-4 border-t border-[#E2E8F0]/60 flex items-center justify-between text-xs font-bold text-[#0D9488]">
                   <span>Explore Worksheets &rarr;</span>
-                  <span class="text-[#383D36]/50 font-normal font-mono">Free PDF</span>
+                  <span class="text-[#1E293B]/50 font-normal font-mono">Print Ready</span>
                 </div>
               </a>
             ))}
@@ -267,37 +268,39 @@ const collectionSchema = {
         </section>
       )}
 
-      <!-- Pedagogical & Teacher Guidance -->
-      <section class="p-6 md:p-8 rounded-[20px] bg-white border border-[#E5DCCF] shadow-xs space-y-4">
-        <div class="flex items-center gap-3">
-          <div class="w-10 h-10 rounded-xl bg-[#EAE3D2] text-[#365C4B] flex items-center justify-center shrink-0">
-            <Icon name="pencil" class="w-5 h-5 text-[#365C4B]" />
+      <!-- Pedagogical & Teacher Guidance (shown alongside published worksheets) -->
+      {articles.length > 0 && (
+        <section class="p-6 md:p-8 rounded-[20px] bg-white border border-[#E2E8F0] shadow-xs space-y-4">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-[#F1F5F9] text-[#0D9488] flex items-center justify-center shrink-0">
+              <Icon name="pencil" class="w-5 h-5 text-[#0D9488]" />
+            </div>
+            <div>
+              <h3 class="font-display font-bold text-xl text-[#1E293B] m-0">
+                Tips for Using {subcategory.name} at Home &amp; School
+              </h3>
+              <p class="text-xs text-[#1E293B]/70 mt-0.5 m-0">
+                Ideas for engaging little hands and reinforcing early learning milestones.
+              </p>
+            </div>
           </div>
-          <div>
-            <h3 class="font-display font-bold text-xl text-[#383D36] m-0">
-              Tips for Using {subcategory.name} at Home &amp; School
-            </h3>
-            <p class="text-xs text-[#383D36]/70 mt-0.5 m-0">
-              Ideas for engaging little hands and reinforcing early learning milestones.
-            </p>
-          </div>
-        </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2 text-xs sm:text-sm text-[#383D36]/80 leading-relaxed">
-          <div class="p-4 rounded-xl bg-[#F8F2E7] border border-[#E5DCCF]">
-            <strong class="text-[#383D36] font-display block mb-1">Print on Heavy Paper</strong>
-            <p>For cutting, painting, or heavy coloring, 28 lb to 65 lb paper prevents marker bleed and makes cutting lines easier for little fingers.</p>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2 text-xs sm:text-sm text-[#1E293B]/80 leading-relaxed">
+            <div class="p-4 rounded-xl bg-[#FAFBFD] border border-[#E2E8F0]">
+              <strong class="text-[#1E293B] font-display block mb-1">Print on Heavy Paper</strong>
+              <p>For cutting, painting, or heavy coloring, 28 lb to 65 lb paper prevents marker bleed and makes cutting lines easier for little fingers.</p>
+            </div>
+            <div class="p-4 rounded-xl bg-[#FAFBFD] border border-[#E2E8F0]">
+              <strong class="text-[#1E293B] font-display block mb-1">Make Reusable Tracing Centers</strong>
+              <p>Slip pages into transparent dry-erase pouches so children can practice lines, letters, or matching over and over with washable dry-erase markers.</p>
+            </div>
+            <div class="p-4 rounded-xl bg-[#FAFBFD] border border-[#E2E8F0]">
+              <strong class="text-[#1E293B] font-display block mb-1">Focus on Progress, Not Perfection</strong>
+              <p>Celebrate scissors grip, curiosity, and effort rather than cutting exactly along the dotted lines. Early motor confidence flourishes with encouragement.</p>
+            </div>
           </div>
-          <div class="p-4 rounded-xl bg-[#F8F2E7] border border-[#E5DCCF]">
-            <strong class="text-[#383D36] font-display block mb-1">Make Reusable Tracing Centers</strong>
-            <p>Slip pages into transparent dry-erase pouches so children can practice lines, letters, or matching over and over with washable dry-erase markers.</p>
-          </div>
-          <div class="p-4 rounded-xl bg-[#F8F2E7] border border-[#E5DCCF]">
-            <strong class="text-[#383D36] font-display block mb-1">Focus on Progress, Not Perfection</strong>
-            <p>Celebrate scissors grip, curiosity, and effort rather than cutting exactly along the dotted lines. Early motor confidence flourishes with encouragement.</p>
-          </div>
-        </div>
-      </section>
+        </section>
+      )}
 
     </div>
   </div>

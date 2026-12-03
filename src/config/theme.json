@@ -2,27 +2,27 @@
   "colors": {
     "default": {
       "theme_color": {
-        "primary": "#365C4B",
-        "primary_dark": "#284437",
-        "secondary": "#A9B98B",
-        "secondary_dark": "#8A9C6C",
-        "cream": "#F8F2E7",
-        "beige": "#E8E0D1",
-        "sage": "#A9B98B",
-        "yellow": "#F2D28B",
-        "coral": "#E9A69B",
-        "body": "#F8F2E7",
-        "border": "#E5DCCF",
-        "light": "#F8F2E7",
-        "dark": "#383D36",
-        "dark_green": "#365C4B",
+        "primary": "#0D9488",
+        "primary_dark": "#0F766E",
+        "secondary": "#5EEAD4",
+        "secondary_dark": "#2DD4BF",
+        "cream": "#FAFBFD",
+        "beige": "#F1F5F9",
+        "sage": "#5EEAD4",
+        "yellow": "#FDE68A",
+        "coral": "#FB7185",
+        "body": "#FAFBFD",
+        "border": "#E2E8F0",
+        "light": "#FAFBFD",
+        "dark": "#1E293B",
+        "dark_green": "#0D9488",
         "white": "#FFFFFF"
       },
       "text_color": {
-        "text": "#383D36",
-        "text_dark": "#232622",
-        "text_light": "#5D635A",
-        "text_muted": "#7A8276"
+        "text": "#1E293B",
+        "text_dark": "#0F172A",
+        "text_light": "#475569",
+        "text_muted": "#64748B"
       }
     }
   },

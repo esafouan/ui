@@ -8,7 +8,7 @@ import ActivityExplanations from "@/components/ActivityExplanations.astro";
 import LearningBenefits from "@/components/LearningBenefits.astro";
 import MaterialsList from "@/components/MaterialsList.astro";
 import FAQ from "@/components/FAQ.astro";
-import { getCategoryUrl, getCategoryName } from "@/lib/utils/categoryMap";
+import { getCategoryUrl, getCategoryName, getSubcategoryLabel } from "@/lib/utils/categoryMap";
 import config from "@/config/config.json";
 
 export interface Props {
@@ -48,18 +48,18 @@ const PROFILE_THEMES = {
     cardBorder: "#D7E3DF",
   },
   "playful-farm": {
-    accent: "#365C4B",
+    accent: "#0D9488",
     soft: "#FFF6DC",
     pillBg: "#FBECE8",
     pillText: "#9E3B2C",
     cardBorder: "#EAE0C6",
   },
   default: {
-    accent: "#365C4B",
-    soft: "#E8E0D1",
-    pillBg: "#E8E0D1",
-    pillText: "#365C4B",
-    cardBorder: "#E5DCCF",
+    accent: "#0D9488",
+    soft: "#F1F5F9",
+    pillBg: "#F1F5F9",
+    pillText: "#0D9488",
+    cardBorder: "#E2E8F0",
   },
 } as const;
 
@@ -148,11 +148,12 @@ const subcategorySlug = subcategory
       .replace(/^-|-$/g, "")
   : "";
 const subcategoryUrl = subcategorySlug ? `${catUrl}${subcategorySlug}/` : "";
+const subcategoryLabel = subcategory ? getSubcategoryLabel(category, subcategory) : "";
 
 const breadcrumbsData = [
   { name: "Home", url: "/" },
   { name: catName, url: catUrl },
-  ...(subcategory && subcategoryUrl ? [{ name: subcategory, url: subcategoryUrl }] : []),
+  ...(subcategoryLabel && subcategoryUrl ? [{ name: subcategoryLabel, url: subcategoryUrl }] : []),
   { name: title, url: `${catUrl}${slug}/` },
 ];
 
@@ -241,13 +242,13 @@ const faqSchema =
     )}
   </Fragment>
 
-  <article class="w-full bg-[#F8F2E7] pb-20" style={themeVars}>
-    <div class="container mx-auto px-4 md:px-8 max-w-5xl pt-8 md:pt-12">
+  <article class="w-full bg-[#FAFBFD] pb-16 md:pb-20" style={themeVars}>
+    <div class="container mx-auto px-4 md:px-8 max-w-5xl pt-5 md:pt-12">
       <!-- 1. Product Hero: Title, Short Intro, Featured Pinterest Image & Prominent CTA Card -->
-      <header class="mb-10">
+      <header class="mb-6 md:mb-10">
         <Breadcrumbs items={breadcrumbsData} />
 
-        <div class="flex flex-wrap items-center gap-2.5 mt-4 mb-5">
+        <div class="flex flex-wrap items-center gap-2 mt-3 mb-3.5 md:mt-4 md:mb-5">
           <a
             href={category ? catUrl : "/"}
             class="inline-block font-mono text-xs font-bold uppercase tracking-wider px-3.5 py-1.5 rounded-full transition-colors"
@@ -257,34 +258,34 @@ const faqSchema =
           </a>
 
           {ageRange.length > 0 && (
-            <span class="inline-block bg-white border border-[#E5DCCF] text-[#383D36] font-mono text-xs font-semibold px-3 py-1.5 rounded-full">
+            <span class="inline-block bg-white border border-[#E2E8F0] text-[#1E293B] font-mono text-xs font-semibold px-3 py-1.5 rounded-full">
               {ageRange.join(" • ")}
             </span>
           )}
 
           {worksheetSheets.length > 0 && (
-            <span class="inline-block bg-white border border-[#E5DCCF] text-[#383D36] font-mono text-xs font-semibold px-3 py-1.5 rounded-full">
+            <span class="inline-block bg-white border border-[#E2E8F0] text-[#1E293B] font-mono text-xs font-semibold px-3 py-1.5 rounded-full">
               {worksheetSheets.length} Printable Pages
             </span>
           )}
 
           {duration && (
-            <span class="inline-block bg-white border border-[#E5DCCF] text-[#383D36]/75 font-mono text-xs px-3 py-1.5 rounded-full">
+            <span class="inline-block bg-white border border-[#E2E8F0] text-[#1E293B]/75 font-mono text-xs px-3 py-1.5 rounded-full">
               {duration}
             </span>
           )}
         </div>
 
-        <h1 class="font-display font-bold text-3xl sm:text-4xl lg:text-5xl text-[#383D36] leading-tight mb-4">
+        <h1 class="font-display font-bold text-3xl sm:text-4xl lg:text-5xl text-[#1E293B] leading-tight mb-3 md:mb-4">
           {title}
         </h1>
 
-        <p class="text-base sm:text-lg text-[#383D36]/80 leading-relaxed max-w-3xl mb-4">
+        <p class="text-base sm:text-lg text-[#1E293B]/80 leading-relaxed max-w-3xl mb-3 md:mb-4">
           {introText}
         </p>
 
-        <div class="flex flex-wrap items-center gap-2.5 text-xs text-[#383D36]/60">
-          <span class="font-semibold text-[#383D36]">By {author}</span>
+        <div class="flex flex-wrap items-center gap-2.5 text-xs text-[#1E293B]/60">
+          <span class="font-semibold text-[#1E293B]">By {author}</span>
           <span>•</span>
           <time datetime={new Date(publishedAt).toISOString()}>{formattedDate}</time>
           {updatedAt && (
@@ -298,12 +299,12 @@ const faqSchema =
         </div>
       </header>
 
-      <!-- Visual-First Showcase: Featured Pinterest Image + Prominent CTA Card -->
-      <section class="mb-14 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+      <!-- Visual-First Showcase: Featured Pinterest Image + Prominent CTA Card (CTA first on mobile) -->
+      <section class="mb-10 md:mb-14 grid grid-cols-1 lg:grid-cols-12 gap-6 md:gap-8 items-center">
         {heroPinImage && (
-          <div class="lg:col-span-5 flex justify-center">
+          <div class="lg:col-span-5 flex justify-center order-2 lg:order-1">
             <figure
-              class="w-full max-w-sm rounded-[24px] overflow-hidden border bg-white p-2.5 shadow-md"
+              class="w-full max-w-[260px] sm:max-w-sm rounded-[24px] overflow-hidden border bg-white p-2.5 shadow-md"
               style="border-color: var(--article-card-border);"
             >
               <img
@@ -320,7 +321,7 @@ const faqSchema =
           </div>
         )}
 
-        <div class={heroPinImage ? "lg:col-span-7" : "lg:col-span-12"}>
+        <div class={heroPinImage ? "lg:col-span-7 order-1 lg:order-2" : "lg:col-span-12"}>
           <div
             class="rounded-[24px] bg-white border p-6 sm:p-8 md:p-10 shadow-sm space-y-5"
             style="border-color: var(--article-card-border);"
@@ -332,11 +333,11 @@ const faqSchema =
               <span>Free Printable Pack</span>
             </div>
 
-            <h2 class="font-display font-bold text-2xl sm:text-3xl text-[#383D36] leading-snug m-0">
+            <h2 class="font-display font-bold text-2xl sm:text-3xl text-[#1E293B] leading-snug m-0">
               {ctaTitle}
             </h2>
 
-            <p class="text-sm sm:text-base text-[#383D36]/80 leading-relaxed m-0">
+            <p class="text-sm sm:text-base text-[#1E293B]/80 leading-relaxed m-0">
               {ctaDescription}
             </p>
 
@@ -357,7 +358,7 @@ const faqSchema =
                 id="printable-cta-success"
                 role="status"
                 aria-live="polite"
-                class="hidden w-full rounded-2xl border px-5 py-4 text-sm sm:text-base font-semibold text-[#383D36] shadow-xs"
+                class="hidden w-full rounded-2xl border px-5 py-4 text-sm sm:text-base font-semibold text-[#1E293B] shadow-xs"
                 style="background-color: var(--article-soft); border-color: var(--article-card-border);"
               >
                 <p class="m-0">
@@ -403,7 +404,7 @@ const faqSchema =
                       <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
                     </svg>
                   </span>
-                  <h2 class="font-display font-bold text-xl sm:text-2xl text-[#383D36] m-0">
+                  <h2 class="font-display font-bold text-xl sm:text-2xl text-[#1E293B] m-0">
                     What's Included
                   </h2>
                 </div>
@@ -422,7 +423,7 @@ const faqSchema =
                   {whatsIncludedContent.map((entry, idx) => {
                     const parsed = splitLead(entry, " — ");
                     return (
-                      <li class="rounded-2xl bg-[#FDFBF7] border border-[#EDE6D8] p-4 flex items-start gap-3.5 hover:border-[#DCD3C3] transition-colors">
+                      <li class="rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0] p-4 flex items-start gap-3.5 hover:border-[#E2E8F0] transition-colors">
                         <span
                           class="w-8 h-8 rounded-xl font-mono text-xs font-bold flex items-center justify-center shrink-0 mt-0.5"
                           style="background-color: var(--article-soft); color: var(--article-accent);"
@@ -432,11 +433,11 @@ const faqSchema =
                         <div class="text-sm leading-relaxed">
                           {parsed ? (
                             <>
-                              <strong class="font-display font-bold text-[#383D36]">{parsed.lead}</strong>
-                              <span class="text-[#383D36]/75"> — {parsed.rest}</span>
+                              <strong class="font-display font-bold text-[#1E293B]">{parsed.lead}</strong>
+                              <span class="text-[#1E293B]/75"> — {parsed.rest}</span>
                             </>
                           ) : (
-                            <span class="text-[#383D36]/85">{entry}</span>
+                            <span class="text-[#1E293B]/85">{entry}</span>
                           )}
                         </div>
                       </li>
@@ -444,7 +445,7 @@ const faqSchema =
                   })}
                 </ul>
               ) : (
-                <p class="text-sm sm:text-base text-[#383D36]/85 leading-relaxed m-0">
+                <p class="text-sm sm:text-base text-[#1E293B]/85 leading-relaxed m-0">
                   {whatsIncludedContent}
                 </p>
               )}
@@ -457,7 +458,7 @@ const faqSchema =
               style="background-color: var(--article-soft); border-color: var(--article-card-border);"
             >
               <div
-                class="w-12 h-12 rounded-2xl bg-white border border-[#E5DCCF] flex items-center justify-center shrink-0 shadow-xs"
+                class="w-12 h-12 rounded-2xl bg-white border border-[#E2E8F0] flex items-center justify-center shrink-0 shadow-xs"
                 style="color: var(--article-accent);"
               >
                 <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
@@ -465,17 +466,17 @@ const faqSchema =
                 </svg>
               </div>
               <div class="space-y-1.5">
-                <h2 class="font-display font-bold text-xl sm:text-2xl text-[#383D36] m-0">
+                <h2 class="font-display font-bold text-xl sm:text-2xl text-[#1E293B] m-0">
                   Who Is This Printable For?
                 </h2>
                 {Array.isArray(whoIsThisForContent) ? (
-                  <ul class="space-y-1 text-sm sm:text-base text-[#383D36]/85 m-0 p-0 list-none">
+                  <ul class="space-y-1 text-sm sm:text-base text-[#1E293B]/85 m-0 p-0 list-none">
                     {whoIsThisForContent.map((entry) => (
                       <li>{entry}</li>
                     ))}
                   </ul>
                 ) : (
-                  <p class="text-sm sm:text-base text-[#383D36]/85 leading-relaxed m-0">
+                  <p class="text-sm sm:text-base text-[#1E293B]/85 leading-relaxed m-0">
                     {whoIsThisForContent}
                   </p>
                 )}
@@ -497,7 +498,7 @@ const faqSchema =
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
                   </svg>
                 </span>
-                <h2 class="font-display font-bold text-xl sm:text-2xl text-[#383D36] m-0">
+                <h2 class="font-display font-bold text-xl sm:text-2xl text-[#1E293B] m-0">
                   How to Use These Worksheets
                 </h2>
               </div>
@@ -507,7 +508,7 @@ const faqSchema =
                   {howToUseContent.map((entry, idx) => {
                     const parsed = splitLead(entry, ". ");
                     return (
-                      <li class="rounded-2xl bg-[#FDFBF7] border border-[#EDE6D8] p-5 flex flex-col gap-3 hover:border-[#DCD3C3] transition-colors">
+                      <li class="rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0] p-5 flex flex-col gap-3 hover:border-[#E2E8F0] transition-colors">
                         <span
                           class="w-7 h-7 rounded-full text-xs font-mono font-bold text-white flex items-center justify-center shrink-0"
                           style="background-color: var(--article-accent);"
@@ -517,15 +518,15 @@ const faqSchema =
                         <div class="text-sm leading-relaxed">
                           {parsed ? (
                             <>
-                              <strong class="block font-display font-bold text-[#383D36] mb-1">
+                              <strong class="block font-display font-bold text-[#1E293B] mb-1">
                                 {parsed.lead}
                               </strong>
-                              <span class="block text-[#383D36]/75 leading-relaxed">
+                              <span class="block text-[#1E293B]/75 leading-relaxed">
                                 {parsed.rest}
                               </span>
                             </>
                           ) : (
-                            <span class="text-[#383D36]/85">{entry}</span>
+                            <span class="text-[#1E293B]/85">{entry}</span>
                           )}
                         </div>
                       </li>
@@ -533,7 +534,7 @@ const faqSchema =
                   })}
                 </ol>
               ) : (
-                <p class="text-sm sm:text-base text-[#383D36]/85 leading-relaxed m-0">
+                <p class="text-sm sm:text-base text-[#1E293B]/85 leading-relaxed m-0">
                   {howToUseContent}
                 </p>
               )}
@@ -548,16 +549,16 @@ const faqSchema =
       {sections.length > 0 && (
         <div class="my-10 space-y-6">
           {sections.map((section: { title: string; content: string }) => (
-            <div class="bg-white p-6 md:p-8 rounded-[18px] border border-[#E5DCCF] shadow-xs">
-              <h2 class="font-display font-bold text-2xl text-[#383D36] mb-3 mt-0">{section.title}</h2>
-              <div class="prose text-[#383D36]/85 leading-relaxed" set:html={section.content} />
+            <div class="bg-white p-6 md:p-8 rounded-[18px] border border-[#E2E8F0] shadow-xs">
+              <h2 class="font-display font-bold text-2xl text-[#1E293B] mb-3 mt-0">{section.title}</h2>
+              <div class="prose text-[#1E293B]/85 leading-relaxed" set:html={section.content} />
             </div>
           ))}
         </div>
       )}
 
       {hasBody && (
-        <div class="prose prose-lg max-w-none my-10 prose-headings:font-display prose-headings:font-bold prose-headings:text-[#383D36] prose-p:text-[#383D36] prose-p:leading-relaxed prose-a:text-[#365C4B] hover:prose-a:underline">
+        <div class="prose prose-lg max-w-none my-10 prose-headings:font-display prose-headings:font-bold prose-headings:text-[#1E293B] prose-p:text-[#1E293B] prose-p:leading-relaxed prose-a:text-[#0D9488] hover:prose-a:underline">
           <slot />
         </div>
       )}

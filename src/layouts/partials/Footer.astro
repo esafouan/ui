@@ -6,24 +6,24 @@ import menu from "@/config/menu.json";
 import config from "@/config/config.json";
 ---
 
-<footer class="w-full bg-[#F8F2E7] border-t border-[#E5DCCF] mt-20">
+<footer class="w-full bg-white border-t border-[#E2E8F0] mt-20">
   
   {/* Newsletter Pre-Footer */}
-  <div class="w-full bg-[#E8E0D1] py-12 px-4 md:px-8 border-b border-[#DCD3C3]">
+  <div class="w-full bg-gradient-to-br from-[#F0FDFA] via-[#F8FAFC] to-[#EFF6FF] py-12 px-4 md:px-8 border-b border-[#E2E8F0]">
     <div class="container mx-auto max-w-4xl text-center">
-      <div class="w-12 h-12 rounded-2xl bg-white text-[#383D36] flex items-center justify-center mx-auto mb-3 shadow-xs border border-[#E5DCCF]">
-        <Icon name="mail" class="w-6 h-6 text-[#365C4B]" />
+      <div class="w-12 h-12 rounded-2xl bg-white text-[#1E293B] flex items-center justify-center mx-auto mb-3 shadow-xs border border-[#E2E8F0]">
+        <Icon name="mail" class="w-6 h-6 text-[#0D9488]" />
       </div>
-      <h3 class="font-display font-bold text-2xl md:text-3xl text-[#383D36] mb-2">
+      <h3 class="font-display font-bold text-2xl md:text-3xl text-[#1E293B] mb-2">
         Get Fresh Printable Ideas Delivered to Your Inbox
       </h3>
-      <p class="text-sm md:text-base text-[#5D635A] max-w-xl mx-auto mb-6">
+      <p class="text-sm md:text-base text-[#475569] max-w-xl mx-auto mb-6">
         Free worksheets, early childhood activity packs, and creative printables for home and classroom. No spam, ever.
       </p>
 
       <NewsletterForm variant="footer" />
-      <p class="text-xs text-[#5D635A] mt-3">
-        By subscribing, you agree to our <a href="/privacy-policy/" class="underline hover:text-[#383D36]">Privacy Policy</a>. Intended for parents &amp; educators.
+      <p class="text-xs text-[#475569] mt-3">
+        By subscribing, you agree to our <a href="/privacy-policy/" class="underline hover:text-[#1E293B]">Privacy Policy</a>. Intended for parents &amp; educators.
       </p>
     </div>
   </div>
@@ -35,18 +35,18 @@ import config from "@/config/config.json";
       {/* Brand Column (Span 4) */}
       <div class="lg:col-span-4 space-y-4">
         <Logo />
-        <p class="text-xs font-bold text-[#365C4B] tracking-wider uppercase font-mono">
+        <p class="text-xs font-bold text-[#0D9488] tracking-wider uppercase font-mono">
           {config.site.tagline}
         </p>
-        <p class="text-sm text-[#5D635A] leading-relaxed max-w-sm">
+        <p class="text-sm text-[#475569] leading-relaxed max-w-sm">
           Wondoodle is a creative educational destination providing 100% free, ink-friendly preschool printables, scissor cutting practice, dinosaur math, and hands-on activities for parents, teachers, and homeschool families.
         </p>
         <div class="pt-2">
           <a 
             href={`mailto:${config.contactinfo.email}`} 
-            class="inline-flex items-center gap-2 text-sm font-bold text-[#383D36] hover:text-[#365C4B] hover:underline"
+            class="inline-flex items-center gap-2 text-sm font-bold text-[#1E293B] hover:text-[#0D9488] hover:underline"
           >
-            <svg class="w-4 h-4 text-[#365C4B]" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <svg class="w-4 h-4 text-[#0D9488]" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
             </svg>
             <span>{config.contactinfo.email}</span>
@@ -56,37 +56,37 @@ import config from "@/config/config.json";
 
       {/* Main Categories Column (Span 3) */}
       <div class="lg:col-span-3">
-        <h4 class="font-display font-bold text-base text-[#383D36] mb-4 tracking-tight">
+        <h4 class="font-display font-bold text-base text-[#1E293B] mb-4 tracking-tight">
           Main Categories
         </h4>
         <ul class="space-y-2.5 text-sm">
           <li>
-            <a href="/animal-printables/" class="text-[#5D635A] hover:text-[#365C4B] transition-colors">
+            <a href="/animal-printables/" class="text-[#475569] hover:text-[#0D9488] transition-colors">
               Animal Printables
             </a>
           </li>
           <li>
-            <a href="/fine-motor-activities/" class="text-[#5D635A] hover:text-[#365C4B] transition-colors">
+            <a href="/fine-motor-activities/" class="text-[#475569] hover:text-[#0D9488] transition-colors">
               Fine Motor Activities
             </a>
           </li>
           <li>
-            <a href="/alphabet-and-numbers/" class="text-[#5D635A] hover:text-[#365C4B] transition-colors">
+            <a href="/alphabet-and-numbers/" class="text-[#475569] hover:text-[#0D9488] transition-colors">
               Alphabet &amp; Numbers
             </a>
           </li>
           <li>
-            <a href="/preschool-worksheets/" class="text-[#5D635A] hover:text-[#365C4B] transition-colors">
+            <a href="/preschool-worksheets/" class="text-[#475569] hover:text-[#0D9488] transition-colors">
               Preschool Worksheets
             </a>
           </li>
           <li>
-            <a href="/coloring-and-crafts/" class="text-[#5D635A] hover:text-[#365C4B] transition-colors">
+            <a href="/coloring-and-crafts/" class="text-[#475569] hover:text-[#0D9488] transition-colors">
               Coloring &amp; Crafts
             </a>
           </li>
           <li>
-            <a href="/seasonal-activities/" class="text-[#5D635A] hover:text-[#365C4B] transition-colors">
+            <a href="/seasonal-activities/" class="text-[#475569] hover:text-[#0D9488] transition-colors">
               Seasonal &amp; Holiday Activities
             </a>
           </li>
@@ -95,32 +95,32 @@ import config from "@/config/config.json";
 
       {/* Quick Links Column (Span 2) */}
       <div class="lg:col-span-2">
-        <h4 class="font-display font-bold text-base text-[#383D36] mb-4 tracking-tight">
+        <h4 class="font-display font-bold text-base text-[#1E293B] mb-4 tracking-tight">
           About &amp; Explore
         </h4>
         <ul class="space-y-2.5 text-sm">
           <li>
-            <a href="/about/" class="text-[#5D635A] hover:text-[#365C4B] transition-colors">
+            <a href="/about/" class="text-[#475569] hover:text-[#0D9488] transition-colors">
               About Wondoodle
             </a>
           </li>
           <li>
-            <a href="/search/" class="text-[#5D635A] hover:text-[#365C4B] transition-colors">
+            <a href="/search/" class="text-[#475569] hover:text-[#0D9488] transition-colors">
               Search Printables
             </a>
           </li>
           <li>
-            <a href="/#learning-activities" class="text-[#5D635A] hover:text-[#365C4B] transition-colors">
-              Learning Activities
+            <a href="/#categories" class="text-[#475569] hover:text-[#0D9488] transition-colors">
+              Browse Categories
             </a>
           </li>
           <li>
-            <a href="/#popular-printables" class="text-[#5D635A] hover:text-[#365C4B] transition-colors">
+            <a href="/#popular-printables" class="text-[#475569] hover:text-[#0D9488] transition-colors">
               Popular Printables
             </a>
           </li>
           <li>
-            <a href="/contact/" class="text-[#5D635A] hover:text-[#365C4B] transition-colors">
+            <a href="/contact/" class="text-[#475569] hover:text-[#0D9488] transition-colors">
               Contact
             </a>
           </li>
@@ -129,13 +129,13 @@ import config from "@/config/config.json";
 
       {/* Trust & Legal Column (Span 3) */}
       <div class="lg:col-span-3">
-        <h4 class="font-display font-bold text-base text-[#383D36] mb-4 tracking-tight">
+        <h4 class="font-display font-bold text-base text-[#1E293B] mb-4 tracking-tight">
           Trust &amp; Legal
         </h4>
         <ul class="space-y-2.5 text-sm">
           {menu.legal.map((item) => (
             <li>
-              <a href={item.url} class="text-[#5D635A] hover:text-[#365C4B] transition-colors">
+              <a href={item.url} class="text-[#475569] hover:text-[#0D9488] transition-colors">
                 {item.name}
               </a>
             </li>
@@ -147,18 +147,18 @@ import config from "@/config/config.json";
   </div>
 
   {/* Copyright Bar */}
-  <div class="w-full bg-[#E8E0D1] py-6 px-4 md:px-8 border-t border-[#DCD3C3]">
-    <div class="container mx-auto flex flex-col sm:flex-row items-center justify-between text-xs text-[#5D635A] gap-4">
+  <div class="w-full bg-[#F1F5F9] py-6 px-4 md:px-8 border-t border-[#E2E8F0]">
+    <div class="container mx-auto flex flex-col sm:flex-row items-center justify-between text-xs text-[#475569] gap-4">
       <p>
         {config.params.copyright} All educational printables are provided for personal and classroom educational use.
       </p>
       <div class="flex items-center gap-6">
-        <a href="/privacy-policy/" class="hover:text-[#383D36] transition-colors">Privacy</a>
-        <a href="/terms-of-use/" class="hover:text-[#383D36] transition-colors">Terms</a>
-        <a href="/disclaimer/" class="hover:text-[#383D36] transition-colors">Disclaimer</a>
+        <a href="/privacy-policy/" class="hover:text-[#1E293B] transition-colors">Privacy</a>
+        <a href="/terms-of-use/" class="hover:text-[#1E293B] transition-colors">Terms</a>
+        <a href="/disclaimer/" class="hover:text-[#1E293B] transition-colors">Disclaimer</a>
         <button 
           onclick="window.scrollTo({top: 0, behavior: 'smooth'})" 
-          class="font-bold text-[#383D36] hover:text-[#365C4B] hover:underline flex items-center gap-1 cursor-pointer"
+          class="font-bold text-[#1E293B] hover:text-[#0D9488] hover:underline flex items-center gap-1 cursor-pointer"
         >
           <span>Top</span>
           <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">

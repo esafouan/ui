@@ -12,22 +12,22 @@ const { items } = Astro.props;
 ---
 
 <nav aria-label="Breadcrumb" class="py-2.5">
-  <ol class="flex flex-wrap items-center gap-1.5 text-xs md:text-sm font-medium text-[#383D36]/75">
+  <ol class="flex flex-wrap items-center gap-1.5 text-xs md:text-sm font-medium text-[#1E293B]/75">
     {items.map((crumb, index) => {
       const isLast = index === items.length - 1;
       return (
         <li class="inline-flex items-center gap-1.5">
           {index > 0 && (
-            <svg class="w-3.5 h-3.5 text-[#365C4B]/60 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <svg class="w-3.5 h-3.5 text-[#0D9488]/60 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7" />
             </svg>
           )}
           {isLast ? (
-            <span class="text-[#383D36] font-bold truncate max-w-[240px] sm:max-w-md" aria-current="page">
+            <span class="text-[#1E293B] font-bold truncate max-w-[240px] sm:max-w-md" aria-current="page">
               {crumb.name}
             </span>
           ) : (
-            <a href={crumb.url} class="text-[#383D36] hover:text-[#365C4B] hover:underline">
+            <a href={crumb.url} class="text-[#1E293B] hover:text-[#0D9488] hover:underline">
               {crumb.name}
             </a>
           )}

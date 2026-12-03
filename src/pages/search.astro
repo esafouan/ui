@@ -4,6 +4,7 @@ import Base from "@/layouts/Base.astro";
 import Breadcrumbs from "@/components/Breadcrumbs.astro";
 import { getCollection } from "astro:content";
 import { getCategoryUrl, getCategoryName } from "@/lib/utils/categoryMap";
+import { getPrintablePageCount } from "@/lib/utils/printableMeta";
 import { isPrintablePublished } from "@/lib/utils/contentFilters";
 import config from "@/config/config.json";
 
@@ -22,6 +23,7 @@ const searchList = printables.map((item) => {
     data: {
       ...item.data,
       categoryName: catName,
+      pageCount: getPrintablePageCount(item.data),
     },
     content: `${item.data.title} ${item.data.description} ${catName} ${item.data.skills?.join(" ")} ${item.data.tags?.join(" ")}`,
   };
@@ -35,17 +37,17 @@ const canonicalUrl = `${config.site.base_url}/search/`;
   description="Search Wondoodle's collection of free educational worksheets, scissor cutting practice, dinosaur math, and preschool activities."
   canonical={canonicalUrl}
 >
-  <div class="w-full bg-[#F8F2E7] pb-24">
+  <div class="w-full bg-[#FAFBFD] pb-24">
     <!-- Header -->
-    <section class="bg-[#EAE3D2] border-b border-[#E5DCCF] pt-8 pb-12 text-center">
+    <section class="bg-[#F1F5F9] border-b border-[#E2E8F0] pt-8 pb-12 text-center">
       <div class="container mx-auto px-4 max-w-4xl">
         <div class="flex justify-center mb-2">
           <Breadcrumbs items={breadcrumbs} />
         </div>
-        <h1 class="font-display font-bold text-3xl sm:text-4xl text-[#383D36] mb-2">
+        <h1 class="font-display font-bold text-3xl sm:text-4xl text-[#1E293B] mb-2">
           Search Educational Printables
         </h1>
-        <p class="text-sm sm:text-base text-[#383D36]/80 max-w-md mx-auto">
+        <p class="text-sm sm:text-base text-[#1E293B]/80 max-w-md mx-auto">
           Quickly find worksheets, scissor skills strips, and hands-on activities for little learners.
         </p>
       </div>

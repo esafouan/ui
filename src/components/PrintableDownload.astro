@@ -25,7 +25,7 @@ const displayTitle = title || pdf.title || "Printable Activity Pack";
 
 <section 
   id="download-printable"
-  class="my-14 p-6 sm:p-8 md:p-10 rounded-[20px] bg-[#E8E0D1] border-2 border-[#E5DCCF] shadow-md scroll-mt-24"
+  class="my-14 p-6 sm:p-8 md:p-10 rounded-[20px] bg-[#F1F5F9] border-2 border-[#E2E8F0] shadow-md scroll-mt-24"
 >
   <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
     
@@ -39,7 +39,7 @@ const displayTitle = title || pdf.title || "Printable Activity Pack";
             class="w-full h-auto object-cover rounded-lg"
             loading="lazy"
           />
-          <div class="absolute top-5 left-5 bg-[#365C4B] text-white font-mono text-[11px] font-bold px-3 py-1 rounded-full shadow-sm">
+          <div class="absolute top-5 left-5 bg-[#0D9488] text-white font-mono text-[11px] font-bold px-3 py-1 rounded-full shadow-sm">
             {pdf.pageCount} Pages • Verified PDF
           </div>
         </div>
@@ -49,36 +49,36 @@ const displayTitle = title || pdf.title || "Printable Activity Pack";
     <!-- Right/Center Column: Download Information -->
     <div class={coverImage ? "lg:col-span-7 space-y-4 text-center lg:text-left" : "lg:col-span-12 space-y-4 text-center"}>
       
-      <div class="inline-flex items-center gap-2 bg-[#365C4B] text-white font-mono text-xs font-bold uppercase tracking-wider px-4 py-1.5 rounded-full shadow-xs">
-        <svg class="w-3.5 h-3.5 text-[#F2D28B] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+      <div class="inline-flex items-center gap-2 bg-[#0D9488] text-white font-mono text-xs font-bold uppercase tracking-wider px-4 py-1.5 rounded-full shadow-xs">
+        <svg class="w-3.5 h-3.5 text-[#FDE68A] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
         <span>Instant Free Download</span>
         <span>•</span>
         <span>No Sign-Up Needed</span>
       </div>
 
-      <h2 class="font-display font-bold text-2xl sm:text-3xl md:text-4xl text-[#383D36] leading-tight m-0">
+      <h2 class="font-display font-bold text-2xl sm:text-3xl md:text-4xl text-[#1E293B] leading-tight m-0">
         Download: {displayTitle}
       </h2>
 
-      <p class="text-sm md:text-base text-[#383D36]/80 leading-relaxed max-w-xl mx-auto lg:mx-0">
+      <p class="text-sm md:text-base text-[#1E293B]/80 leading-relaxed max-w-xl mx-auto lg:mx-0">
         Includes all <strong>{pdf.pageCount} verified printable sheets</strong> formatted in ink-friendly high-resolution vector PDF for {paperSize} paper.
       </p>
 
       <!-- Verified Specs Pill Row -->
-      <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3 text-xs font-mono text-[#383D36] pt-2">
-        <span class="bg-white py-1.5 px-3 rounded-lg border border-[#E5DCCF] font-bold">
+      <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3 text-xs font-mono text-[#1E293B] pt-2">
+        <span class="bg-white py-1.5 px-3 rounded-lg border border-[#E2E8F0] font-bold">
           📄 {pdf.pageCount} Sheets
         </span>
-        <span class="bg-white py-1.5 px-3 rounded-lg border border-[#E5DCCF] font-bold">
+        <span class="bg-white py-1.5 px-3 rounded-lg border border-[#E2E8F0] font-bold">
           📏 {paperSize}
         </span>
         {pdf.fileSize && (
-          <span class="bg-white py-1.5 px-3 rounded-lg border border-[#E5DCCF] font-bold">
+          <span class="bg-white py-1.5 px-3 rounded-lg border border-[#E2E8F0] font-bold">
             💾 {pdf.fileSize}
           </span>
         )}
         {ageRange.length > 0 && (
-          <span class="bg-white py-1.5 px-3 rounded-lg border border-[#E5DCCF] font-bold">
+          <span class="bg-white py-1.5 px-3 rounded-lg border border-[#E2E8F0] font-bold">
             👶 {ageRange[0]}
           </span>
         )}
@@ -91,7 +91,7 @@ const displayTitle = title || pdf.title || "Printable Activity Pack";
           download
           target="_blank"
           rel="noopener"
-          class="w-full sm:w-auto inline-flex items-center justify-center gap-3 bg-[#365C4B] hover:bg-[#284437] text-white font-display font-bold text-lg md:text-xl px-8 py-4 rounded-full shadow-lg hover:scale-102 active:scale-98 transition-all cursor-pointer"
+          class="w-full sm:w-auto inline-flex items-center justify-center gap-3 bg-[#0D9488] hover:bg-[#0F766E] text-white font-display font-bold text-lg md:text-xl px-8 py-4 rounded-full shadow-lg hover:scale-102 active:scale-98 transition-all cursor-pointer"
         >
           <svg class="w-5 h-5 animate-bounce shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
@@ -101,14 +101,14 @@ const displayTitle = title || pdf.title || "Printable Activity Pack";
 
         <a
           href="#worksheet-gallery"
-          class="text-xs font-mono font-bold text-[#383D36] hover:text-[#365C4B] hover:underline py-2"
+          class="text-xs font-mono font-bold text-[#1E293B] hover:text-[#0D9488] hover:underline py-2"
         >
           Preview all sheets first &uarr;
         </a>
       </div>
 
       <!-- Free License Note -->
-      <p class="text-[11px] sm:text-xs text-[#383D36]/70 pt-2 m-0 max-w-lg">
+      <p class="text-[11px] sm:text-xs text-[#1E293B]/70 pt-2 m-0 max-w-lg">
         100% Free for personal home and single-classroom use. Sized for home printing with generous margins.
       </p>
 

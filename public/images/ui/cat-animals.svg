@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" fill="none">
+  <rect width="800" height="800" fill="#ECFDF5"/>
+  <circle cx="400" cy="410" r="275" fill="#D1FAE5" opacity="0.65"/>
+  <!-- Cute Printable Sheet Card -->
+  <g transform="translate(225 185) rotate(-4 175 215)">
+    <rect x="8" y="14" width="340" height="420" rx="28" fill="#A7F3D0"/>
+    <rect width="340" height="420" rx="28" fill="#FFFFFF" stroke="#334155" stroke-width="10"/>
+    <!-- Paw Print Icon on Sheet -->
+    <circle cx="170" cy="240" r="34" fill="#60A5FA" stroke="#334155" stroke-width="8"/>
+    <circle cx="122" cy="190" r="16" fill="#60A5FA" stroke="#334155" stroke-width="7"/>
+    <circle cx="156" cy="168" r="16" fill="#60A5FA" stroke="#334155" stroke-width="7"/>
+    <circle cx="192" cy="170" r="16" fill="#60A5FA" stroke="#334155" stroke-width="7"/>
+    <circle cx="222" cy="194" r="16" fill="#60A5FA" stroke="#334155" stroke-width="7"/>
+    <line x1="72" y1="322" x2="268" y2="322" stroke="#CBD5E1" stroke-width="12" stroke-linecap="round"/>
+    <line x1="100" y1="358" x2="240" y2="358" stroke="#CBD5E1" stroke-width="12" stroke-linecap="round"/>
+  </g>
+  <!-- Cute Smiling Baby Dino (Bottom Left) -->
+  <g transform="translate(115 385)">
+    <path d="M55 155 C45 90, 95 45, 155 55 C210 64, 240 112, 232 168 L220 225 C216 245, 192 252, 178 238 L166 226 L132 226 L120 240 C104 252, 82 245, 78 225 Z" fill="#34D399" stroke="#334155" stroke-width="10" stroke-linejoin="round"/>
+    <!-- Dino Spikes -->
+    <path d="M98 52 L114 26 L134 50" fill="#FBBF24" stroke="#334155" stroke-width="8" stroke-linejoin="round"/>
+    <path d="M148 52 L172 28 L186 58" fill="#FBBF24" stroke="#334155" stroke-width="8" stroke-linejoin="round"/>
+    <ellipse cx="145" cy="175" rx="46" ry="38" fill="#A7F3D0"/>
+    <circle cx="122" cy="116" r="10" fill="#1E293B"/>
+    <circle cx="174" cy="116" r="10" fill="#1E293B"/>
+    <ellipse cx="104" cy="130" rx="11" ry="7" fill="#FB7185" opacity="0.75"/>
+    <ellipse cx="192" cy="130" rx="11" ry="7" fill="#FB7185" opacity="0.75"/>
+    <path d="M135 128 Q148 140 161 128" stroke="#1E293B" stroke-width="7" stroke-linecap="round"/>
+  </g>
+  <!-- Cute Cow Head Badge (Top Right) -->
+  <g transform="translate(460 190)">
+    <ellipse cx="105" cy="115" rx="92" ry="82" fill="#FFFFFF" stroke="#334155" stroke-width="10"/>
+    <!-- Ears & Horns -->
+    <ellipse cx="18" cy="86" rx="28" ry="18" transform="rotate(-22 18 86)" fill="#FFFFFF" stroke="#334155" stroke-width="9"/>
+    <ellipse cx="192" cy="86" rx="28" ry="18" transform="rotate(22 192 86)" fill="#FFFFFF" stroke="#334155" stroke-width="9"/>
+    <path d="M44 48 Q30 14 60 22 Q72 28 70 46 Z" fill="#FDE68A" stroke="#334155" stroke-width="8" stroke-linejoin="round"/>
+    <path d="M166 48 Q180 14 150 22 Q138 28 140 46 Z" fill="#FDE68A" stroke="#334155" stroke-width="8" stroke-linejoin="round"/>
+    <!-- Spots -->
+    <path d="M128 38 C165 44, 185 78, 174 102 C152 108, 128 84, 128 38 Z" fill="#334155" opacity="0.88"/>
+    <circle cx="72" cy="102" r="9" fill="#1E293B"/>
+    <circle cx="138" cy="102" r="9" fill="#1E293B"/>
+    <!-- Pink Muzzle -->
+    <ellipse cx="105" cy="150" rx="58" ry="36" fill="#FDA4AF" stroke="#334155" stroke-width="8"/>
+    <circle cx="84" cy="144" r="6" fill="#334155"/>
+    <circle cx="126" cy="144" r="6" fill="#334155"/>
+    <path d="M92 162 Q105 172 118 162" stroke="#334155" stroke-width="6" stroke-linecap="round"/>
+  </g>
+  <!-- Crayons Bottom Right -->
+  <g transform="translate(520 470) rotate(12)">
+    <rect x="0" y="34" width="44" height="146" rx="10" fill="#FB7185" stroke="#334155" stroke-width="8"/>
+    <path d="M6 34 L22 0 L38 34 Z" fill="#FB7185" stroke="#334155" stroke-width="8" stroke-linejoin="round"/>
+    <rect x="0" y="66" width="44" height="16" fill="#334155"/>
+    <rect x="0" y="138" width="44" height="16" fill="#334155"/>
+  </g>
+  <g transform="translate(585 485) rotate(22)">
+    <rect x="0" y="34" width="44" height="140" rx="10" fill="#FBBF24" stroke="#334155" stroke-width="8"/>
+    <path d="M6 34 L22 0 L38 34 Z" fill="#FBBF24" stroke="#334155" stroke-width="8" stroke-linejoin="round"/>
+    <rect x="0" y="66" width="44" height="16" fill="#334155"/>
+    <rect x="0" y="132" width="44" height="16" fill="#334155"/>
+  </g>
+</svg>

@@ -42,7 +42,7 @@ const formattedDate = new Date(publishedAt).toLocaleDateString("en-US", {
   <div class="flex flex-wrap items-center gap-2.5 my-4">
     <a
       href={categoryUrl}
-      class="inline-block bg-[#E8E0D1] text-[#383D36] font-mono text-xs font-bold uppercase tracking-wider px-3.5 py-1.5 rounded-full hover:bg-[#A9B98B]/30 transition-colors"
+      class="inline-block bg-[#F1F5F9] text-[#1E293B] font-mono text-xs font-bold uppercase tracking-wider px-3.5 py-1.5 rounded-full hover:bg-[#5EEAD4]/30 transition-colors"
     >
       {categoryName}
     </a>
@@ -50,35 +50,35 @@ const formattedDate = new Date(publishedAt).toLocaleDateString("en-US", {
     {subcategory && (
       <a
         href={`${categoryUrl}${subcategory.toLowerCase().replace(/[^a-z0-9]/g, "-").replace(/-+/g, "-").replace(/^-|-$/g, "")}/`}
-        class="inline-block bg-white border border-[#E5DCCF] text-[#383D36] font-mono text-xs font-semibold px-3 py-1.5 rounded-full hover:border-[#365C4B] hover:text-[#365C4B] transition-colors"
+        class="inline-block bg-white border border-[#E2E8F0] text-[#1E293B] font-mono text-xs font-semibold px-3 py-1.5 rounded-full hover:border-[#0D9488] hover:text-[#0D9488] transition-colors"
       >
         {subcategory}
       </a>
     )}
 
     {ageRange.length > 0 && (
-      <span class="inline-block bg-[#F8F2E7] border border-[#E5DCCF] text-[#383D36] font-mono text-xs font-semibold px-3 py-1.5 rounded-full">
+      <span class="inline-block bg-[#FAFBFD] border border-[#E2E8F0] text-[#1E293B] font-mono text-xs font-semibold px-3 py-1.5 rounded-full">
         {ageRange.join(" • ")}
       </span>
     )}
 
     {duration && (
-      <span class="inline-block bg-white border border-[#E5DCCF] text-[#383D36]/70 font-mono text-xs px-3 py-1.5 rounded-full">
+      <span class="inline-block bg-white border border-[#E2E8F0] text-[#1E293B]/70 font-mono text-xs px-3 py-1.5 rounded-full">
         ⏱ {duration}
       </span>
     )}
   </div>
 
-  <h1 class="font-display font-bold text-3xl sm:text-4xl lg:text-5xl text-[#383D36] leading-tight mb-4">
+  <h1 class="font-display font-bold text-3xl sm:text-4xl lg:text-5xl text-[#1E293B] leading-tight mb-4">
     {title}
   </h1>
 
-  <p class="text-lg md:text-xl text-[#383D36]/75 leading-relaxed max-w-3xl mb-6">
+  <p class="text-lg md:text-xl text-[#1E293B]/75 leading-relaxed max-w-3xl mb-6">
     {description}
   </p>
 
-  <div class="flex flex-wrap items-center gap-3 text-xs md:text-sm text-[#383D36]/60 pt-2 border-t border-[#E5DCCF]">
-    <span class="font-semibold text-[#383D36]">By {author}</span>
+  <div class="flex flex-wrap items-center gap-3 text-xs md:text-sm text-[#1E293B]/60 pt-2 border-t border-[#E2E8F0]">
+    <span class="font-semibold text-[#1E293B]">By {author}</span>
     <span>•</span>
     <time datetime={new Date(publishedAt).toISOString()}>{formattedDate}</time>
     {updatedAt && (

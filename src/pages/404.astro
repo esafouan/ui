@@ -8,38 +8,27 @@ import DecorativeShape from "@/components/DecorativeShape.astro";
   description="The page you are looking for does not exist or has been moved. Explore Wondoodle's free educational printables."
   noindex={true}
 >
-  <section class="py-20 md:py-28 bg-[#F8F2E7] relative overflow-hidden">
-    <!-- Decorative background elements -->
-    <div class="absolute top-12 left-10 opacity-30 pointer-events-none hidden sm:block">
-      <DecorativeShape name="cloud" size="w-20 h-12" color="#A9B98B" />
-    </div>
-    <div class="absolute bottom-16 right-12 opacity-30 pointer-events-none hidden sm:block">
-      <DecorativeShape name="flower" size="w-14 h-14" color="#F2D28B" />
-    </div>
-    <div class="absolute top-20 right-24 opacity-35 pointer-events-none hidden md:block">
-      <DecorativeShape name="star" size="w-8 h-8" color="#E9A69B" />
-    </div>
-
+  <section class="py-16 md:py-24 bg-white relative overflow-hidden">
     <div class="container mx-auto px-4 max-w-2xl text-center relative z-10">
-      <div class="max-w-xs sm:max-w-sm mx-auto mb-8">
+      <div class="max-w-xs sm:max-w-sm mx-auto mb-6 rounded-3xl overflow-hidden">
         <img
-          src="/images/illustrations/404-illustration.svg"
-          alt="Playful lost in learning illustration"
-          class="w-full h-auto drop-shadow-sm"
+          src="/images/ui/404-lost.png"
+          alt="Playful paper airplane lost on the trail illustration"
+          class="w-full h-auto"
           width="360"
-          height="240"
+          height="270"
         />
       </div>
 
-      <span class="inline-block bg-[#EAE3D2] text-[#365C4B] font-mono text-xs font-bold uppercase tracking-wider px-3.5 py-1.5 rounded-full mb-3">
+      <span class="inline-block bg-[#F1F5F9] text-[#0D9488] font-mono text-xs font-bold uppercase tracking-wider px-3.5 py-1.5 rounded-full mb-3">
         Error 404
       </span>
 
-      <h1 class="font-display font-bold text-3xl sm:text-4xl lg:text-5xl text-[#383D36] mb-4">
+      <h1 class="font-display font-bold text-3xl sm:text-4xl lg:text-5xl text-[#1E293B] mb-4">
         Oops! Page Wandered Off
       </h1>
 
-      <p class="text-base sm:text-lg text-[#383D36]/80 leading-relaxed max-w-lg mx-auto mb-8">
+      <p class="text-base sm:text-lg text-[#1E293B]/80 leading-relaxed max-w-lg mx-auto mb-8">
         It looks like this printable page wandered off the trail! Don't worry, our library is packed with fun worksheets and hands-on learning activities.
       </p>
 

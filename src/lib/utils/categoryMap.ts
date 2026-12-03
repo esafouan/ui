@@ -4,6 +4,7 @@ export {
   getCategorySlug,
   getCategoryUrl,
   getCategoryName,
+  getSubcategoryLabel,
   getCategoryBySlug,
   getAllCategories,
   getArticlesForCategory,
