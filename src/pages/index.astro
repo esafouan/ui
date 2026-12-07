@@ -223,9 +223,18 @@ const canonicalUrl = `${config.site.base_url}/`;
           </div>
         </div>
 
-        <!-- Single unified grid of all published printables -->
+        <!-- Latest 6 published printables on homepage to keep scroll & mobile payload lean -->
         {sortedPrintables.length > 0 ? (
-          <ArticleGrid articles={sortedPrintables} columns={3} />
+          <>
+            <ArticleGrid articles={sortedPrintables.slice(0, 6)} columns={3} />
+            {sortedPrintables.length > 6 && (
+              <div class="mt-10 text-center">
+                <a href="/search/" class="btn btn-primary text-sm sm:text-base px-7 py-3">
+                  Browse All {sortedPrintables.length} Printable Packs &rarr;
+                </a>
+              </div>
+            )}
+          </>
         ) : (
           <div class="text-center py-12 px-6 bg-white rounded-[20px] border border-dashed border-[#5EEAD4] shadow-xs">
             <p class="text-sm text-[#1E293B]/75">
