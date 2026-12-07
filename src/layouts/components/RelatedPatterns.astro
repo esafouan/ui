@@ -3,6 +3,7 @@ import { getCollection } from 'astro:content';
 import type { CollectionEntry } from 'astro:content';
 import { getCategoryUrl, getCategoryName } from "@/lib/utils/categoryMap";
 import { getPrintablePageCount } from "@/lib/utils/printableMeta";
+import { withAssetVersion } from "@/lib/utils/imageUrl";
 import { isPrintablePublished } from "@/lib/utils/contentFilters";
 
 interface Props {
@@ -41,13 +42,13 @@ if (relatedItems.length === 0) return null;
         href={`${getCategoryUrl(item.data.category)}${item.data.slug}/`}
         class="block group relative overflow-hidden rounded-[20px] border border-[#E2E8F0] focus:ring-2 focus:ring-[#0D9488] outline-none h-full bg-white shadow-xs hover:shadow-md transition"
       >
-        <div class="aspect-[4/3] bg-[#F8FAFC] relative border-b border-[#E2E8F0] overflow-hidden">
+        <div class="aspect-[4/5] bg-[#FFFFFF] p-2.5 relative border-b border-[#E2E8F0] overflow-hidden">
           <img
-            src={item.data.featuredImage?.src || "/images/brand/wondoodle-og.png"}
+            src={withAssetVersion(item.data.featuredImage?.src || "/images/brand/wondoodle-og.png")}
             alt={item.data.featuredImage?.alt || item.data.title}
-            width={item.data.featuredImage?.width || 1000}
-            height={item.data.featuredImage?.height || 1500}
-            class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+            width={item.data.featuredImage?.width || 560}
+            height={item.data.featuredImage?.height || 840}
+            class="w-full h-full object-contain rounded-lg group-hover:scale-[1.02] transition duration-500"
             loading="lazy"
             decoding="async"
           />

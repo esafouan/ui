@@ -1,5 +1,6 @@
 ---
 import Icon from "@/components/Icon.astro";
+import { withAssetVersion } from "@/lib/utils/imageUrl";
 
 export interface Props {
   title: string;
@@ -38,10 +39,11 @@ const {
         style={{ backgroundColor: bgColor, borderColor }}
       >
         <img 
-          src={illustration} 
+          src={withAssetVersion(illustration)} 
           alt={`${title} educational printables`} 
           class="w-full h-full object-contain p-1"
           loading="lazy"
+          decoding="async"
           width="400"
           height="300"
         />

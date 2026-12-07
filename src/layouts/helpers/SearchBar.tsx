@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import Fuse from "fuse.js";
 import { IoSearch, IoClose } from "react-icons/io5";
+import { withAssetVersion } from "@/lib/utils/imageUrl";
 
 export type SearchItem = {
   slug: string;
@@ -135,10 +136,13 @@ export default function SearchBar({ searchList }: Props) {
               {item.data.featuredImage?.src && (
                 <a href={item.slug} className="h-[270px] sm:h-auto sm:aspect-[4/5] bg-[#FFFFFF] p-3 border-b border-[#E2E8F0] overflow-hidden block">
                   <img
-                    src={item.data.featuredImage.src}
+                    src={withAssetVersion(item.data.featuredImage.src)}
                     alt={item.data.title}
+                    width={item.data.featuredImage.width || 560}
+                    height={item.data.featuredImage.height || 840}
                     className="w-full h-full object-contain rounded-xl group-hover:scale-[1.02] transition-transform duration-500"
                     loading="lazy"
+                    decoding="async"
                   />
                 </a>
               )}

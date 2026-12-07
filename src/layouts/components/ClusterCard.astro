@@ -1,12 +1,13 @@
 ---
 import { getCategoryUrl } from "@/lib/utils/categoryMap";
 import { getPrintablePageCount } from "@/lib/utils/printableMeta";
+import { withAssetVersion } from "@/lib/utils/imageUrl";
 interface Props {
   item: any;
 }
 const { item } = Astro.props;
 
-const image = item.data.featuredImage?.src || '/images/image-placeholder.png';
+const image = withAssetVersion(item.data.featuredImage?.src || '/images/image-placeholder.png');
 const cleanSlug = item.data.slug || item.id.split('/').pop()?.replace(/\.(md|mdx)$/, '');
 const categoryPath = getCategoryUrl(item.data.category);
 const href = `${categoryPath}/${cleanSlug}`;
@@ -15,7 +16,7 @@ const pageCount = getPrintablePageCount(item.data);
 <a href={href} class="group block overflow-hidden rounded-2xl border border-border bg-white shadow-sm hover:shadow-lg transition-all focus:ring-4 focus:ring-primary/20 outline-none flex flex-col h-full">
   <div class="aspect-[4/5] bg-[#FFFFFF] p-3 relative overflow-hidden border-b border-border">
     {item.data.featuredImage?.src ? (
-      <img src={image} alt={item.data.title} class="w-full h-full object-contain rounded-xl group-hover:scale-[1.02] transition-transform duration-500" loading="lazy" />
+      <img src={image} alt={item.data.title} width={item.data.featuredImage?.width || 560} height={item.data.featuredImage?.height || 840} class="w-full h-full object-contain rounded-xl group-hover:scale-[1.02] transition-transform duration-500" loading="lazy" decoding="async" />
     ) : (
       <div class="w-full h-full flex items-center justify-center text-text/40 font-mono text-sm bg-light group-hover:scale-105 transition-transform duration-500">
         [Printable Preview]

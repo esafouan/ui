@@ -1,4 +1,6 @@
 ---
+import { withAssetVersion } from "@/lib/utils/imageUrl";
+
 export interface PreviewSheet {
   src: string;
   alt: string;
@@ -23,7 +25,7 @@ const { sheets, pdfDownloadUrl } = Astro.props;
         <div
           class="relative aspect-[8.5/11] bg-[#FFFFFF] p-3 sm:p-4 overflow-hidden cursor-zoom-in gallery-trigger"
           data-index={index}
-          data-src={sheet.src}
+          data-src={withAssetVersion(sheet.src)}
           data-alt={sheet.alt || `Worksheet ${index + 1}`}
           data-caption={sheet.caption || ""}
           role="button"
@@ -31,10 +33,10 @@ const { sheets, pdfDownloadUrl } = Astro.props;
           aria-label={sheet.alt ? `Preview: ${sheet.alt}` : `Preview worksheet ${index + 1}`}
         >
           <img
-            src={sheet.src}
+            src={withAssetVersion(sheet.src)}
             alt={sheet.alt}
-            width={sheet.width || 816}
-            height={sheet.height || 1056}
+            width={sheet.width || 720}
+            height={sheet.height || 960}
             class="w-full h-full object-contain group-hover:scale-[1.02] transition-transform duration-300"
             loading={index < 2 ? "eager" : "lazy"}
             decoding="async"

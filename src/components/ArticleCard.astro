@@ -1,6 +1,7 @@
 ---
 import { getCategoryUrl, getCategoryName } from "@/lib/utils/categoryMap";
 import { getPrintablePageCount } from "@/lib/utils/printableMeta";
+import { withAssetVersion } from "@/lib/utils/imageUrl";
 
 export interface Props {
   article: any;
@@ -20,10 +21,13 @@ const pageCount = getPrintablePageCount(article.data);
   <!-- Card Image Thumbnail (compact on mobile, uncropped portrait-friendly frame) -->
   <a href={articleUrl} class="block relative h-[270px] sm:h-auto sm:aspect-[4/5] bg-[#FFFFFF] p-3 border-b border-[#E2E8F0] overflow-hidden" aria-label={`View ${title}`}>
     <img
-      src={featuredImage.src}
+      src={withAssetVersion(featuredImage.src)}
       alt={featuredImage.alt || title}
+      width={featuredImage.width || 560}
+      height={featuredImage.height || 840}
       class="w-full h-full object-contain rounded-xl group-hover:scale-[1.02] transition-transform duration-500"
       loading="lazy"
+      decoding="async"
     />
   </a>
 

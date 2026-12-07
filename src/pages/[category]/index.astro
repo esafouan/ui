@@ -9,6 +9,7 @@ import { getCategoryUrl } from "@/lib/utils/categoryMap";
 import { formatWorksheetsHeading, getPrintablePageCount } from "@/lib/utils/printableMeta";
 import { getCollection } from "astro:content";
 import { isPrintablePublished } from "@/lib/utils/contentFilters";
+import { withAssetVersion } from "@/lib/utils/imageUrl";
 import config from "@/config/config.json";
 
 export async function getStaticPaths() {
@@ -205,12 +206,13 @@ const faqSchema = category.faqs && category.faqs.length > 0 ? {
             >
               {category.illustration ? (
                 <img
-                  src={category.illustration}
+                  src={withAssetVersion(category.illustration)}
                   alt={`${category.name} illustration`}
                   class="w-full h-full object-cover"
                   width="400"
                   height="400"
                   loading="eager"
+                  decoding="async"
                 />
               ) : (
                 <div class="flex flex-col items-center justify-center text-center p-4">
@@ -340,10 +342,13 @@ const faqSchema = category.faqs && category.faqs.length > 0 ? {
             <div class="md:col-span-5">
               <a href={featuredArticleUrl} class="block rounded-xl overflow-hidden border border-[#E2E8F0] shadow-xs bg-[#FFFFFF] p-3 hover:shadow-md transition-shadow group">
                 <img
-                  src={featuredArticle.data.featuredImage.src}
+                  src={withAssetVersion(featuredArticle.data.featuredImage.src)}
                   alt={featuredArticle.data.title}
+                  width={featuredArticle.data.featuredImage.width || 560}
+                  height={featuredArticle.data.featuredImage.height || 840}
                   class="w-full max-h-[380px] h-auto object-contain mx-auto rounded-lg group-hover:scale-[1.02] transition-transform duration-300"
                   loading="lazy"
+                  decoding="async"
                 />
               </a>
             </div>

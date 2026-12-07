@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import { getCategoryUrl } from '@/lib/utils/categoryMap';
 import { getPrintablePageCount } from '@/lib/utils/printableMeta';
+import { withAssetVersion } from '@/lib/utils/imageUrl';
 
 interface Props {
   currentPatternId?: string;
@@ -29,10 +30,13 @@ const displayItems = allPrintables
         <a href={`${getCategoryUrl(item.data.category)}/${item.data.slug}`} class="flex gap-4 group focus:ring-2 focus:ring-primary outline-none rounded-xl items-center p-2 hover:bg-light transition">
           <div class="w-16 h-16 shrink-0 rounded-lg overflow-hidden border border-border bg-[#FFFFFF] p-1">
             <img 
-              src={item.data.featuredImage?.src || "/images/image-placeholder.png"} 
-              alt={item.data.title} 
+              src={withAssetVersion(item.data.featuredImage?.src || "/images/image-placeholder.png")} 
+              alt={item.data.title}
+              width="64"
+              height="64"
               class="w-full h-full object-contain group-hover:scale-105 transition duration-300"
               loading="lazy"
+              decoding="async"
             />
           </div>
           <div>

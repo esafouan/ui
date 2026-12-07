@@ -10,6 +10,7 @@ import MaterialsList from "@/components/MaterialsList.astro";
 import FAQ from "@/components/FAQ.astro";
 import RelatedPatterns from "@/layouts/components/RelatedPatterns.astro";
 import { getCategoryUrl, getCategoryName, getSubcategoryLabel } from "@/lib/utils/categoryMap";
+import { withAssetVersion } from "@/lib/utils/imageUrl";
 import config from "@/config/config.json";
 
 export interface Props {
@@ -309,14 +310,14 @@ const faqSchema =
               style="border-color: var(--article-card-border);"
             >
               <img
-                src={heroPinImage.src}
+                src={withAssetVersion(heroPinImage.src)}
                 alt={heroPinImage.alt || title}
-                width={heroPinImage.width || 1000}
-                height={heroPinImage.height || 1500}
+                width={heroPinImage.width || 560}
+                height={heroPinImage.height || 840}
                 class="w-full h-auto rounded-[16px] block"
                 loading="eager"
                 fetchpriority="high"
-                decoding="sync"
+                decoding="async"
               />
             </figure>
           </div>
