@@ -8,6 +8,7 @@ import ActivityExplanations from "@/components/ActivityExplanations.astro";
 import LearningBenefits from "@/components/LearningBenefits.astro";
 import MaterialsList from "@/components/MaterialsList.astro";
 import FAQ from "@/components/FAQ.astro";
+import RelatedPatterns from "@/layouts/components/RelatedPatterns.astro";
 import { getCategoryUrl, getCategoryName, getSubcategoryLabel } from "@/lib/utils/categoryMap";
 import config from "@/config/config.json";
 
@@ -187,7 +188,7 @@ const articleSchema = {
     name: "Wondoodle",
     logo: {
       "@type": "ImageObject",
-      url: `${config.site.base_url}/images/brand/wondoodle-logo.svg`,
+      url: `${config.site.base_url}/images/brand/wondoodle-logo.png`,
     },
   },
   datePublished: new Date(publishedAt).toISOString(),
@@ -577,6 +578,9 @@ const faqSchema =
 
       <!-- 5. Compact FAQ Section at Bottom -->
       {faqList.length > 0 && <FAQ faqs={faqList} />}
+
+      <!-- 6. Internal Cross-Links to Related Printables -->
+      <RelatedPatterns category={category} currentPatternId={item.id} />
     </div>
   </article>
 </Base>

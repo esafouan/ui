@@ -34,8 +34,10 @@ const breadcrumbs = [
   { name: subcategory.name, url: subcategoryUrl },
 ];
 
-const seoTitle = `${subcategory.name} — Free Preschool Printables & Activities | Wondoodle`;
-const metaDescription = `Download free printable ${subcategory.name.toLowerCase()} for preschool, kindergarten, and homeschool. ${subcategory.description}`;
+const rawSubTitle = `${subcategory.name} | Wondoodle`;
+const seoTitle = rawSubTitle.length <= 60 ? rawSubTitle : subcategory.name;
+const fullMeta = `Free ${subcategory.name.toLowerCase()} for preschool and kindergarten. ${subcategory.description}`;
+const metaDescription = fullMeta.length <= 155 ? fullMeta : `${fullMeta.slice(0, 152).replace(/\s+\S*$/, "")}...`;
 
 // Related printables fallback when this subcategory is coming soon
 const fallbackPrintables = allPrintables
@@ -67,7 +69,7 @@ const collectionSchema = {
     "url": config.site.base_url,
     "logo": {
       "@type": "ImageObject",
-      "url": `${config.site.base_url}/images/brand/wondoodle-logo.svg`,
+      "url": `${config.site.base_url}/images/brand/wondoodle-logo.png`,
     },
   },
   "mainEntity": {
@@ -83,9 +85,10 @@ const collectionSchema = {
 ---
 
 <Base
-  title={seoTitle}
+  meta_title={seoTitle}
   description={metaDescription}
   canonical={canonicalUrl}
+  noindex={articles.length === 0}
 >
   <Fragment slot="head">
     <script is:inline type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />

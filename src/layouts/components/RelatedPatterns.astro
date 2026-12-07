@@ -1,7 +1,9 @@
 ---
 import { getCollection } from 'astro:content';
 import type { CollectionEntry } from 'astro:content';
-import { getCategoryUrl } from "@/lib/utils/categoryMap";
+import { getCategoryUrl, getCategoryName } from "@/lib/utils/categoryMap";
+import { getPrintablePageCount } from "@/lib/utils/printableMeta";
+import { isPrintablePublished } from "@/lib/utils/contentFilters";
 
 interface Props {
   patternIds?: string[];
@@ -10,7 +12,7 @@ interface Props {
 }
 const { category, currentPatternId } = Astro.props;
 
-const allPrintables = await getCollection('printables');
+const allPrintables = await getCollection('printables', ({ data }) => isPrintablePublished(data));
 let relatedItems: CollectionEntry<'printables'>[] = [];
 
 if (category) {
@@ -29,22 +31,39 @@ if (relatedItems.length < 3) {
 
 if (relatedItems.length === 0) return null;
 ---
-<div class="related-printables my-16">
-  <h3 class="font-display text-2xl font-bold text-dark mb-6">You'll Also Love These Printables</h3>
+<section class="related-printables my-14" aria-labelledby="related-printables-heading">
+  <h2 id="related-printables-heading" class="font-display text-2xl font-bold text-[#1E293B] mb-6">
+    More Free Preschool Printables
+  </h2>
   <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
     {relatedItems.map(item => (
-      <a href={`${getCategoryUrl(item.data.category)}/${item.data.slug}`} class="block group relative overflow-hidden rounded-2xl border border-border focus:ring-2 focus:ring-primary outline-none h-full bg-white shadow-sm hover:shadow-md transition">
-        <div class="aspect-[4/3] bg-light relative border-b border-border">
-          <img src={item.data.featuredImage?.src || "/images/image-placeholder.png"} alt={item.data.title} class="w-full h-full object-cover group-hover:scale-105 transition duration-500" loading="lazy" />
-          <span class="absolute top-3 right-3 bg-white/90 backdrop-blur-sm text-dark font-mono text-[10px] font-bold px-2 py-1 rounded-full shadow-sm">
-            {item.data.pdf?.pageCount || 4} Pages
+      <a
+        href={`${getCategoryUrl(item.data.category)}${item.data.slug}/`}
+        class="block group relative overflow-hidden rounded-[20px] border border-[#E2E8F0] focus:ring-2 focus:ring-[#0D9488] outline-none h-full bg-white shadow-xs hover:shadow-md transition"
+      >
+        <div class="aspect-[4/3] bg-[#F8FAFC] relative border-b border-[#E2E8F0] overflow-hidden">
+          <img
+            src={item.data.featuredImage?.src || "/images/brand/wondoodle-og.png"}
+            alt={item.data.featuredImage?.alt || item.data.title}
+            width={item.data.featuredImage?.width || 1000}
+            height={item.data.featuredImage?.height || 1500}
+            class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+            loading="lazy"
+            decoding="async"
+          />
+          <span class="absolute top-3 right-3 bg-white/95 text-[#1E293B] font-mono text-[11px] font-bold px-2.5 py-1 rounded-full shadow-xs border border-[#E2E8F0]">
+            {getPrintablePageCount(item.data)} Pages
           </span>
         </div>
         <div class="p-5">
-          <span class="inline-block bg-primary/10 text-primary px-2.5 py-1 rounded-full text-xs font-bold font-mono mb-2">{item.data.category}</span>
-          <h4 class="font-display text-base font-bold text-dark group-hover:text-primary transition line-clamp-2 leading-tight">{item.data.title}</h4>
+          <span class="inline-block bg-[#F1F5F9] text-[#0D9488] px-2.5 py-1 rounded-full text-[11px] font-bold font-mono mb-2">
+            {getCategoryName(item.data.category)}
+          </span>
+          <h3 class="font-display text-base font-bold text-[#1E293B] group-hover:text-[#0D9488] transition line-clamp-2 leading-snug m-0">
+            {item.data.title}
+          </h3>
         </div>
       </a>
     ))}
   </div>
-</div>
+</section>

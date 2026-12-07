@@ -1,13 +1,15 @@
 # Wondoodle — Little Printables. Big Imaginations.
 
-Welcome to Wondoodle (https://yarnideas.com)! We are an independent educational publishing platform creating free printable worksheets, preschool learning activities, kids' crafts, and educational resources.
+Welcome to Wondoodle (https://yarnideas.com)! We are an independent educational publishing platform creating free printable worksheets, coloring pages, and hands-on learning activities for preschool and kindergarten learners.
 
-## Core Content Collections
-- **Farm Animal Worksheets:** Free printable shadow matching, mother-and-baby animal pairs, barnyard habitats, and letter tracing designed for preschool and kindergarten learners.
-- **Cutting Practice Worksheets:** Progressive scissor skill cutting strips, straight lines, wavy curves, zigzag paths, and shape cut-and-paste crafts that develop bilateral coordination and hand strength.
-- **Dinosaur Worksheets:** Prehistoric math activities, one-to-one counting (1–10), ten-frame visualization, number tracing, and fossil graphing.
+## Live Printable Collections
+- **Number Tracing Worksheets (1–20):** Guided dotted numerals, counting objects, and writing practice for preschool and kindergarten.
+- **Shape Recognition Worksheets:** Eight early geometry activities covering identifying, matching, tracing, sorting, and counting 2D shapes.
+- **Farm Animal Matching Worksheets:** Shadow matching, mother-and-baby pairs, barnyard homes, and farm animal food matching.
+- **Farm Animal Cut and Paste Worksheets:** Eight preschool matching, sorting, counting, and cut-and-paste barnyard sheets.
+- **Farm Animal Coloring Pages:** Bold, clean black-and-white barnyard coloring sheets featuring cows, horses, ponies, and ducklings.
 
-## Format & Quality Standards
-- All worksheets are formatted for standard US Letter (8.5 × 11 in) paper.
-- Crisp, ink-friendly black-and-white outlines designed to save printer ink.
-- Genuine instant PDF downloads free for personal home learning and single-classroom educational distribution.
+## Format & Print Standards
+- Formatted for standard US Letter (8.5 × 11 in) portrait printing.
+- Crisp, ink-friendly black-and-white outlines designed to save home and classroom printer ink.
+- Instant worksheet-only browser print views free for personal home learning and single-classroom educational use.

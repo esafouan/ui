@@ -78,7 +78,7 @@ const collectionSchema = {
     "url": config.site.base_url,
     "logo": {
       "@type": "ImageObject",
-      "url": `${config.site.base_url}/images/brand/wondoodle-logo.svg`,
+      "url": `${config.site.base_url}/images/brand/wondoodle-logo.png`,
     },
   },
   "mainEntity": {
@@ -123,6 +123,7 @@ const faqSchema = category.faqs && category.faqs.length > 0 ? {
   title={category.seoTitle}
   description={category.metaDescription}
   canonical={canonicalUrl}
+  noindex={articles.length === 0}
 >
   <Fragment slot="head">
     <script is:inline type="application/ld+json" set:html={JSON.stringify(collectionSchema)} />

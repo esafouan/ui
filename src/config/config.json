@@ -1,6 +1,6 @@
 {
   "site": {
-    "title": "Wondoodle — Free Educational Printables for Little Learners",
+    "title": "Free Preschool Worksheets & Printables | Wondoodle",
     "base_url": "https://yarnideas.com",
     "base_path": "/",
     "trailing_slash": true,
@@ -17,8 +17,8 @@
   },
   "metadata": {
     "meta_author": "Wondoodle",
-    "meta_image": "/images/brand/wondoodle-og.svg",
-    "meta_description": "Explore free printable worksheets, preschool learning activities, scissor cutting practice, and educational resources designed for parents, teachers, and little learners."
+    "meta_image": "/images/brand/wondoodle-og.png",
+    "meta_description": "Explore free printable preschool worksheets, early learning activities, tracing, and coloring pages designed for parents, teachers, and kids."
   },
   "google_tag_manager": {
     "enable": false,
