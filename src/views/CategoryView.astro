@@ -1,0 +1,377 @@
+---
+import Base from "@/layouts/Base.astro";
+import Breadcrumbs from "@/components/Breadcrumbs.astro";
+import ArticleGrid from "@/components/ArticleGrid.astro";
+import FAQ from "@/components/FAQ.astro";
+import Icon from "@/components/Icon.astro";
+import type { CategoryConfig } from "@/config/categories";
+import { getLocalizedCategories, getLocalizedSubcategoryLabel } from "@/i18n/categories";
+import { getCategoryUrl } from "@/lib/utils/categoryMap";
+import { formatWorksheetsHeading, getPrintablePageCount } from "@/lib/utils/printableMeta";
+import { withAssetVersion } from "@/lib/utils/imageUrl";
+import { localizePath, type Locale } from "@/i18n/locales";
+import { getUI } from "@/i18n/ui";
+import config from "@/config/config.json";
+
+export interface Props {
+  category: CategoryConfig;
+  articles: any[];
+  allPrintables: any[];
+  locale?: Locale;
+}
+
+const { category, articles = [], allPrintables = [], locale = "en" } = Astro.props;
+const ui = getUI(locale);
+const allCategories = getLocalizedCategories(locale);
+
+const categoryPath = localizePath(category.url, locale);
+const canonicalUrl = `${config.site.base_url.replace(/\/$/, "")}${categoryPath}`;
+
+const breadcrumbs = [
+  { name: ui.common.home, url: localizePath("/", locale) },
+  { name: category.name, url: categoryPath },
+];
+
+const otherCategories = allCategories.filter((c) => c.slug !== category.slug);
+
+const featuredArticle = articles.find((a) => a.data.featured) || (articles.length > 0 ? articles[0] : null);
+const featuredArticleUrl = featuredArticle
+  ? localizePath(`${getCategoryUrl(featuredArticle.data.category)}${featuredArticle.data.slug}/`, locale)
+  : null;
+const gridArticles = featuredArticle && articles.length > 1
+  ? articles.filter((a) => a.id !== featuredArticle.id)
+  : articles;
+
+const recommendedResources = allPrintables.slice(0, 3);
+const totalPages = Math.ceil(articles.length / 6);
+
+const collectionSchema = {
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "name": category.seoTitle,
+  "description": category.metaDescription,
+  "url": canonicalUrl,
+  "publisher": {
+    "@type": "Organization",
+    "name": "Wondoodle",
+    "url": config.site.base_url,
+    "logo": {
+      "@type": "ImageObject",
+      "url": `${config.site.base_url}/images/brand/wondoodle-logo.png`,
+    },
+  },
+  "mainEntity": {
+    "@type": "ItemList",
+    "itemListElement": articles.map((article, index) => ({
+      "@type": "ListItem",
+      "position": index + 1,
+      "url": `${config.site.base_url.replace(/\/$/, "")}${localizePath(`${category.url}${article.data.slug}/`, locale)}`,
+      "name": article.data.title,
+    })),
+  },
+};
+
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": breadcrumbs.map((crumb, idx) => ({
+    "@type": "ListItem",
+    "position": idx + 1,
+    "name": crumb.name,
+    "item": `${config.site.base_url.replace(/\/$/, "")}${crumb.url}`,
+  })),
+};
+
+const faqSchema =
+  locale === "en" && category.faqs && category.faqs.length > 0
+    ? {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": category.faqs.map((f) => ({
+          "@type": "Question",
+          "name": f.question,
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": f.answer,
+          },
+        })),
+      }
+    : null;
+---
+
+<Base
+  title={category.seoTitle}
+  description={category.metaDescription}
+  canonical={canonicalUrl}
+  noindex={articles.length === 0}
+  locale={locale}
+>
+  <Fragment slot="head">
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(collectionSchema)} />
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
+    {faqSchema && (
+      <script is:inline type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+    )}
+  </Fragment>
+
+  <div class="w-full bg-[#FAFBFD] pb-24">
+    <section
+      class="border-b pt-8 pb-14 md:py-16"
+      style={`background-color: ${category.accentColor}; border-color: ${category.borderColor};`}
+    >
+      <div class="container mx-auto px-4 md:px-8 max-w-5xl">
+        <Breadcrumbs items={breadcrumbs} />
+
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center mt-4">
+          <div class="md:col-span-8">
+            <span class="inline-flex items-center gap-2 bg-white text-[#1E293B] font-mono text-xs font-bold uppercase tracking-wider px-3.5 py-1.5 rounded-full mb-3 shadow-xs">
+              <Icon name={category.icon} class="w-3.5 h-3.5 text-[#0D9488]" />
+              <span>{ui.common.freePrintable}</span>
+            </span>
+
+            <h1 class="font-display font-bold text-3xl sm:text-4xl lg:text-5xl text-[#1E293B] mb-4">
+              {category.name}
+            </h1>
+
+            <p class="text-base sm:text-lg text-[#1E293B]/80 leading-relaxed max-w-2xl mb-6">
+              {category.description}
+            </p>
+
+            <div class="flex flex-wrap items-center gap-4 text-xs font-mono text-[#1E293B]/75 mb-6">
+              <span class="flex items-center gap-1.5">{ui.common.usLetter}</span>
+              <span class="flex items-center gap-1.5">{ui.common.inkFriendly}</span>
+            </div>
+
+            {category.subcategories && category.subcategories.length > 0 && (
+              <div class="pt-4 border-t border-[#E2E8F0]">
+                <span class="text-[11px] font-mono font-bold uppercase tracking-wider text-[#1E293B]/70 block mb-2">
+                  {ui.category.popularInCategory}:
+                </span>
+                <div class="flex flex-wrap gap-2">
+                  {category.subcategories.map((sub) => (
+                    <a
+                      href={localizePath(`${category.url}${sub.slug}/`, locale)}
+                      class="inline-flex items-center min-h-[38px] px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white border border-[#E2E8F0] text-[#1E293B] hover:bg-[#FAFBFD] hover:border-[#0D9488] transition-colors shadow-2xs"
+                    >
+                      {sub.name}
+                    </a>
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
+
+          <div class="md:col-span-4 flex justify-center">
+            <div
+              class="w-full max-w-[260px] aspect-square rounded-[28px] bg-white overflow-hidden shadow-md border-2 flex items-center justify-center hover:scale-[1.02] transition-transform"
+              style={`border-color: ${category.borderColor};`}
+            >
+              {category.illustration ? (
+                <img
+                  src={withAssetVersion(category.illustration)}
+                  alt={`${category.name} illustration`}
+                  class="w-full h-full object-cover"
+                  width="400"
+                  height="400"
+                  loading="eager"
+                  decoding="async"
+                />
+              ) : (
+                <div class="flex flex-col items-center justify-center text-center p-4">
+                  <div class="w-16 h-16 rounded-2xl bg-[#F1F5F9] text-[#1E293B] flex items-center justify-center mb-2">
+                    <Icon name={category.icon} class="w-8 h-8 text-[#0D9488]" />
+                  </div>
+                  <span class="font-display font-bold text-base text-[#1E293B]">{category.name}</span>
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="container mx-auto px-4 md:px-8 max-w-5xl pt-12 space-y-16">
+      <section id="subcategories">
+        <div class="mb-6">
+          <span class="text-xs font-bold font-mono uppercase tracking-widest text-[#0D9488]">
+            {ui.category.popularInCategory}
+          </span>
+          <h2 class="font-display font-bold text-2xl sm:text-3xl text-[#1E293B] mt-1">
+            {ui.category.exploreSubcategories}
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          {category.subcategories.map((sub) => (
+            <a
+              href={localizePath(`${category.url}${sub.slug}/`, locale)}
+              id={`sub-${sub.slug}`}
+              class="group p-5 rounded-[18px] bg-white border border-[#E2E8F0] hover:border-[#0D9488] shadow-xs hover:shadow-md hover:-translate-y-1 transition-all flex flex-col justify-between scroll-mt-24 cursor-pointer"
+            >
+              <div>
+                <div class="flex items-center justify-between mb-3">
+                  <div class="w-9 h-9 rounded-lg bg-[#F1F5F9] text-[#1E293B] flex items-center justify-center">
+                    <Icon name={sub.icon || category.icon} class="w-5 h-5 text-[#0D9488]" />
+                  </div>
+                </div>
+                <h3 class="font-display font-bold text-lg text-[#1E293B] mb-1.5">
+                  {sub.name}
+                </h3>
+                <p class="text-xs text-[#1E293B]/75 leading-relaxed">
+                  {sub.description}
+                </p>
+              </div>
+              <div class="pt-4 mt-4 border-t border-[#E2E8F0]/60 flex items-center justify-between text-xs font-bold">
+                <span class="text-[#0D9488] flex items-center gap-1 group-hover:underline">
+                  <span>{ui.common.viewAndPrint}</span>
+                  <svg class="w-3.5 h-3.5 text-[#0D9488] group-hover:translate-x-0.5 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" /></svg>
+                </span>
+              </div>
+            </a>
+          ))}
+        </div>
+      </section>
+
+      {featuredArticle && (
+        <section class="p-6 md:p-8 rounded-[20px] bg-white border-2 border-[#E2E8F0] shadow-md">
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+            <div class="md:col-span-7 space-y-4">
+              <div class="flex items-center gap-2">
+                <span class="bg-[#FDE68A] text-[#1E293B] font-mono text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full">
+                  {ui.category.featuredResource}
+                </span>
+                <span class="text-xs font-mono font-bold text-[#0D9488]">
+                  {getLocalizedSubcategoryLabel(category.slug, featuredArticle.data.subcategory || "", locale) || category.name}
+                </span>
+              </div>
+              <h2 class="font-display font-bold text-2xl sm:text-3xl text-[#1E293B] leading-tight m-0">
+                <a href={featuredArticleUrl} class="hover:text-[#0D9488] transition-colors">
+                  {featuredArticle.data.title}
+                </a>
+              </h2>
+              <p class="text-sm text-[#1E293B]/80 leading-relaxed">
+                {featuredArticle.data.description}
+              </p>
+              <div class="flex flex-wrap gap-3 text-xs font-mono text-[#1E293B] py-2">
+                <span class="bg-[#FAFBFD] px-3 py-1 rounded-lg border border-[#E2E8F0]">
+                  {getPrintablePageCount(featuredArticle.data)} {ui.common.sheets}
+                </span>
+                <span class="bg-[#FAFBFD] px-3 py-1 rounded-lg border border-[#E2E8F0]">
+                  {featuredArticle.data.ageRange?.[0] || ui.common.defaultAge}
+                </span>
+              </div>
+              <div class="flex flex-wrap items-center gap-3 pt-2">
+                <a href={featuredArticleUrl} class="btn btn-primary text-xs py-2.5 px-6 shadow-xs">
+                  {ui.category.viewAndPrintPack} &rarr;
+                </a>
+              </div>
+            </div>
+            <div class="md:col-span-5">
+              <a href={featuredArticleUrl} class="block rounded-xl overflow-hidden border border-[#E2E8F0] shadow-xs bg-[#FFFFFF] p-3 hover:shadow-md transition-shadow group">
+                <img
+                  src={withAssetVersion(featuredArticle.data.featuredImage.src)}
+                  alt={featuredArticle.data.title}
+                  width={featuredArticle.data.featuredImage.width || 560}
+                  height={featuredArticle.data.featuredImage.height || 840}
+                  class="w-full max-h-[380px] h-auto object-contain mx-auto rounded-lg group-hover:scale-[1.02] transition-transform duration-300"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </a>
+            </div>
+          </div>
+        </section>
+      )}
+
+      {articles.length > 1 && (
+        <section id="all-printables">
+          <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 mb-8 pb-3 border-b border-[#E2E8F0]">
+            <div>
+              <span class="text-xs font-bold font-mono uppercase tracking-widest text-[#0D9488]">
+                {ui.category.morePublished}
+              </span>
+              <h2 class="font-display font-bold text-2xl sm:text-3xl text-[#1E293B] mt-0.5">
+                {locale === "en" ? formatWorksheetsHeading(category.name) : category.name}
+              </h2>
+            </div>
+            <span class="text-xs font-mono font-bold text-white bg-[#0D9488] px-3.5 py-1.5 rounded-full shadow-xs">
+              {ui.category.allPacks(articles.length)}
+            </span>
+          </div>
+
+          <ArticleGrid articles={gridArticles} columns={3} />
+          {totalPages > 1 && (
+            <div class="mt-12 flex justify-center items-center gap-2">
+              <span class="px-4 py-2 rounded-xl bg-white border border-[#E2E8F0] text-xs font-bold font-mono text-[#1E293B]">
+                1 / {totalPages}
+              </span>
+            </div>
+          )}
+        </section>
+      )}
+
+      {articles.length === 0 && (
+        <section class="p-8 md:p-12 rounded-[20px] bg-white border border-dashed border-[#5EEAD4] shadow-xs text-center">
+          <div class="w-16 h-16 rounded-2xl bg-[#F1F5F9] flex items-center justify-center mx-auto mb-4 text-[#1E293B]">
+            <Icon name={category.icon} class="w-8 h-8 text-[#0D9488]" />
+          </div>
+          <h2 class="font-display font-bold text-2xl md:text-3xl text-[#1E293B] mb-2">
+            {ui.category.comingSoonBadge}
+          </h2>
+          <p class="text-sm md:text-base text-[#1E293B]/80 max-w-lg mx-auto leading-relaxed mb-6">
+            {ui.category.comingSoonSub}
+          </p>
+          <a href={localizePath("/search/", locale)} class="btn btn-primary text-xs py-2.5 px-6">
+            {ui.home.searchAll} &rarr;
+          </a>
+        </section>
+      )}
+
+      {articles.length < 3 && recommendedResources.length > 0 && (
+        <section class="p-8 rounded-[18px] bg-white border border-[#E2E8F0] shadow-xs">
+          <div class="flex items-center justify-between mb-6">
+            <div>
+              <h2 class="font-display font-bold text-2xl text-[#1E293B] mt-1">
+                {ui.category.popularAcrossSite}
+              </h2>
+            </div>
+            <a href={localizePath("/search/", locale)} class="btn btn-outline text-xs py-2 px-4">
+              {ui.home.searchAll} &rarr;
+            </a>
+          </div>
+          <ArticleGrid articles={recommendedResources} columns={3} />
+        </section>
+      )}
+
+      {locale === "en" && category.faqs && category.faqs.length > 0 && (
+        <FAQ faqs={category.faqs} title={`${category.name} — ${ui.category.faqTitle}`} locale={locale} />
+      )}
+
+      <section class="pt-8 border-t border-[#E2E8F0]">
+        <h2 class="font-display font-bold text-2xl text-[#1E293B] mb-6">
+          {ui.category.otherCategories}
+        </h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+          {otherCategories.map((c) => (
+            <a
+              href={localizePath(c.url, locale)}
+              class="p-5 rounded-[18px] bg-white border border-[#E2E8F0] hover:border-[#0D9488] hover:shadow-md transition-all flex items-center gap-3.5 group"
+            >
+              <div class="w-10 h-10 rounded-xl bg-[#FAFBFD] border border-[#E2E8F0] text-[#1E293B] flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+                <Icon name={c.icon} class="w-5 h-5 text-[#0D9488]" />
+              </div>
+              <div class="overflow-hidden">
+                <h3 class="font-display font-bold text-sm text-[#1E293B] group-hover:text-[#0D9488] transition-colors truncate">
+                  {c.name}
+                </h3>
+                <p class="text-[11px] text-[#1E293B]/60 line-clamp-1">
+                  {c.shortDescription}
+                </p>
+              </div>
+            </a>
+          ))}
+        </div>
+      </section>
+    </div>
+  </div>
+</Base>

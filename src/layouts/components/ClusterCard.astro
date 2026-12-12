@@ -2,15 +2,23 @@
 import { getCategoryUrl } from "@/lib/utils/categoryMap";
 import { getPrintablePageCount } from "@/lib/utils/printableMeta";
 import { withAssetVersion } from "@/lib/utils/imageUrl";
+import { getLocalizedCategoryName } from "@/i18n/categories";
+import { getLocaleFromPath, localizePath, type Locale } from "@/i18n/locales";
+import { getUI } from "@/i18n/ui";
+
 interface Props {
   item: any;
+  locale?: Locale;
 }
-const { item } = Astro.props;
+const { item, locale: explicitLocale } = Astro.props;
+const locale = explicitLocale ?? getLocaleFromPath(Astro.url.pathname);
+const ui = getUI(locale);
 
 const image = withAssetVersion(item.data.featuredImage?.src || '/images/image-placeholder.png');
 const cleanSlug = item.data.slug || item.id.split('/').pop()?.replace(/\.(md|mdx)$/, '');
-const categoryPath = getCategoryUrl(item.data.category);
-const href = `${categoryPath}/${cleanSlug}`;
+const categoryPath = getCategoryUrl(item.data.category).replace(/\/$/, "");
+const href = localizePath(`${categoryPath}/${cleanSlug}/`, locale);
+const catName = getLocalizedCategoryName(item.data.category || "", locale);
 const pageCount = getPrintablePageCount(item.data);
 ---
 <a href={href} class="group block overflow-hidden rounded-2xl border border-border bg-white shadow-sm hover:shadow-lg transition-all focus:ring-4 focus:ring-primary/20 outline-none flex flex-col h-full">
@@ -24,19 +32,19 @@ const pageCount = getPrintablePageCount(item.data);
     )}
     
     <div class="absolute top-4 left-4 bg-dark/90 backdrop-blur-sm text-white px-3 py-1.5 rounded-full text-[10px] uppercase tracking-wider font-bold font-mono flex items-center shadow-md">
-      {item.data.category || "Printable"}
+      {catName}
     </div>
 
     <div class="absolute top-4 right-4 bg-primary text-white px-2.5 py-1 rounded-full text-[10px] uppercase tracking-wider font-bold font-mono shadow-md">
-      {pageCount} {pageCount === 1 ? 'Sheet' : 'Sheets'}
+      {pageCount} {pageCount === 1 ? ui.common.sheet : ui.common.sheets}
     </div>
   </div>
   
   <div class="p-6 flex flex-col flex-grow">
     <div class="flex items-center gap-2 mb-3 font-mono text-[11px] text-text/60 uppercase tracking-wider">
-      <span>{item.data.ageGroup || "Ages 3-8"}</span>
+      <span>{item.data.ageGroup || ui.common.defaultAge}</span>
       <span>&bull;</span>
-      <span class="text-green-700 font-bold">Free Printable</span>
+      <span class="text-green-700 font-bold">{ui.common.freePrintable}</span>
     </div>
     
     <h3 class="font-display text-2xl font-bold text-dark leading-tight mb-3 group-hover:text-primary transition-colors line-clamp-2">
@@ -51,10 +59,10 @@ const pageCount = getPrintablePageCount(item.data);
     
     <div class="mt-auto pt-4 border-t border-border flex items-center justify-between">
       <span class="text-primary font-bold text-sm flex items-center group-hover:underline underline-offset-4">
-        View &amp; Print
+        {ui.common.viewAndPrint}
         <svg class="w-4 h-4 ml-1 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
       </span>
-      <span class="text-xs text-text/50 font-mono">Print Ready</span>
+      <span class="text-xs text-text/50 font-mono">{ui.common.printReady}</span>
     </div>
   </div>
 </a>

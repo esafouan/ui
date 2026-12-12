@@ -1,0 +1,67 @@
+---
+import PrintableLayout from "@/layouts/PrintableLayout.astro";
+import PrintSheetsLayout from "@/layouts/PrintSheetsLayout.astro";
+import SubcategoryLayout from "@/layouts/SubcategoryLayout.astro";
+import { render } from "astro:content";
+import { getCategoryUrl } from "@/lib/utils/categoryMap";
+import { localizePath, NON_DEFAULT_LOCALES } from "@/i18n/locales";
+import { buildCategorySlugProps } from "@/lib/utils/routePaths";
+import config from "@/config/config.json";
+
+export async function getStaticPaths() {
+  const paths = [];
+  for (const locale of NON_DEFAULT_LOCALES) {
+    const entries = await buildCategorySlugProps(locale, import.meta.env.DEV);
+    for (const e of entries) {
+      paths.push({
+        params: { locale, category: e.category, slug: e.slug },
+        props: e.props,
+      });
+    }
+  }
+  return paths;
+}
+
+const { pageType = "article", locale = "fr", item, category, subcategory, articles, allPrintables, otherSubcategories } = Astro.props;
+
+let Content: any = null;
+if (pageType === "article" && item && item.body && item.body.trim().length > 0) {
+  const rendered = await render(item);
+  Content = rendered.Content;
+}
+
+const printSheets =
+  pageType === "print" && item
+    ? (item.data.worksheetImages && item.data.worksheetImages.length > 0
+        ? item.data.worksheetImages
+        : item.data.previewImages && item.data.previewImages.length > 0
+          ? item.data.previewImages
+          : item.data.gallery && item.data.gallery.length > 0
+            ? item.data.gallery
+            : item.data.featuredImage
+              ? [item.data.featuredImage]
+              : [])
+    : [];
+
+const printCanonicalUrl =
+  pageType === "print" && item
+    ? `${config.site.base_url.replace(/\/$/, "")}${localizePath(`${getCategoryUrl(item.data.category)}${item.data.slug}/`, locale)}`
+    : "";
+---
+
+{pageType === "article" && item ? (
+  <PrintableLayout item={item} locale={locale}>
+    {Content && <Content />}
+  </PrintableLayout>
+) : pageType === "print" && item ? (
+  <PrintSheetsLayout title={item.data.title} canonicalUrl={printCanonicalUrl} sheets={printSheets} locale={locale} />
+) : pageType === "subcategory" && category && subcategory ? (
+  <SubcategoryLayout
+    category={category}
+    subcategory={subcategory}
+    articles={articles}
+    allPrintables={allPrintables}
+    otherSubcategories={otherSubcategories}
+    locale={locale}
+  />
+) : null}

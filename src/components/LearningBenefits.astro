@@ -1,11 +1,15 @@
 ---
 import Icon from "@/components/Icon.astro";
+import { getLocaleFromPath, type Locale } from "@/i18n/locales";
+import { getUI } from "@/i18n/ui";
 
 export interface Props {
   skills: string[];
+  locale?: Locale;
 }
 
-const { skills } = Astro.props;
+const { skills, locale: explicitLocale } = Astro.props;
+const ui = getUI(explicitLocale ?? getLocaleFromPath(Astro.url.pathname));
 ---
 
 {skills && skills.length > 0 && (
@@ -15,11 +19,11 @@ const { skills } = Astro.props;
         <Icon name="leaf" class="w-5 h-5 text-[#0D9488]" />
       </div>
       <h3 class="font-display font-bold text-xl md:text-2xl text-[#1E293B] m-0">
-        Learning Skills Practiced
+        {ui.article.learningSkillsTitle}
       </h3>
     </div>
     <p class="text-sm text-[#1E293B]/80 mb-6">
-      Every Wondoodle activity targets developmentally appropriate early childhood milestones:
+      {ui.article.learningSkillsSub}
     </p>
 
     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">

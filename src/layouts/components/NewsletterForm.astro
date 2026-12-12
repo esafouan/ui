@@ -1,9 +1,15 @@
 ---
+import { getLocaleFromPath, type Locale } from "@/i18n/locales";
+import { getUI } from "@/i18n/ui";
+
 export interface Props {
   variant?: "home" | "footer";
+  locale?: Locale;
 }
 
-const { variant = "footer" } = Astro.props;
+const { variant = "footer", locale: explicitLocale } = Astro.props;
+const locale = explicitLocale ?? getLocaleFromPath(Astro.url.pathname);
+const ui = getUI(locale);
 
 const STYLES = {
   footer: {
@@ -37,13 +43,13 @@ const STYLES = {
     <input
       type="email"
       name="email"
-      placeholder="Enter your email address"
+      placeholder={ui.newsletter.placeholder}
       required
-      aria-label="Email address for printable updates"
+      aria-label={ui.newsletter.ariaLabel}
       class={STYLES.input}
     />
     <button type="submit" class={STYLES.button}>
-      Subscribe Free
+      {ui.newsletter.subscribeBtn}
     </button>
   </form>
   <p

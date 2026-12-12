@@ -1,19 +1,25 @@
 ---
-import { getCategoryUrl, getCategoryName } from "@/lib/utils/categoryMap";
+import { getCategoryUrl } from "@/lib/utils/categoryMap";
 import { getPrintablePageCount } from "@/lib/utils/printableMeta";
 import { withAssetVersion } from "@/lib/utils/imageUrl";
+import { getLocalizedCategoryName } from "@/i18n/categories";
+import { getLocaleFromPath, localizePath, type Locale } from "@/i18n/locales";
+import { getUI } from "@/i18n/ui";
 
 export interface Props {
   article: any;
+  locale?: Locale;
 }
 
-const { article } = Astro.props;
+const { article, locale: explicitLocale } = Astro.props;
+const locale = explicitLocale ?? getLocaleFromPath(Astro.url.pathname);
+const ui = getUI(locale);
 const { title, description, slug, category, featuredImage, ageRange } = article.data;
 
 const catUrl = getCategoryUrl(category);
-const catName = getCategoryName(category);
-const articleUrl = `${catUrl}${slug}/`;
-const primaryAge = ageRange && ageRange.length > 0 ? ageRange[0] : "Ages 3–6";
+const catName = getLocalizedCategoryName(category, locale);
+const articleUrl = localizePath(`${catUrl}${slug}/`, locale);
+const primaryAge = ageRange && ageRange.length > 0 ? ageRange[0] : ui.common.defaultAge;
 const pageCount = getPrintablePageCount(article.data);
 ---
 
@@ -54,14 +60,14 @@ const pageCount = getPrintablePageCount(article.data);
         href={articleUrl}
         class="inline-flex items-center gap-1 py-2 -my-1 text-sm font-bold text-[#0D9488] group-hover:text-[#0F766E] group-hover:underline"
       >
-        <span>View &amp; Print</span>
+        <span>{ui.common.viewAndPrint}</span>
         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7" />
         </svg>
       </a>
 
       <span class="text-xs text-[#1E293B]/65 font-mono font-semibold">
-        {pageCount} {pageCount === 1 ? "Sheet" : "Sheets"}
+        {pageCount} {pageCount === 1 ? ui.common.sheet : ui.common.sheets}
       </span>
     </div>
   </div>

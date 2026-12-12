@@ -1,4 +1,7 @@
 ---
+import { getLocaleFromPath, type Locale } from "@/i18n/locales";
+import { getUI } from "@/i18n/ui";
+
 export interface FAQItem {
   question: string;
   answer: string;
@@ -7,15 +10,18 @@ export interface FAQItem {
 export interface Props {
   faqs: FAQItem[];
   title?: string;
+  locale?: Locale;
 }
 
-const { faqs, title = "Frequently Asked Questions" } = Astro.props;
+const { faqs, title, locale: explicitLocale } = Astro.props;
+const locale = explicitLocale ?? getLocaleFromPath(Astro.url.pathname);
+const headingTitle = title || getUI(locale).article.faqTitle;
 ---
 
 {faqs && faqs.length > 0 && (
   <section class="my-12">
     <h2 class="font-display font-bold text-2xl md:text-3xl text-[#1E293B] mb-6 border-b border-[#E2E8F0] pb-4">
-      {title}
+      {headingTitle}
     </h2>
 
     <div class="space-y-4">

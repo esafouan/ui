@@ -2,7 +2,33 @@
 import Logo from "@/components/Logo.astro";
 import Icon from "@/components/Icon.astro";
 import { IoSearch, IoClose, IoMenu } from "react-icons/io5";
-import menu from "@/config/menu.json";
+import { getLocalizedCategories } from "@/i18n/categories";
+import {
+  getLocaleFromPath,
+  LOCALE_META,
+  localizePath,
+  SUPPORTED_LOCALES,
+  type Locale,
+} from "@/i18n/locales";
+import { getUI } from "@/i18n/ui";
+
+export interface Props {
+  locale?: Locale;
+}
+
+const { locale: explicitLocale } = Astro.props;
+const locale = explicitLocale ?? getLocaleFromPath(Astro.url.pathname);
+const ui = getUI(locale);
+const currentPath = Astro.url.pathname.endsWith("/") ? Astro.url.pathname : `${Astro.url.pathname}/`;
+const mainMenu = getLocalizedCategories(locale).map((cat) => ({
+  name: cat.name,
+  url: localizePath(cat.url, locale),
+  hasChildren: cat.subcategories.length > 0,
+  children: cat.subcategories.map((sub) => ({
+    name: sub.name,
+    url: localizePath(`${cat.url}${sub.slug}/`, locale),
+  })),
+}));
 ---
 
 <header class="w-full bg-white/95 backdrop-blur-md border-b border-[#E2E8F0] sticky top-0 z-40 transition-shadow duration-200">
@@ -13,14 +39,14 @@ import menu from "@/config/menu.json";
       <div class="flex items-center gap-2 text-left min-w-0">
         <Icon name="sparkle" class="w-3.5 h-3.5 text-[#FB7185] shrink-0 animate-pulse inline-block" />
         <span class="truncate sm:overflow-visible">
-          <span class="hidden md:inline">Free printable worksheets for preschool, kindergarten &amp; homeschool learners</span>
-          <span class="hidden sm:inline md:hidden">Free preschool &amp; kindergarten worksheets</span>
-          <span class="sm:hidden text-[11px] font-bold">Free Preschool &amp; Kindergarten Printables</span>
+          <span class="hidden md:inline">{ui.header.barDesktop}</span>
+          <span class="hidden sm:inline md:hidden">{ui.header.barTablet}</span>
+          <span class="sm:hidden text-[11px] font-bold">{ui.header.barMobile}</span>
         </span>
       </div>
       <div class="hidden sm:flex items-center gap-2 text-xs font-medium shrink-0">
         <span class="text-[#0D9488] font-bold">•</span>
-        <span class="font-bold text-[#1E293B]">100% Free Print-Ready Worksheets</span>
+        <span class="font-bold text-[#1E293B]">{ui.header.barRight}</span>
       </div>
     </div>
   </div>
@@ -47,7 +73,7 @@ import menu from "@/config/menu.json";
 
         {/* Brand Logo */}
         <div class="shrink-0 flex items-center">
-          <Logo imgClass="h-7.5 sm:h-8.5 xl:h-9 w-auto object-contain" />
+          <Logo locale={locale} imgClass="h-7.5 sm:h-8.5 xl:h-9 w-auto object-contain" />
         </div>
 
         {/* Desktop Navigation (6 Main Categories, strictly single line) */}
@@ -56,7 +82,7 @@ import menu from "@/config/menu.json";
           class="hidden xl:flex items-center gap-1 xl:gap-1.5 2xl:gap-2 font-heading text-[#1E293B]"
           aria-label="Main Navigation"
         >
-          {menu.main.map((item) => (
+          {mainMenu.map((item) => (
             item.hasChildren && item.children ? (
               <div class="relative group">
                 <a
@@ -97,7 +123,7 @@ import menu from "@/config/menu.json";
                         href={item.url}
                         class="block px-3 py-1.5 text-xs font-bold text-[#0D9488] hover:text-[#0F172A] transition-colors"
                       >
-                        Browse All {item.name} &rarr;
+                        {ui.header.browseAllPrefix} {item.name} &rarr;
                       </a>
                     </div>
                   </div>
@@ -115,15 +141,37 @@ import menu from "@/config/menu.json";
         </nav>
       </div>
 
-      {/* Right Cluster: Search Button */}
+      {/* Right Cluster: Language Switcher + Search Button */}
       <div class="flex items-center gap-2 shrink-0">
+        <div
+          class="hidden sm:inline-flex items-center rounded-full border border-[#E2E8F0] bg-[#FAFBFD] p-0.5 text-[11px] font-mono font-bold"
+          role="group"
+          aria-label={ui.header.languageLabel}
+        >
+          {SUPPORTED_LOCALES.map((loc) => (
+            <a
+              href={localizePath(currentPath, loc)}
+              class={`px-2 py-1 rounded-full transition-colors ${
+                loc === locale
+                  ? "bg-[#0D9488] text-white"
+                  : "text-[#1E293B]/75 hover:text-[#0F172A] hover:bg-white"
+              }`}
+              hreflang={LOCALE_META[loc].htmlLang}
+              aria-current={loc === locale ? "page" : undefined}
+              title={LOCALE_META[loc].nativeName}
+            >
+              {LOCALE_META[loc].shortLabel}
+            </a>
+          ))}
+        </div>
+
         <a
-          href="/search/"
+          href={localizePath("/search/", locale)}
           class="inline-flex items-center justify-center gap-2 min-w-[40px] min-h-[40px] px-2.5 sm:px-3.5 py-2 rounded-full border border-[#E2E8F0] bg-[#FAFBFD] text-[#1E293B] hover:border-[#5EEAD4] hover:bg-[#F1F5F9] text-xs sm:text-sm font-bold transition-all shadow-xs shrink-0"
-          aria-label="Search printables"
+          aria-label={ui.header.searchAria}
         >
           <IoSearch className="w-4 h-4 text-[#1E293B] shrink-0" />
-          <span class="hidden sm:inline">Search</span>
+          <span class="hidden sm:inline">{ui.header.search}</span>
         </a>
       </div>
 
@@ -136,19 +184,37 @@ import menu from "@/config/menu.json";
     >
       {/* Mobile Search Form */}
       <div class="mb-4">
-        <form action="/search/" method="get" class="relative flex items-center">
+        <form action={localizePath("/search/", locale)} method="get" class="relative flex items-center">
           <input
             type="search"
             name="q"
-            placeholder="Search preschool worksheets..."
+            placeholder={ui.header.searchPlaceholder}
             class="w-full px-4 py-2.5 pl-10 rounded-xl border border-[#E2E8F0] bg-[#FAFBFD] text-xs sm:text-sm text-[#1E293B] placeholder-[#1E293B]/50 focus:outline-hidden focus:border-[#0D9488]"
           />
           <IoSearch className="w-4 h-4 text-[#1E293B]/60 absolute left-3 pointer-events-none" />
         </form>
       </div>
 
+      {/* Mobile Language Switcher */}
+      <div class="mb-4 flex items-center justify-between gap-2 px-2 py-2 rounded-xl bg-[#FAFBFD] border border-[#E2E8F0]">
+        <span class="text-xs font-semibold text-[#1E293B]/75">{ui.header.languageLabel}</span>
+        <div class="flex items-center gap-1 text-[11px] font-mono font-bold">
+          {SUPPORTED_LOCALES.map((loc) => (
+            <a
+              href={localizePath(currentPath, loc)}
+              class={`px-2 py-1 rounded-lg transition-colors ${
+                loc === locale ? "bg-[#0D9488] text-white" : "bg-white text-[#1E293B] border border-[#E2E8F0]"
+              }`}
+              hreflang={LOCALE_META[loc].htmlLang}
+            >
+              {LOCALE_META[loc].shortLabel}
+            </a>
+          ))}
+        </div>
+      </div>
+
       <div class="flex flex-col gap-1 font-heading max-h-[70vh] overflow-y-auto">
-        {menu.main.map((item) => (
+        {mainMenu.map((item) => (
           <div class="py-1 border-b border-[#E2E8F0]/50 last:border-none">
             <a
               href={item.url}
@@ -156,7 +222,7 @@ import menu from "@/config/menu.json";
             >
               <span>{item.name}</span>
               {item.hasChildren && (
-                <span class="text-xs font-mono text-[#0D9488] font-semibold">View &rarr;</span>
+                <span class="text-xs font-mono text-[#0D9488] font-semibold">{ui.header.view} &rarr;</span>
               )}
             </a>
             {item.hasChildren && item.children && (
@@ -175,8 +241,8 @@ import menu from "@/config/menu.json";
         ))}
 
         <div class="pt-3 mt-1 border-t border-[#E2E8F0] flex items-center justify-between text-xs font-bold text-[#1E293B]/70 px-3">
-          <a href="/about/" class="hover:text-[#1E293B]">About Wondoodle</a>
-          <a href="/contact/" class="hover:text-[#1E293B]">Contact</a>
+          <a href={localizePath("/about/", locale)} class="hover:text-[#1E293B]">{ui.header.aboutLink}</a>
+          <a href={localizePath("/contact/", locale)} class="hover:text-[#1E293B]">{ui.header.contactLink}</a>
         </div>
       </div>
     </div>

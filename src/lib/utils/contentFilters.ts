@@ -37,6 +37,18 @@ export function isPrintablePending(data: {
   return !isPrintablePublished(data);
 }
 
+import type { Locale } from "@/i18n/locales";
+
+/**
+ * Checks if a printable item is published and matches a given locale.
+ */
+export function isPrintableForLocale(
+  data: { status?: string; draft?: boolean; lang?: string },
+  locale: Locale = "en"
+): boolean {
+  return isPrintablePublished(data) && (data.lang || "en") === locale;
+}
+
 /**
  * Filters an array of content collection items, returning only published items.
  */

@@ -3,6 +3,40 @@ export interface SubscribeResult {
   message: string;
 }
 
+export const SUBSCRIBED_STORAGE_KEY = "wondoodle_subscribed_v1";
+export const POPUP_SEEN_STORAGE_KEY = "wondoodle_free_popup_seen_v1";
+export const SUBSCRIBED_EVENT = "wondoodle:subscribed";
+
+/**
+ * Returns true if the visitor has already entered their email in any form or popup.
+ */
+export function isUserSubscribed(): boolean {
+  try {
+    return (
+      window.localStorage.getItem(SUBSCRIBED_STORAGE_KEY) === "true" ||
+      window.localStorage.getItem(POPUP_SEEN_STORAGE_KEY) === "subscribed"
+    );
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * Persists global subscriber status and notifies active listeners on the page.
+ */
+export function markUserSubscribed(): void {
+  try {
+    window.localStorage.setItem(SUBSCRIBED_STORAGE_KEY, "true");
+    window.localStorage.setItem(POPUP_SEEN_STORAGE_KEY, "subscribed");
+  } catch {
+    // Ignore storage access failures in restricted browsing modes
+  }
+
+  if (typeof document !== "undefined") {
+    document.dispatchEvent(new CustomEvent(SUBSCRIBED_EVENT));
+  }
+}
+
 /**
  * Submits email/name fields from a newsletter form to `/api/subscribe`.
  */
@@ -30,6 +64,7 @@ export async function submitNewsletterForm(form: HTMLFormElement): Promise<Subsc
   };
 
   if (response.ok && data.ok) {
+    markUserSubscribed();
     return {
       ok: true,
       message: data.message || "You're subscribed! Check your inbox for fresh printable ideas.",

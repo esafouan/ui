@@ -9,6 +9,10 @@ export const PRINTABLE_STATUSES = [
   "published",
 ] as const;
 
+export const PRINTABLE_LOCALES = ["en", "fr", "de", "es"] as const;
+export const printableLocaleSchema = z.enum(PRINTABLE_LOCALES);
+export type PrintableLocale = z.infer<typeof printableLocaleSchema>;
+
 export const printableStatusSchema = z.enum(PRINTABLE_STATUSES);
 export type PrintableStatus = z.infer<typeof printableStatusSchema>;
 
@@ -113,6 +117,8 @@ export const printableArticleSchema = z.object({
   featured: z.boolean().default(false),
 
   // Core Identification
+  lang: printableLocaleSchema.default("en"),
+  translationKey: z.string().optional(),
   title: z.string().min(3),
   slug: z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, {
     message: "Slug must be lowercase alphanumeric with hyphens (kebab-case)",

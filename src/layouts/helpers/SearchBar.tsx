@@ -2,6 +2,8 @@ import React, { useEffect, useRef, useState } from "react";
 import Fuse from "fuse.js";
 import { IoSearch, IoClose } from "react-icons/io5";
 import { withAssetVersion } from "@/lib/utils/imageUrl";
+import { localizePath, type Locale } from "@/i18n/locales";
+import { getUI } from "@/i18n/ui";
 
 export type SearchItem = {
   slug: string;
@@ -11,9 +13,11 @@ export type SearchItem = {
 
 interface Props {
   searchList: SearchItem[];
+  locale?: Locale;
 }
 
-export default function SearchBar({ searchList }: Props) {
+export default function SearchBar({ searchList, locale = "en" }: Props) {
+  const ui = getUI(locale);
   const inputRef = useRef<HTMLInputElement>(null);
   const [inputVal, setInputVal] = useState("");
   const [results, setResults] = useState<SearchItem[]>([]);
@@ -79,8 +83,8 @@ export default function SearchBar({ searchList }: Props) {
           type="search"
           value={inputVal}
           onChange={(e) => setInputVal(e.target.value)}
-          placeholder="Search by topic, animal, scissor skills, numbers..."
-          aria-label="Search educational worksheets"
+          placeholder={ui.search.placeholder}
+          aria-label={ui.header.searchAria}
           className="w-full pl-14 pr-12 py-4 rounded-full bg-white border-2 border-[#E2E8F0] text-[#1E293B] placeholder:text-[#1E293B]/50 text-base md:text-lg focus:outline-none focus:border-[#0D9488] focus:ring-4 focus:ring-[#0D9488]/15 shadow-sm transition-all"
         />
         {inputVal && (
@@ -88,7 +92,7 @@ export default function SearchBar({ searchList }: Props) {
             type="button"
             onClick={handleClear}
             className="absolute inset-y-0 right-0 pr-5 flex items-center text-[#1E293B]/60 hover:text-[#1E293B] cursor-pointer"
-            aria-label="Clear search input"
+            aria-label={ui.search.clear}
           >
             <IoClose className="w-5 h-5" />
           </button>
@@ -99,10 +103,10 @@ export default function SearchBar({ searchList }: Props) {
       {!hasSearched && (
         <div className="text-center max-w-xl mx-auto mb-12">
           <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#1E293B]/70 block mb-3">
-            Popular Learning Searches
+            {ui.search.quickTopics}
           </span>
           <div className="flex flex-wrap justify-center gap-2">
-            {["Animals", "Scissor Skills", "Dinosaurs", "Matching", "Numbers", "Cutting Practice", "Fine Motor"].map((term) => (
+            {ui.search.quickTerms.map((term) => (
               <button
                 key={term}
                 type="button"
@@ -120,7 +124,7 @@ export default function SearchBar({ searchList }: Props) {
       {hasSearched && (
         <div className="text-center mb-8">
           <p className="text-sm font-semibold text-[#1E293B]/80">
-            Found <strong className="text-[#0D9488]">{results.length}</strong> {results.length === 1 ? "printable pack" : "printable packs"} for "{inputVal}"
+            {ui.search.showingResults(results.length, inputVal)}
           </p>
         </div>
       )}
@@ -157,9 +161,9 @@ export default function SearchBar({ searchList }: Props) {
                   {item.data.description}
                 </p>
                 <div className="pt-3 border-t border-[#E2E8F0] flex items-center justify-between text-xs font-bold text-[#1E293B]">
-                  <span className="group-hover:text-[#0D9488] transition-colors">View &amp; Print &rarr;</span>
+                  <span className="group-hover:text-[#0D9488] transition-colors">{ui.common.viewAndPrint} &rarr;</span>
                   <span className="text-[#1E293B]/60 font-normal font-mono">
-                    {item.data.pageCount ? `${item.data.pageCount} Sheets` : "Free Printable"}
+                    {item.data.pageCount ? `${item.data.pageCount} ${ui.common.sheets}` : ui.common.freePrintable}
                   </span>
                 </div>
               </div>
@@ -174,17 +178,17 @@ export default function SearchBar({ searchList }: Props) {
           <div className="max-w-[160px] mx-auto mb-4">
             <img
               src="/images/ui/empty-search.svg"
-              alt="No printables found"
+              alt={ui.search.noResultsTitle}
               className="w-full h-auto"
               width="160"
               height="120"
             />
           </div>
           <h3 className="font-display font-bold text-2xl text-[#1E293B] mb-2">
-            No Printables Found
+            {ui.search.noResultsTitle}
           </h3>
           <p className="text-sm text-[#1E293B]/75 mb-6 leading-relaxed max-w-sm mx-auto">
-            We couldn't find worksheets matching "{inputVal}". Try searching for broader terms like "farm", "scissor", or "dinosaur".
+            {ui.search.noResultsBody(inputVal)}
           </p>
           <div className="flex justify-center gap-3">
             <button
@@ -192,10 +196,10 @@ export default function SearchBar({ searchList }: Props) {
               onClick={handleClear}
               className="btn btn-primary text-xs py-2 px-6"
             >
-              Clear Search
+              {ui.search.resetSearch}
             </button>
-            <a href="/" className="btn btn-outline text-xs py-2 px-6">
-              Browse All Categories
+            <a href={localizePath("/#categories", locale)} className="btn btn-outline text-xs py-2 px-6">
+              {ui.about.ctaBrowse}
             </a>
           </div>
         </div>

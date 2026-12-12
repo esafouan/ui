@@ -1,0 +1,71 @@
+---
+import SearchBar from "@/helpers/SearchBar";
+import Base from "@/layouts/Base.astro";
+import Breadcrumbs from "@/components/Breadcrumbs.astro";
+import { getCollection } from "astro:content";
+import { getCategoryUrl } from "@/lib/utils/categoryMap";
+import { getPrintablePageCount } from "@/lib/utils/printableMeta";
+import { isPrintableForLocale } from "@/lib/utils/contentFilters";
+import { getLocalizedCategoryName } from "@/i18n/categories";
+import { localizePath, type Locale } from "@/i18n/locales";
+import { getUI } from "@/i18n/ui";
+import config from "@/config/config.json";
+
+export interface Props {
+  locale?: Locale;
+}
+
+const { locale = "en" } = Astro.props;
+const ui = getUI(locale);
+
+const breadcrumbs = [
+  { name: ui.common.home, url: localizePath("/", locale) },
+  { name: ui.search.breadcrumb, url: localizePath("/search/", locale) },
+];
+
+const printables = await getCollection("printables", ({ data }) => isPrintableForLocale(data, locale));
+
+const searchList = printables.map((item) => {
+  const catUrl = getCategoryUrl(item.data.category);
+  const catName = getLocalizedCategoryName(item.data.category, locale);
+  return {
+    slug: localizePath(`${catUrl}${item.data.slug}/`, locale),
+    data: {
+      ...item.data,
+      categoryName: catName,
+      pageCount: getPrintablePageCount(item.data),
+    },
+    content: `${item.data.title} ${item.data.description} ${catName} ${item.data.skills?.join(" ")} ${item.data.tags?.join(" ")}`,
+  };
+});
+
+const canonicalUrl = `${config.site.base_url.replace(/\/$/, "")}${localizePath("/search/", locale)}`;
+---
+
+<Base
+  title={ui.meta.searchTitle}
+  description={ui.meta.searchDescription}
+  canonical={canonicalUrl}
+  noindex={true}
+  locale={locale}
+>
+  <div class="w-full bg-[#FAFBFD] pb-24">
+    <section class="bg-[#F1F5F9] border-b border-[#E2E8F0] pt-8 pb-12 text-center">
+      <div class="container mx-auto px-4 max-w-4xl">
+        <div class="flex justify-center mb-2">
+          <Breadcrumbs items={breadcrumbs} />
+        </div>
+        <h1 class="font-display font-bold text-3xl sm:text-4xl text-[#1E293B] mb-2">
+          {ui.search.heading}
+        </h1>
+        <p class="text-sm sm:text-base text-[#1E293B]/80 max-w-md mx-auto">
+          {ui.search.sub}
+        </p>
+      </div>
+    </section>
+
+    <div class="container mx-auto px-4 md:px-8 max-w-5xl pt-12">
+      <SearchBar client:load searchList={searchList} locale={locale} />
+    </div>
+  </div>
+</Base>

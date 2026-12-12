@@ -71,6 +71,13 @@ export default defineConfig({
   base: config.site.base_path ? config.site.base_path : "/",
   trailingSlash: config.site.trailing_slash ? "always" : "never",
   output: "static",
+  i18n: {
+    defaultLocale: "en",
+    locales: ["en", "fr", "de", "es"],
+    routing: {
+      prefixDefaultLocale: false,
+    },
+  },
   redirects: {
     "/farm-animal-worksheets/": "/animal-printables/farm-animal-worksheets/",
     "/cutting-practice-worksheets/": "/fine-motor-activities/cutting-practice-worksheets/",
@@ -82,18 +89,28 @@ export default defineConfig({
   integrations: [
     react(),
     sitemap({
+      i18n: {
+        defaultLocale: "en",
+        locales: {
+          en: "en-US",
+          fr: "fr-FR",
+          de: "de-DE",
+          es: "es-ES",
+        },
+      },
       filter: (page) => {
         const pathname = new URL(page).pathname;
         if (pathname.endsWith("/print/")) return false;
-        if (excludedExactPaths.has(pathname)) return false;
+        const strippedPath = pathname.replace(/^\/(fr|de|es)(?=\/|$)/i, "") || "/";
+        if (excludedExactPaths.has(strippedPath)) return false;
 
-        const segments = pathname.split("/").filter(Boolean);
+        const segments = strippedPath.split("/").filter(Boolean);
         if (segments.length >= 1 && taxonomyCategories.has(segments[0])) {
           if (segments.length === 1) {
             return populatedTaxonomyPaths.has(`/${segments[0]}/`);
           }
           if (segments.length === 2) {
-            if (publishedArticlePaths.has(pathname)) return true;
+            if (publishedArticlePaths.has(strippedPath)) return true;
             if (knownSubcategorySlugs.has(segments[1])) {
               return populatedTaxonomyPaths.has(`/${segments[0]}/${segments[1]}/`);
             }

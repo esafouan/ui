@@ -1,5 +1,7 @@
 ---
 import { withAssetVersion } from "@/lib/utils/imageUrl";
+import { getLocaleFromPath, type Locale } from "@/i18n/locales";
+import { getUI } from "@/i18n/ui";
 
 export interface PreviewSheet {
   src: string;
@@ -12,9 +14,12 @@ export interface PreviewSheet {
 export interface Props {
   sheets: PreviewSheet[];
   pdfDownloadUrl?: string;
+  locale?: Locale;
 }
 
-const { sheets, pdfDownloadUrl } = Astro.props;
+const { sheets, pdfDownloadUrl, locale: explicitLocale } = Astro.props;
+const locale = explicitLocale ?? getLocaleFromPath(Astro.url.pathname);
+const ui = getUI(locale);
 ---
 
 <section id="worksheet-gallery" class="my-10">
@@ -53,7 +58,7 @@ const { sheets, pdfDownloadUrl } = Astro.props;
             <svg class="w-3.5 h-3.5 text-[#0D9488]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7" />
             </svg>
-            <span>Zoom</span>
+            <span>{ui.article.zoom}</span>
           </span>
         </div>
 
@@ -80,7 +85,7 @@ const { sheets, pdfDownloadUrl } = Astro.props;
       <div class="flex items-center justify-between px-6 py-4 border-b border-[#E2E8F0] bg-[#FAFBFD]">
         <div class="flex items-center gap-2">
           <span id="lightbox-sheet-badge" class="bg-[#0D9488] text-white font-mono text-xs font-bold px-3 py-1 rounded-full">
-            Sheet Preview
+            {ui.article.sheetPreview}
           </span>
           <span id="lightbox-counter" class="text-xs font-mono text-[#1E293B]/75 font-semibold"></span>
         </div>
@@ -89,7 +94,7 @@ const { sheets, pdfDownloadUrl } = Astro.props;
           id="lightbox-close-btn"
           type="button"
           class="w-9 h-9 rounded-full bg-white border border-[#E2E8F0] text-[#1E293B] hover:bg-[#F1F5F9] flex items-center justify-center cursor-pointer transition-colors"
-          aria-label="Close Preview"
+          aria-label={ui.article.closePreview}
         >
           <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12" />

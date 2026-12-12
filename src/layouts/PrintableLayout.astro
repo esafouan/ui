@@ -9,15 +9,22 @@ import LearningBenefits from "@/components/LearningBenefits.astro";
 import MaterialsList from "@/components/MaterialsList.astro";
 import FAQ from "@/components/FAQ.astro";
 import RelatedPatterns from "@/layouts/components/RelatedPatterns.astro";
-import { getCategoryUrl, getCategoryName, getSubcategoryLabel } from "@/lib/utils/categoryMap";
+import { getCategoryUrl } from "@/lib/utils/categoryMap";
 import { withAssetVersion } from "@/lib/utils/imageUrl";
+import { getLocalizedCategoryName, getLocalizedSubcategoryLabel } from "@/i18n/categories";
+import { getLocaleFromPath, LOCALE_META, localizePath, type Locale } from "@/i18n/locales";
+import { getUI } from "@/i18n/ui";
 import config from "@/config/config.json";
 
 export interface Props {
   item: any;
+  locale?: Locale;
 }
 
-const { item } = Astro.props;
+const { item, locale: explicitLocale } = Astro.props;
+const locale = explicitLocale ?? (item?.data?.lang as Locale | undefined) ?? getLocaleFromPath(Astro.url.pathname);
+const localeMeta = LOCALE_META[locale];
+const ui = getUI(locale);
 
 if (!item || !item.data) {
   throw new Error("PrintableLayout requires a valid article item with frontmatter data.");
@@ -137,10 +144,11 @@ const ctaTitle = data.ctaTitle || title;
 const ctaDescription = data.ctaDescription || description;
 
 // URLs & Breadcrumbs
-const catUrl = getCategoryUrl(category);
-const catName = getCategoryName(category);
-const articleUrl = `${config.site.base_url}${catUrl}${slug}/`;
-const printUrl = `${catUrl}${slug}/print/`;
+const catUrl = localizePath(getCategoryUrl(category), locale);
+const catName = getLocalizedCategoryName(category, locale);
+const articlePath = localizePath(`${getCategoryUrl(category)}${slug}/`, locale);
+const articleUrl = `${config.site.base_url}${articlePath}`;
+const printUrl = `${articlePath}print/`;
 
 const subcategorySlug = subcategory
   ? subcategory
@@ -149,17 +157,17 @@ const subcategorySlug = subcategory
       .replace(/-+/g, "-")
       .replace(/^-|-$/g, "")
   : "";
-const subcategoryUrl = subcategorySlug ? `${catUrl}${subcategorySlug}/` : "";
-const subcategoryLabel = subcategory ? getSubcategoryLabel(category, subcategory) : "";
+const subcategoryUrl = subcategorySlug ? localizePath(`${getCategoryUrl(category)}${subcategorySlug}/`, locale) : "";
+const subcategoryLabel = subcategory ? getLocalizedSubcategoryLabel(category, subcategory, locale) : "";
 
 const breadcrumbsData = [
-  { name: "Home", url: "/" },
+  { name: ui.common.home, url: localizePath("/", locale) },
   { name: catName, url: catUrl },
   ...(subcategoryLabel && subcategoryUrl ? [{ name: subcategoryLabel, url: subcategoryUrl }] : []),
-  { name: title, url: `${catUrl}${slug}/` },
+  { name: title, url: articlePath },
 ];
 
-const formattedDate = new Date(publishedAt).toLocaleDateString("en-US", {
+const formattedDate = new Date(publishedAt).toLocaleDateString(localeMeta.schemaLang, {
   year: "numeric",
   month: "long",
   day: "numeric",
@@ -169,6 +177,11 @@ const schemaImage = (heroPinImage?.src || featuredImage?.src || "").startsWith("
   ? heroPinImage?.src || featuredImage?.src
   : `${config.site.base_url}${heroPinImage?.src || featuredImage?.src}`;
 
+const keywordList = [
+  data.primaryKeyword,
+  ...(Array.isArray(data.secondaryKeywords) ? data.secondaryKeywords : []),
+].filter((k): k is string => typeof k === "string" && k.trim().length > 0);
+
 const articleSchema = {
   "@context": "https://schema.org",
   "@type": ["Article", "LearningResource"],
@@ -177,15 +190,19 @@ const articleSchema = {
     "@id": articleUrl,
   },
   headline: title,
+  name: title,
   description: seo?.description || description,
   image: schemaImage,
+  isAccessibleForFree: true,
   author: {
     "@type": "Organization",
+    "@id": `${config.site.base_url}/#organization`,
     name: author,
     url: `${config.site.base_url}/`,
   },
   publisher: {
     "@type": "Organization",
+    "@id": `${config.site.base_url}/#organization`,
     name: "Wondoodle",
     logo: {
       "@type": "ImageObject",
@@ -196,8 +213,14 @@ const articleSchema = {
   ...(updatedAt && { dateModified: new Date(updatedAt).toISOString() }),
   articleSection: catName,
   learningResourceType: "Worksheet",
+  audience: {
+    "@type": "EducationalAudience",
+    educationalRole: ["parent", "teacher"],
+  },
   ...(ageRange.length > 0 && { educationalLevel: ageRange }),
-  inLanguage: "en-US",
+  ...(worksheetSheets.length > 0 && { numberOfPages: worksheetSheets.length }),
+  ...(keywordList.length > 0 && { keywords: keywordList.join(", ") }),
+  inLanguage: localeMeta.schemaLang,
 };
 
 const breadcrumbSchema = {
@@ -226,6 +249,22 @@ const faqSchema =
         })),
       }
     : null;
+const howToSteps = Array.isArray(howToUseContent) ? howToUseContent.filter((s) => typeof s === "string" && s.trim().length > 0) : [];
+
+const howToSchema =
+  howToSteps.length > 0
+    ? {
+        "@context": "https://schema.org",
+        "@type": "HowTo",
+        name: `How to Use ${title}`,
+        description: seo?.description || description,
+        step: howToSteps.map((stepText, idx) => ({
+          "@type": "HowToStep",
+          position: idx + 1,
+          text: stepText,
+        })),
+      }
+    : null;
 ---
 
 <Base
@@ -235,12 +274,16 @@ const faqSchema =
   canonical={seo?.canonical || articleUrl}
   noindex={seo?.noindex}
   ogType="article"
+  locale={locale}
 >
   <Fragment slot="head">
     <script is:inline type="application/ld+json" set:html={JSON.stringify(articleSchema)} />
     <script is:inline type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
     {faqSchema && (
       <script is:inline type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+    )}
+    {howToSchema && (
+      <script is:inline type="application/ld+json" set:html={JSON.stringify(howToSchema)} />
     )}
   </Fragment>
 
@@ -252,7 +295,7 @@ const faqSchema =
 
         <div class="flex flex-wrap items-center gap-2 mt-3 mb-3.5 md:mt-4 md:mb-5">
           <a
-            href={category ? catUrl : "/"}
+            href={category ? catUrl : localizePath("/", locale)}
             class="inline-block font-mono text-xs font-bold uppercase tracking-wider px-3.5 py-1.5 rounded-full transition-colors"
             style="background-color: var(--article-pill-bg); color: var(--article-pill-text);"
           >
@@ -267,7 +310,7 @@ const faqSchema =
 
           {worksheetSheets.length > 0 && (
             <span class="inline-block bg-white border border-[#E2E8F0] text-[#1E293B] font-mono text-xs font-semibold px-3 py-1.5 rounded-full">
-              {worksheetSheets.length} Printable Pages
+              {worksheetSheets.length} {worksheetSheets.length === 1 ? ui.common.sheet : ui.common.sheets}
             </span>
           )}
 
@@ -332,7 +375,7 @@ const faqSchema =
               class="inline-flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-wider px-3.5 py-1.5 rounded-full"
               style="background-color: var(--article-soft); color: var(--article-accent);"
             >
-              <span>Free Printable Pack</span>
+              <span>{ui.article.freePrintablePack}</span>
             </div>
 
             <h2 class="font-display font-bold text-2xl sm:text-3xl text-[#1E293B] leading-snug m-0">
@@ -353,7 +396,7 @@ const faqSchema =
                 <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
                 </svg>
-                <span>Get Your Free Printable</span>
+                <span>{ui.article.getFreePrintable}</span>
               </button>
 
               <div
@@ -364,14 +407,14 @@ const faqSchema =
                 style="background-color: var(--article-soft); border-color: var(--article-card-border);"
               >
                 <p class="m-0">
-                  You're all set! Scroll down to the download section. Your printable will be ready shortly.
+                  {ui.article.ctaUnlockedLine}
                 </p>
                 <a
                   href="#download-printable"
                   class="inline-block mt-2 text-xs font-mono font-bold uppercase tracking-wider underline"
                   style="color: var(--article-accent);"
                 >
-                  Go to Download Section &darr;
+                  {ui.article.goToDownload} &darr;
                 </a>
               </div>
             </div>
@@ -379,7 +422,13 @@ const faqSchema =
         </div>
       </section>
 
-      <PrintableEmailModal articleTitle={title} slug={slug} />
+      <PrintableEmailModal
+        articleTitle={title}
+        slug={slug}
+        locale={locale}
+        previewSheets={worksheetSheets}
+        fallbackImage={featuredImage}
+      />
 
       <!-- 2. Responsive Worksheet Preview Gallery -->
       {worksheetSheets.length > 0 && (
@@ -407,7 +456,7 @@ const faqSchema =
                     </svg>
                   </span>
                   <h2 class="font-display font-bold text-xl sm:text-2xl text-[#1E293B] m-0">
-                    What's Included
+                    {ui.article.whatsIncluded}
                   </h2>
                 </div>
                 {Array.isArray(whatsIncludedContent) && (
@@ -415,7 +464,7 @@ const faqSchema =
                     class="font-mono text-xs font-bold px-3 py-1 rounded-full"
                     style="background-color: var(--article-pill-bg); color: var(--article-pill-text);"
                   >
-                    {whatsIncludedContent.length} Activities
+                    {ui.article.activitiesBadge(whatsIncludedContent.length)}
                   </span>
                 )}
               </div>
@@ -469,7 +518,7 @@ const faqSchema =
               </div>
               <div class="space-y-1.5">
                 <h2 class="font-display font-bold text-xl sm:text-2xl text-[#1E293B] m-0">
-                  Who Is This Printable For?
+                  {ui.article.whoIsThisFor}
                 </h2>
                 {Array.isArray(whoIsThisForContent) ? (
                   <ul class="space-y-1 text-sm sm:text-base text-[#1E293B]/85 m-0 p-0 list-none">
@@ -501,7 +550,7 @@ const faqSchema =
                   </svg>
                 </span>
                 <h2 class="font-display font-bold text-xl sm:text-2xl text-[#1E293B] m-0">
-                  How to Use These Worksheets
+                  {ui.article.howToUse}
                 </h2>
               </div>
 

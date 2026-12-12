@@ -2,109 +2,26 @@
 import PrintableLayout from "@/layouts/PrintableLayout.astro";
 import PrintSheetsLayout from "@/layouts/PrintSheetsLayout.astro";
 import SubcategoryLayout from "@/layouts/SubcategoryLayout.astro";
-import { getCollection, render } from "astro:content";
-import { getCategorySlug, getCategoryUrl } from "@/lib/utils/categoryMap";
-import { isPrintablePublished } from "@/lib/utils/contentFilters";
-import { getAllCategories, getArticlesForCategory } from "@/config/categories";
+import { render } from "astro:content";
+import { getCategoryUrl } from "@/lib/utils/categoryMap";
+import { localizePath } from "@/i18n/locales";
+import { buildCategorySlugProps } from "@/lib/utils/routePaths";
 import config from "@/config/config.json";
 
 export async function getStaticPaths() {
-  function normalizeSlug(str: string): string {
-    return (str || "")
-      .toLowerCase()
-      .replace(/[^a-z0-9]/g, "-")
-      .replace(/-+/g, "-")
-      .replace(/^-|-$/g, "");
-  }
-
-  const printables = await getCollection("printables", ({ data }) =>
-    import.meta.env.DEV || isPrintablePublished(data),
-  );
-  const categories = getAllCategories();
-
-  // 1. Article paths (e.g. /animal-printables/farm-animal-matching-worksheets/)
-  const articlePaths = printables.map((item) => {
-    const categorySlug = getCategorySlug(item.data.category);
-    return {
-      params: { 
-        category: categorySlug, 
-        slug: item.data.slug 
-      },
-      props: { 
-        pageType: "article" as const,
-        item,
-      },
-    };
-  });
-
-  // 1b. Print-friendly worksheet paths (e.g. /animal-printables/farm-animal-matching-worksheets/print/)
-  const printPaths = printables.map((item) => {
-    const categorySlug = getCategorySlug(item.data.category);
-    return {
-      params: {
-        category: categorySlug,
-        slug: `${item.data.slug}/print`,
-      },
-      props: {
-        pageType: "print" as const,
-        item,
-      },
-    };
-  });
-
-  // 2. Subcategory landing pages (e.g. /animal-printables/farm-animal-worksheets/)
-  const subcategoryPaths = [];
-  for (const cat of categories) {
-    const catArticles = getArticlesForCategory(cat.slug, printables);
-    for (const sub of cat.subcategories) {
-      const subArticles = catArticles.filter((article) => {
-        const artSub = normalizeSlug(article.data.subcategory);
-        const artSubs = (article.data.subcategories || []).map((s: string) => normalizeSlug(s));
-        const artCat = normalizeSlug(article.data.category);
-        return (
-          artSub === sub.slug ||
-          artSubs.includes(sub.slug) ||
-          artCat === sub.slug
-        );
-      });
-
-      subcategoryPaths.push({
-        params: {
-          category: cat.slug,
-          slug: sub.slug,
-        },
-        props: {
-          pageType: "subcategory" as const,
-          category: cat,
-          subcategory: sub,
-          articles: subArticles,
-          allPrintables: printables,
-          otherSubcategories: cat.subcategories.filter((s) => s.slug !== sub.slug),
-        },
-      });
-    }
-  }
-
-  return [...articlePaths, ...printPaths, ...subcategoryPaths];
+  const entries = await buildCategorySlugProps("en", import.meta.env.DEV);
+  return entries.map((e) => ({
+    params: { category: e.category, slug: e.slug },
+    props: e.props,
+  }));
 }
 
-const { 
-  pageType = "article",
-  item, 
-  category, 
-  subcategory, 
-  articles, 
-  allPrintables, 
-  otherSubcategories 
-} = Astro.props;
+const { pageType = "article", locale = "en", item, category, subcategory, articles, allPrintables, otherSubcategories } = Astro.props;
 
 let Content: any = null;
-if (pageType === "article" && item) {
-  const hasMarkdownBody = Boolean(item.body && item.body.trim().length > 0);
-  if (hasMarkdownBody) {
-    const rendered = await render(item);
-    Content = rendered.Content;
-  }
+if (pageType === "article" && item && item.body && item.body.trim().length > 0) {
+  const rendered = await render(item);
+  Content = rendered.Content;
 }
 
 const printSheets =
@@ -122,20 +39,16 @@ const printSheets =
 
 const printCanonicalUrl =
   pageType === "print" && item
-    ? `${config.site.base_url}${getCategoryUrl(item.data.category)}${item.data.slug}/`
+    ? `${config.site.base_url.replace(/\/$/, "")}${localizePath(`${getCategoryUrl(item.data.category)}${item.data.slug}/`, locale)}`
     : "";
 ---
 
 {pageType === "article" && item ? (
-  <PrintableLayout item={item}>
+  <PrintableLayout item={item} locale={locale}>
     {Content && <Content />}
   </PrintableLayout>
 ) : pageType === "print" && item ? (
-  <PrintSheetsLayout
-    title={item.data.title}
-    canonicalUrl={printCanonicalUrl}
-    sheets={printSheets}
-  />
+  <PrintSheetsLayout title={item.data.title} canonicalUrl={printCanonicalUrl} sheets={printSheets} locale={locale} />
 ) : pageType === "subcategory" && category && subcategory ? (
   <SubcategoryLayout
     category={category}
@@ -143,5 +56,6 @@ const printCanonicalUrl =
     articles={articles}
     allPrintables={allPrintables}
     otherSubcategories={otherSubcategories}
+    locale={locale}
   />
 ) : null}

@@ -1,0 +1,22 @@
+---
+import CategoryView from "@/views/CategoryView.astro";
+import { NON_DEFAULT_LOCALES } from "@/i18n/locales";
+import { buildCategoryIndexProps } from "@/lib/utils/routePaths";
+
+export async function getStaticPaths() {
+  const paths = [];
+  for (const locale of NON_DEFAULT_LOCALES) {
+    const items = await buildCategoryIndexProps(locale, import.meta.env.DEV);
+    for (const entry of items) {
+      paths.push({
+        params: { locale, category: entry.categorySlug },
+        props: entry.props,
+      });
+    }
+  }
+  return paths;
+}
+
+const { category, articles, allPrintables, locale } = Astro.props;
+---
+<CategoryView category={category} articles={articles} allPrintables={allPrintables} locale={locale} />

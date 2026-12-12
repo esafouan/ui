@@ -1,14 +1,17 @@
 ---
 import config from "@/config/config.json";
+import { getLocaleFromPath, localizePath, type Locale } from "@/i18n/locales";
 
 export interface Props {
   src?: string;
   compact?: boolean;
   className?: string;
   imgClass?: string;
+  locale?: Locale;
 }
 
-const { src, compact = false, className = "", imgClass = "" } = Astro.props;
+const { src, compact = false, className = "", imgClass = "", locale: explicitLocale } = Astro.props;
+const locale = explicitLocale ?? getLocaleFromPath(Astro.url.pathname);
 const {
   logo,
   logo_compact,
@@ -21,7 +24,7 @@ const width = compact ? 170 : parseInt(logo_width.replace("px", ""), 10);
 const height = compact ? 44 : parseInt(logo_height.replace("px", ""), 10);
 ---
 
-<a href="/" class={`navbar-brand inline-flex items-center transition-transform hover:scale-[1.02] ${className}`} aria-label="Wondoodle Home">
+<a href={localizePath("/", locale)} class={`navbar-brand inline-flex items-center transition-transform hover:scale-[1.02] ${className}`} aria-label="Wondoodle Home">
   <img
     src={logoSrc}
     width={width}

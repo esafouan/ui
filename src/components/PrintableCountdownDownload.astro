@@ -1,10 +1,14 @@
 ---
+import { getLocaleFromPath, type Locale } from "@/i18n/locales";
+import { getUI } from "@/i18n/ui";
+
 export interface Props {
   printUrl: string;
   title: string;
   slug: string;
   sheetCount?: number;
   buttonLabel?: string;
+  locale?: Locale;
 }
 
 const {
@@ -12,8 +16,12 @@ const {
   title,
   slug,
   sheetCount,
-  buttonLabel = "Download Your Free Printable",
+  buttonLabel,
+  locale: explicitLocale,
 } = Astro.props;
+
+const ui = getUI(explicitLocale ?? getLocaleFromPath(Astro.url.pathname));
+const resolvedBtnLabel = buttonLabel || ui.article.countdownBtn;
 ---
 
 <section
@@ -38,18 +46,18 @@ const {
           style="background-color: var(--article-accent, #0D9488);"
           aria-hidden="true"
         ></span>
-        <span>Unlocked Printable Access</span>
+        <span>{ui.article.countdownBadge}</span>
       </div>
 
       <h2 class="font-display font-bold text-2xl sm:text-3xl text-[#1E293B] m-0">
-        Preparing your free printable...
+        {ui.article.countdownHeading}
       </h2>
 
       <p class="text-sm sm:text-base text-[#1E293B]/80 m-0">
-        Your download becomes available in 30 seconds.
+        {ui.article.countdownSub}
         {sheetCount && sheetCount > 0 && (
           <span class="block text-xs font-mono text-[#1E293B]/65 mt-1">
-            {title} &middot; {sheetCount} {sheetCount === 1 ? "sheet" : "sheets"}
+            {title} &middot; {sheetCount} {sheetCount === 1 ? ui.common.sheet.toLowerCase() : ui.common.sheets.toLowerCase()}
           </span>
         )}
       </p>
@@ -85,7 +93,7 @@ const {
         <svg class="w-3.5 h-3.5 text-[#FDE68A]" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
         </svg>
-        <span>Ready to Print</span>
+        <span>{ui.article.countdownReadyHeading}</span>
       </div>
 
       <h2 class="font-display font-bold text-2xl sm:text-3xl text-[#1E293B] m-0">
@@ -103,7 +111,7 @@ const {
           <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
           </svg>
-          <span>{buttonLabel}</span>
+          <span>{resolvedBtnLabel}</span>
         </button>
       </div>
     </div>

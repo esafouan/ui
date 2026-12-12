@@ -1,130 +1,326 @@
 ---
+import Icon from "@/components/Icon.astro";
+import { getLocaleFromPath, type Locale } from "@/i18n/locales";
+import { getUI } from "@/i18n/ui";
+import { withAssetVersion } from "@/lib/utils/imageUrl";
+
+export interface Props {
+  locale?: Locale;
+}
+
+const { locale: explicitLocale } = Astro.props;
+const locale = explicitLocale ?? getLocaleFromPath(Astro.url.pathname);
+const ui = getUI(locale);
 ---
-<dialog id="newsletter-modal" class="bg-white rounded-3xl p-0 backdrop:bg-dark/70 backdrop:backdrop-blur-sm shadow-2xl w-full max-w-md border-none m-auto overflow-visible">
-  <div class="p-8 relative">
-    <button id="close-modal" class="absolute top-4 right-4 w-8 h-8 flex items-center justify-center rounded-full bg-light text-text/60 hover:text-dark hover:bg-border transition-colors focus:outline-none focus:ring-2 focus:ring-primary cursor-pointer" aria-label="Close">
-      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
-    </button>
-    
-    <div class="text-center mb-8 mt-4 relative">
-      {/* Decorative icon blob */}
-      <div class="absolute -top-16 left-1/2 transform -translate-x-1/2 w-20 h-20 bg-white rounded-full flex items-center justify-center text-[#0D9488] border-4 border-[#E2E8F0] shadow-md">
-        <svg class="w-9 h-9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <polyline points="20 12 20 22 4 22 4 12" />
-          <rect x="2" y="7" width="20" height="5" />
-          <line x1="12" y1="22" x2="12" y2="7" />
-          <path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z" />
-          <path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z" />
-        </svg>
-      </div>
-      
-      <h3 class="font-display italic text-3xl font-bold text-primary mb-2 mt-4">Join The Free Club</h3>
-      <p class="text-text text-sm font-primary">Get free high-resolution coloring pages, scissor cutting sheets, and activities delivered weekly.</p>
-    </div>
-    
-    <form 
-      id="newsletter-form"
-      action="/api/subscribe/" 
-      class="flex flex-col gap-5" 
-      method="post" 
+
+<dialog
+  id="newsletter-modal"
+  data-submitting-label={ui.popup.submittingBtn}
+  class="bg-white rounded-[28px] p-0 backdrop:bg-[#0F172A]/65 backdrop:backdrop-blur-xs shadow-2xl w-[94vw] max-w-2xl border border-[#E2E8F0] m-auto overflow-hidden"
+  aria-modal="true"
+  aria-labelledby="newsletter-modal-title"
+>
+  <div class="relative grid grid-cols-1 md:grid-cols-12">
+    <button
+      id="close-modal"
+      type="button"
+      class="absolute top-3.5 right-3.5 z-30 w-9 h-9 flex items-center justify-center rounded-full bg-white/95 border border-[#E2E8F0] text-[#1E293B] hover:bg-[#F1F5F9] transition-colors focus:outline-none focus:ring-2 focus:ring-[#0D9488] shadow-xs cursor-pointer"
+      aria-label={ui.article.modalClose}
     >
-      <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="sr-only">
-      <div>
-        <label for="username" class="block text-[11px] font-bold font-mono text-dark uppercase tracking-wider mb-2">First Name</label>
-        <input type="text" name="firstName" id="username" class="w-full bg-light border border-border/50 rounded-xl px-4 py-3.5 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all font-primary text-dark" placeholder="e.g. Sarah">
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12" />
+      </svg>
+    </button>
+
+    {/* Left / Top Visual Worksheet Stack (Matches Site Hero Pattern) */}
+    <div class="md:col-span-5 bg-gradient-to-br from-[#F0FDFA] via-[#FEF9C3]/70 to-[#EFF6FF] border-b md:border-b-0 md:border-r border-[#E2E8F0] p-5 sm:p-6 flex flex-col items-center justify-center relative overflow-hidden">
+      <div class="mb-3 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FEF9C3] border border-[#FDE047] text-[#854D0E] text-[11px] font-mono font-bold uppercase tracking-wider shadow-2xs">
+        <Icon name="sparkle" class="w-3.5 h-3.5 text-[#D97706]" />
+        <span>{ui.popup.packLabel}</span>
       </div>
-      <div>
-        <label for="email" class="block text-[11px] font-bold font-mono text-dark uppercase tracking-wider mb-2">Email Address</label>
-        <input type="email" name="email" id="email" required class="w-full bg-light border border-border/50 rounded-xl px-4 py-3.5 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all font-primary text-dark" placeholder="hello@example.com">
+
+      {/* Fanned Real Worksheet Previews */}
+      <div class="relative flex items-center justify-center w-full max-w-[230px] sm:max-w-[250px] py-2">
+        <div class="w-[42%] -mr-6 -rotate-6 rounded-xl bg-white p-1.5 border border-[#E2E8F0] shadow-md">
+          <img
+            src={withAssetVersion("/images/content/farm-animal-matching-worksheets/previews/page-1.webp")}
+            alt="Farm animal matching worksheet preview"
+            class="w-full aspect-[8.5/11] object-contain rounded-lg bg-white"
+            width="240"
+            height="310"
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+        <div class="w-[50%] z-10 rounded-xl bg-white p-1.5 border-2 border-[#99F6E4] shadow-xl">
+          <img
+            src={withAssetVersion("/images/content/number-tracing-worksheets/previews/page-1.webp")}
+            alt="Number tracing 1 to 10 worksheet preview"
+            class="w-full aspect-[8.5/11] object-contain rounded-lg bg-white"
+            width="280"
+            height="362"
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+        <div class="w-[42%] -ml-6 rotate-6 rounded-xl bg-white p-1.5 border border-[#E2E8F0] shadow-md">
+          <img
+            src={withAssetVersion("/images/content/farm-animal-coloring-pages/previews/page-1.webp")}
+            alt="Farm animal coloring page preview"
+            class="w-full aspect-[8.5/11] object-contain rounded-lg bg-white"
+            width="240"
+            height="310"
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
       </div>
-      <p id="newsletter-modal-error" role="status" aria-live="polite" class="hidden text-xs font-semibold text-red-700 text-center"></p>
-      <button type="submit" class="w-full bg-primary hover:bg-primary-dark text-white font-bold py-4 rounded-xl mt-2 transition-colors flex items-center justify-center gap-2 font-display text-lg shadow-sm cursor-pointer disabled:opacity-60">
-        <span>Get Free Printables</span>
-      </button>
-      <p class="text-[10px] text-center text-text/50 font-mono mt-2">We respect your privacy. 100% free forever. Unsubscribe at any time.</p>
-    </form>
-    
-    {/* Success message hidden by default */}
-    <div id="newsletter-success" class="hidden flex-col items-center justify-center py-8 text-center">
-      <div class="w-16 h-16 bg-light text-primary rounded-full flex items-center justify-center mb-4">
-        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+
+      <div class="mt-3 flex flex-wrap items-center justify-center gap-1.5 text-[10px] font-mono font-bold text-[#1E293B]">
+        <span class="px-2.5 py-1 rounded-full bg-white/95 border border-[#E2E8F0] shadow-2xs">
+          {ui.common.usLetter}
+        </span>
+        <span class="px-2.5 py-1 rounded-full bg-white/95 border border-[#E2E8F0] text-[#0D9488] shadow-2xs">
+          {ui.common.inkFriendly}
+        </span>
       </div>
-      <h3 class="font-display text-2xl font-bold text-dark mb-2">You're on the list!</h3>
-      <p class="text-text text-sm">Welcome to our printable club. Check your inbox for your first free download.</p>
-      <button onclick="document.getElementById('newsletter-modal').close()" class="mt-8 border border-border text-dark px-6 py-2 rounded-full text-sm font-bold hover:bg-light transition-colors cursor-pointer">Close</button>
+    </div>
+
+    {/* Right Column: Free Offer + Form */}
+    <div class="md:col-span-7 p-6 sm:p-8 flex flex-col justify-center bg-white">
+      <div id="newsletter-modal-body">
+        <span class="inline-flex items-center gap-1.5 font-mono text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-[#F0FDFA] text-[#0D9488] border border-[#99F6E4] mb-3">
+          {ui.popup.badge}
+        </span>
+
+        <h3 id="newsletter-modal-title" class="font-display font-bold text-2xl sm:text-[26px] text-[#1E293B] leading-tight mb-2">
+          {ui.popup.title}
+        </h3>
+        <p class="text-sm text-[#475569] leading-relaxed mb-4">
+          {ui.popup.subtitle}
+        </p>
+
+        <ul class="space-y-1.5 mb-5 text-xs font-medium text-[#1E293B]">
+          {ui.popup.freeBullets.map((item) => (
+            <li class="flex items-center gap-2">
+              <svg class="w-4 h-4 text-[#0D9488] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
+              </svg>
+              <span>{item}</span>
+            </li>
+          ))}
+        </ul>
+
+        <form id="newsletter-form" action="/api/subscribe/" method="post" class="space-y-3">
+          <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="sr-only" />
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div>
+              <label for="popup-first-name" class="block text-[10px] font-bold font-mono text-[#1E293B]/75 uppercase tracking-wider mb-1">
+                {ui.popup.firstNameLabel}
+              </label>
+              <input
+                type="text"
+                name="firstName"
+                id="popup-first-name"
+                autocomplete="given-name"
+                class="w-full bg-[#FAFBFD] border border-[#E2E8F0] rounded-xl px-3.5 py-2.5 text-sm text-[#1E293B] placeholder-[#64748B] focus:outline-none focus:ring-2 focus:ring-[#0D9488] focus:border-transparent"
+                placeholder={ui.popup.firstNamePlaceholder}
+              />
+            </div>
+            <div>
+              <label for="popup-email" class="block text-[10px] font-bold font-mono text-[#1E293B]/75 uppercase tracking-wider mb-1">
+                {ui.popup.emailLabel}
+              </label>
+              <input
+                type="email"
+                name="email"
+                id="popup-email"
+                required
+                autocomplete="email"
+                class="w-full bg-[#FAFBFD] border border-[#E2E8F0] rounded-xl px-3.5 py-2.5 text-sm text-[#1E293B] placeholder-[#64748B] focus:outline-none focus:ring-2 focus:ring-[#0D9488] focus:border-transparent"
+                placeholder={ui.popup.emailPlaceholder}
+              />
+            </div>
+          </div>
+
+          <p id="newsletter-modal-error" role="status" aria-live="polite" class="hidden text-xs font-semibold text-red-700 bg-red-50 border border-red-200 rounded-xl px-3 py-2 m-0"></p>
+
+          <button
+            type="submit"
+            class="w-full bg-[#0D9488] hover:bg-[#0F766E] text-white font-display font-bold text-base py-3.5 px-6 rounded-full shadow-md hover:shadow-lg transition-all cursor-pointer disabled:opacity-60"
+          >
+            {ui.popup.submitBtn} &rarr;
+          </button>
+
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-1 text-[11px] text-[#64748B]">
+            <span>{ui.popup.privacyNote} <a href="/privacy-policy/" class="underline hover:text-[#1E293B]">{ui.footer.privacyShort}</a></span>
+            <button
+              type="button"
+              id="newsletter-dismiss-btn"
+              class="font-semibold text-[#475569] hover:text-[#1E293B] underline underline-offset-2 cursor-pointer"
+            >
+              {ui.popup.dismissBtn}
+            </button>
+          </div>
+        </form>
+      </div>
+
+      {/* Success View */}
+      <div id="newsletter-success" class="hidden flex-col items-center justify-center py-6 text-center space-y-3">
+        <div class="w-14 h-14 bg-[#F0FDFA] text-[#0D9488] border border-[#99F6E4] rounded-full flex items-center justify-center">
+          <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
+          </svg>
+        </div>
+        <h3 class="font-display text-2xl font-bold text-[#1E293B] m-0">{ui.popup.successTitle}</h3>
+        <p class="text-sm text-[#475569] max-w-sm m-0">{ui.popup.successBody}</p>
+        <button
+          type="button"
+          id="newsletter-success-close"
+          class="mt-2 btn btn-primary text-sm px-6 py-2.5 cursor-pointer"
+        >
+          {ui.popup.closeBtn}
+        </button>
+      </div>
     </div>
   </div>
 </dialog>
 
 <script>
-  import { submitNewsletterForm } from "@/lib/newsletter";
+  import {
+    isUserSubscribed,
+    POPUP_SEEN_STORAGE_KEY,
+    SUBSCRIBED_EVENT,
+    submitNewsletterForm,
+  } from "@/lib/newsletter";
 
-  function initNewsletterModal() {
-    const modal = document.getElementById("newsletter-modal") as HTMLDialogElement | null;
-    const closeBtn = document.getElementById("close-modal");
-    const form = document.getElementById("newsletter-form") as HTMLFormElement | null;
-    const success = document.getElementById("newsletter-success");
-    const errorEl = document.getElementById("newsletter-modal-error");
+  let popupTimer: number | null = null;
 
-    (window as any).openNewsletterModal = () => {
-      if (modal) modal.showModal();
-    };
-
-    if (!modal || modal.dataset.modalBound === "true") return;
-    modal.dataset.modalBound = "true";
-
-    closeBtn?.addEventListener("click", () => modal.close());
-
-    modal.addEventListener("click", (e) => {
-      const rect = modal.getBoundingClientRect();
-      if (
-        e.clientX < rect.left ||
-        e.clientX > rect.right ||
-        e.clientY < rect.top ||
-        e.clientY > rect.bottom
-      ) {
-        modal.close();
-      }
-    });
-
-    form?.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const submitBtn = form.querySelector<HTMLButtonElement>('button[type="submit"]');
-      const originalHtml = submitBtn?.innerHTML || "<span>Get Free Printables</span>";
-
-      if (submitBtn) {
-        submitBtn.disabled = true;
-        submitBtn.textContent = "Subscribing...";
-      }
-      if (errorEl) {
-        errorEl.textContent = "";
-        errorEl.classList.add("hidden");
-      }
-
-      try {
-        const result = await submitNewsletterForm(form);
-        if (result.ok) {
-          form.classList.add("hidden");
-          success?.classList.remove("hidden");
-          success?.classList.add("flex");
-        } else if (errorEl) {
-          errorEl.textContent = result.message;
-          errorEl.classList.remove("hidden");
-        }
-      } catch {
-        if (errorEl) {
-          errorEl.textContent = "Connection error. Please try again in a moment.";
-          errorEl.classList.remove("hidden");
-        }
-      } finally {
-        if (submitBtn) {
-          submitBtn.disabled = false;
-          submitBtn.innerHTML = originalHtml;
-        }
-      }
-    });
+  function markPopupSeen(reason: string): void {
+    try {
+      window.localStorage.setItem(POPUP_SEEN_STORAGE_KEY, reason);
+    } catch {
+      // Ignore storage access failures
+    }
   }
 
+  function hasSeenPopup(): boolean {
+    if (isUserSubscribed()) return true;
+    try {
+      return Boolean(window.localStorage.getItem(POPUP_SEEN_STORAGE_KEY));
+    } catch {
+      return false;
+    }
+  }
+
+  function clearPopupTimer(): void {
+    if (popupTimer !== null) {
+      window.clearTimeout(popupTimer);
+      popupTimer = null;
+    }
+  }
+
+  function initNewsletterModal(): void {
+    const modal = document.getElementById("newsletter-modal") as HTMLDialogElement | null;
+    const closeBtn = document.getElementById("close-modal");
+    const dismissBtn = document.getElementById("newsletter-dismiss-btn");
+    const successCloseBtn = document.getElementById("newsletter-success-close");
+    const form = document.getElementById("newsletter-form") as HTMLFormElement | null;
+    const bodyWrap = document.getElementById("newsletter-modal-body");
+    const successEl = document.getElementById("newsletter-success");
+    const errorEl = document.getElementById("newsletter-modal-error");
+
+    const openDialog = () => {
+      if (!modal || modal.open) return;
+      if (document.querySelector("dialog[open]")) return;
+      if (typeof modal.showModal === "function") {
+        modal.showModal();
+      } else {
+        modal.setAttribute("open", "");
+      }
+    };
+
+    const dismissDialog = (reason = "dismissed") => {
+      markPopupSeen(reason);
+      if (modal?.open) {
+        modal.close();
+      }
+    };
+
+    (window as any).openNewsletterModal = openDialog;
+
+    if (!modal) return;
+
+    if (modal.dataset.modalBound !== "true") {
+      modal.dataset.modalBound = "true";
+
+      closeBtn?.addEventListener("click", () => dismissDialog("closed"));
+      dismissBtn?.addEventListener("click", () => dismissDialog("dismissed"));
+      successCloseBtn?.addEventListener("click", () => dismissDialog("subscribed"));
+      modal.addEventListener("cancel", () => markPopupSeen("dismissed"));
+
+      modal.addEventListener("click", (e) => {
+        const rect = modal.getBoundingClientRect();
+        if (
+          e.clientX < rect.left ||
+          e.clientX > rect.right ||
+          e.clientY < rect.top ||
+          e.clientY > rect.bottom
+        ) {
+          dismissDialog("backdrop");
+        }
+      });
+
+      form?.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const submitBtn = form.querySelector<HTMLButtonElement>('button[type="submit"]');
+        const originalText = submitBtn?.textContent || "";
+        const submittingLabel = modal.dataset.submittingLabel || "Sending...";
+
+        if (submitBtn) {
+          submitBtn.disabled = true;
+          submitBtn.textContent = submittingLabel;
+        }
+        if (errorEl) {
+          errorEl.textContent = "";
+          errorEl.classList.add("hidden");
+        }
+
+        try {
+          const result = await submitNewsletterForm(form);
+          if (result.ok) {
+            markPopupSeen("subscribed");
+            bodyWrap?.classList.add("hidden");
+            successEl?.classList.remove("hidden");
+            successEl?.classList.add("flex");
+          } else if (errorEl) {
+            errorEl.textContent = result.message;
+            errorEl.classList.remove("hidden");
+          }
+        } catch {
+          if (errorEl) {
+            errorEl.textContent = "Connection error. Please try again in a moment.";
+            errorEl.classList.remove("hidden");
+          }
+        } finally {
+          if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.textContent = originalText;
+          }
+        }
+      });
+    }
+
+    clearPopupTimer();
+
+    if (!hasSeenPopup()) {
+      popupTimer = window.setTimeout(() => {
+        openDialog();
+      }, 1500);
+    }
+  }
+
+  document.addEventListener(SUBSCRIBED_EVENT, clearPopupTimer);
   document.addEventListener("astro:page-load", initNewsletterModal);
   if (document.readyState !== "loading") {
     initNewsletterModal();

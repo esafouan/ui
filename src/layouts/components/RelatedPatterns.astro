@@ -1,19 +1,25 @@
 ---
 import { getCollection } from 'astro:content';
 import type { CollectionEntry } from 'astro:content';
-import { getCategoryUrl, getCategoryName } from "@/lib/utils/categoryMap";
+import { getCategoryUrl } from "@/lib/utils/categoryMap";
 import { getPrintablePageCount } from "@/lib/utils/printableMeta";
 import { withAssetVersion } from "@/lib/utils/imageUrl";
-import { isPrintablePublished } from "@/lib/utils/contentFilters";
+import { isPrintableForLocale } from "@/lib/utils/contentFilters";
+import { getLocalizedCategoryName } from "@/i18n/categories";
+import { getLocaleFromPath, localizePath, type Locale } from "@/i18n/locales";
+import { getUI } from "@/i18n/ui";
 
 interface Props {
   patternIds?: string[];
   category?: string;
   currentPatternId?: string;
+  locale?: Locale;
 }
-const { category, currentPatternId } = Astro.props;
+const { category, currentPatternId, locale: explicitLocale } = Astro.props;
+const locale = explicitLocale ?? getLocaleFromPath(Astro.url.pathname);
+const ui = getUI(locale);
 
-const allPrintables = await getCollection('printables', ({ data }) => isPrintablePublished(data));
+const allPrintables = await getCollection('printables', ({ data }) => isPrintableForLocale(data, locale));
 let relatedItems: CollectionEntry<'printables'>[] = [];
 
 if (category) {
@@ -34,12 +40,12 @@ if (relatedItems.length === 0) return null;
 ---
 <section class="related-printables my-14" aria-labelledby="related-printables-heading">
   <h2 id="related-printables-heading" class="font-display text-2xl font-bold text-[#1E293B] mb-6">
-    More Free Preschool Printables
+    {ui.article.relatedTitle}
   </h2>
   <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
     {relatedItems.map(item => (
       <a
-        href={`${getCategoryUrl(item.data.category)}${item.data.slug}/`}
+        href={localizePath(`${getCategoryUrl(item.data.category)}${item.data.slug}/`, locale)}
         class="block group relative overflow-hidden rounded-[20px] border border-[#E2E8F0] focus:ring-2 focus:ring-[#0D9488] outline-none h-full bg-white shadow-xs hover:shadow-md transition"
       >
         <div class="aspect-[4/5] bg-[#FFFFFF] p-2.5 relative border-b border-[#E2E8F0] overflow-hidden">
@@ -53,12 +59,12 @@ if (relatedItems.length === 0) return null;
             decoding="async"
           />
           <span class="absolute top-3 right-3 bg-white/95 text-[#1E293B] font-mono text-[11px] font-bold px-2.5 py-1 rounded-full shadow-xs border border-[#E2E8F0]">
-            {getPrintablePageCount(item.data)} Pages
+            {getPrintablePageCount(item.data)} {ui.common.pages}
           </span>
         </div>
         <div class="p-5">
           <span class="inline-block bg-[#F1F5F9] text-[#0D9488] px-2.5 py-1 rounded-full text-[11px] font-bold font-mono mb-2">
-            {getCategoryName(item.data.category)}
+            {getLocalizedCategoryName(item.data.category, locale)}
           </span>
           <h3 class="font-display text-base font-bold text-[#1E293B] group-hover:text-[#0D9488] transition line-clamp-2 leading-snug m-0">
             {item.data.title}

@@ -1,5 +1,6 @@
 ---
 import config from "@/config/config.json";
+import { getLocaleFromPath, LOCALE_META, type Locale } from "@/i18n/locales";
 
 export interface PrintSheet {
   src: string;
@@ -10,13 +11,16 @@ export interface Props {
   title: string;
   canonicalUrl: string;
   sheets: PrintSheet[];
+  locale?: Locale;
 }
 
-const { title, canonicalUrl, sheets } = Astro.props;
+const { title, canonicalUrl, sheets, locale: explicitLocale } = Astro.props;
+const locale = explicitLocale ?? getLocaleFromPath(Astro.url.pathname);
+const htmlLang = LOCALE_META[locale].htmlLang;
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={htmlLang}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />

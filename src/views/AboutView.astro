@@ -1,0 +1,145 @@
+---
+import Base from "@/layouts/Base.astro";
+import Breadcrumbs from "@/components/Breadcrumbs.astro";
+import Icon from "@/components/Icon.astro";
+import { withAssetVersion } from "@/lib/utils/imageUrl";
+import { localizePath, type Locale } from "@/i18n/locales";
+import { getUI } from "@/i18n/ui";
+import config from "@/config/config.json";
+
+export interface Props {
+  locale?: Locale;
+}
+
+const { locale = "en" } = Astro.props;
+const ui = getUI(locale);
+
+const breadcrumbs = [
+  { name: ui.common.home, url: localizePath("/", locale) },
+  { name: ui.about.breadcrumb, url: localizePath("/about/", locale) },
+];
+
+const canonicalUrl = `${config.site.base_url.replace(/\/$/, "")}${localizePath("/about/", locale)}`;
+
+const aboutSchema = {
+  "@context": "https://schema.org",
+  "@type": "AboutPage",
+  "name": ui.about.heading,
+  "description": ui.meta.aboutDescription,
+  "url": canonicalUrl,
+  "publisher": {
+    "@type": "Organization",
+    "name": "Wondoodle",
+    "url": config.site.base_url,
+  },
+};
+---
+
+<Base
+  title={ui.meta.aboutTitle}
+  description={ui.meta.aboutDescription}
+  canonical={canonicalUrl}
+  locale={locale}
+>
+  <Fragment slot="head">
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(aboutSchema)} />
+  </Fragment>
+
+  <div class="w-full bg-[#FAFBFD] pb-24">
+    <section class="bg-[#F1F5F9] border-b border-[#E2E8F0] pt-8 pb-14 md:py-16">
+      <div class="container mx-auto px-4 md:px-8 max-w-5xl">
+        <Breadcrumbs items={breadcrumbs} />
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center mt-4">
+          <div class="md:col-span-7 text-center md:text-left">
+            <span class="inline-block bg-white text-[#0D9488] font-mono text-xs font-bold uppercase tracking-wider px-3.5 py-1.5 rounded-full mb-3 shadow-xs">
+              {ui.about.badge}
+            </span>
+            <h1 class="font-display font-bold text-3xl sm:text-4xl lg:text-5xl text-[#1E293B] mb-4">
+              {ui.about.heading}
+            </h1>
+            <p class="text-base sm:text-lg text-[#1E293B]/80 leading-relaxed">
+              {ui.about.intro}
+            </p>
+          </div>
+          <div class="md:col-span-5 flex justify-center">
+            <div class="grid grid-cols-2 gap-3 p-3.5 rounded-[26px] bg-white border border-[#E2E8F0] shadow-md max-w-[320px] w-full">
+              <div class="rounded-xl overflow-hidden bg-[#EFF6FF] p-1.5 border border-[#BFDBFE]">
+                <img src={withAssetVersion("/images/content/number-tracing-worksheets/previews/page-1.webp")} alt="Number tracing worksheet" class="w-full aspect-[8.5/11] object-contain bg-white rounded-lg" loading="eager" decoding="async" width="720" height="960" />
+              </div>
+              <div class="rounded-xl overflow-hidden bg-[#ECFDF5] p-1.5 border border-[#A7F3D0]">
+                <img src={withAssetVersion("/images/content/farm-animal-matching-worksheets/previews/page-1.webp")} alt="Farm animal matching sheet" class="w-full aspect-[8.5/11] object-contain bg-white rounded-lg" loading="eager" decoding="async" width="720" height="960" />
+              </div>
+              <div class="rounded-xl overflow-hidden bg-[#F5F3FF] p-1.5 border border-[#DDD6FE]">
+                <img src={withAssetVersion("/images/content/farm-animal-coloring-pages/previews/page-1.webp")} alt="Cow coloring page" class="w-full aspect-[8.5/11] object-contain bg-white rounded-lg" loading="eager" decoding="async" width="720" height="960" />
+              </div>
+              <div class="rounded-xl overflow-hidden bg-[#FEFCE8] p-1.5 border border-[#FDE68A]">
+                <img src={withAssetVersion("/images/content/shape-recognition-preschool/previews/page-1.webp")} alt="Shape recognition sheet" class="w-full aspect-[8.5/11] object-contain bg-white rounded-lg" loading="eager" decoding="async" width="720" height="960" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="container mx-auto px-4 md:px-8 max-w-3xl pt-14 space-y-12">
+      <section class="space-y-4">
+        <h2 class="font-display font-bold text-2xl sm:text-3xl text-[#1E293B]">
+          {ui.about.s1Title}
+        </h2>
+        <p class="text-base text-[#1E293B]/85 leading-relaxed">
+          {ui.about.s1Body1}
+        </p>
+        <p class="text-base text-[#1E293B]/85 leading-relaxed">
+          {ui.about.s1Body2}
+        </p>
+      </section>
+
+      <section class="p-8 rounded-[20px] bg-[#F1F5F9] border border-[#E2E8F0] space-y-5">
+        <h2 class="font-display font-bold text-2xl text-[#1E293B]">
+          {ui.about.s2Title}
+        </h2>
+        <p class="text-sm sm:text-base text-[#1E293B]/80 leading-relaxed">
+          {ui.about.s2Body}
+        </p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          {ui.about.s2Cards.map((c) => (
+            <div class="bg-white p-5 rounded-xl border border-[#E2E8F0] shadow-xs">
+              <strong class="font-display font-bold text-base text-[#1E293B] block mb-1">{c.title}</strong>
+              <p class="text-xs sm:text-sm text-[#1E293B]/75 m-0">{c.desc}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section class="space-y-4">
+        <h2 class="font-display font-bold text-2xl sm:text-3xl text-[#1E293B]">
+          {ui.about.s3Title}
+        </h2>
+        <p class="text-base text-[#1E293B]/85 leading-relaxed">
+          {ui.about.s3Body}
+        </p>
+        <ul class="space-y-3 text-sm sm:text-base text-[#1E293B]/85">
+          {ui.about.s3Bullets.map((b) => (
+            <li class="flex items-start gap-2.5 bg-white p-4 rounded-xl border border-[#E2E8F0]">
+              <span class="w-2 h-2 rounded-full bg-[#0D9488] mt-2 shrink-0"></span>
+              <span><strong>{b.lead}</strong> {b.text}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section class="p-8 rounded-[20px] bg-white border border-[#E2E8F0] shadow-xs text-center space-y-4">
+        <h3 class="font-display font-bold text-2xl text-[#1E293B] m-0">{ui.about.ctaTitle}</h3>
+        <p class="text-sm text-[#1E293B]/75 m-0">{ui.about.ctaSub}</p>
+        <div class="flex flex-wrap justify-center gap-3 pt-2">
+          <a href={localizePath("/#categories", locale)} class="btn btn-primary text-sm py-2.5 px-6">
+            {ui.about.ctaBrowse}
+          </a>
+          <a href={localizePath("/search/", locale)} class="btn btn-outline text-sm py-2.5 px-6">
+            {ui.about.ctaSearch}
+          </a>
+        </div>
+      </section>
+    </div>
+  </div>
+</Base>

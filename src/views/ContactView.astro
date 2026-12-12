@@ -1,0 +1,111 @@
+---
+import Base from "@/layouts/Base.astro";
+import Breadcrumbs from "@/components/Breadcrumbs.astro";
+import Icon from "@/components/Icon.astro";
+import { localizePath, type Locale } from "@/i18n/locales";
+import { getUI } from "@/i18n/ui";
+import config from "@/config/config.json";
+
+export interface Props {
+  locale?: Locale;
+}
+
+const { locale = "en" } = Astro.props;
+const ui = getUI(locale);
+
+const breadcrumbs = [
+  { name: ui.common.home, url: localizePath("/", locale) },
+  { name: ui.contact.breadcrumb, url: localizePath("/contact/", locale) },
+];
+
+const canonicalUrl = `${config.site.base_url.replace(/\/$/, "")}${localizePath("/contact/", locale)}`;
+const contactEmail = config.contactinfo.email || "hello@yarnideas.com";
+
+const contactSchema = {
+  "@context": "https://schema.org",
+  "@type": "ContactPage",
+  "name": ui.contact.heading,
+  "description": ui.meta.contactDescription,
+  "url": canonicalUrl,
+  "publisher": {
+    "@type": "Organization",
+    "name": "Wondoodle",
+    "url": config.site.base_url,
+  },
+};
+---
+
+<Base
+  title={ui.meta.contactTitle}
+  description={ui.meta.contactDescription}
+  canonical={canonicalUrl}
+  locale={locale}
+>
+  <Fragment slot="head">
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(contactSchema)} />
+  </Fragment>
+
+  <div class="w-full bg-[#FAFBFD] pb-24">
+    <section class="bg-[#F1F5F9] border-b border-[#E2E8F0] pt-8 pb-14 md:py-16 text-center">
+      <div class="container mx-auto px-4 md:px-8 max-w-4xl">
+        <div class="flex justify-center mb-2">
+          <Breadcrumbs items={breadcrumbs} />
+        </div>
+        <span class="inline-block bg-white text-[#0D9488] font-mono text-xs font-bold uppercase tracking-wider px-3.5 py-1.5 rounded-full mb-3 shadow-xs">
+          {ui.contact.badge}
+        </span>
+        <h1 class="font-display font-bold text-3xl sm:text-4xl lg:text-5xl text-[#1E293B] mb-4">
+          {ui.contact.heading}
+        </h1>
+        <p class="text-base sm:text-lg text-[#1E293B]/80 max-w-xl mx-auto leading-relaxed">
+          {ui.contact.intro}
+        </p>
+      </div>
+    </section>
+
+    <div class="container mx-auto px-4 md:px-8 max-w-3xl pt-14">
+      <div class="bg-white rounded-[20px] p-8 md:p-12 border border-[#E2E8F0] shadow-xs space-y-8">
+        <div>
+          <h2 class="font-display font-bold text-2xl text-[#1E293B] mb-2">
+            {ui.contact.directEmailTitle}
+          </h2>
+          <p class="text-sm text-[#1E293B]/80 leading-relaxed">
+            {ui.contact.directEmailDesc}
+          </p>
+
+          <div class="mt-6 p-6 rounded-2xl bg-[#F1F5F9] border border-[#5EEAD4]/50 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-4">
+              <div class="w-12 h-12 rounded-xl bg-white flex items-center justify-center text-[#0D9488] shadow-xs shrink-0">
+                <Icon name="mail" class="w-6 h-6 text-[#0D9488]" />
+              </div>
+              <div>
+                <span class="text-xs font-mono font-bold uppercase text-[#1E293B]/70 block">{ui.contact.directEmailTitle}</span>
+                <span class="font-display font-bold text-xl text-[#1E293B]">{contactEmail}</span>
+              </div>
+            </div>
+            <a
+              href={`mailto:${contactEmail}?subject=Wondoodle%20Inquiry`}
+              class="btn btn-primary text-sm py-2.5 px-6 shrink-0"
+            >
+              {ui.contact.submitBtn}
+            </a>
+          </div>
+        </div>
+
+        <div class="pt-6 border-t border-[#E2E8F0]">
+          <h3 class="font-display font-bold text-lg text-[#1E293B] mb-4">
+            {ui.contact.topicsTitle}
+          </h3>
+          <ul class="space-y-2.5 text-sm text-[#1E293B]/80">
+            {ui.contact.topics.map((topic) => (
+              <li class="flex items-center gap-2.5 p-3.5 rounded-xl bg-[#FAFBFD] border border-[#E2E8F0]">
+                <span class="w-2 h-2 rounded-full bg-[#0D9488] shrink-0"></span>
+                <span>{topic}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</Base>

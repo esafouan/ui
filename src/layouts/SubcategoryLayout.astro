@@ -6,6 +6,8 @@ import Icon from "@/components/Icon.astro";
 import DecorativeShape from "@/components/DecorativeShape.astro";
 import type { CategoryConfig, Subcategory } from "@/config/categories";
 import { formatWorksheetsHeading } from "@/lib/utils/printableMeta";
+import { getLocaleFromPath, localizePath, type Locale } from "@/i18n/locales";
+import { getUI } from "@/i18n/ui";
 import config from "@/config/config.json";
 
 export interface Props {
@@ -14,6 +16,7 @@ export interface Props {
   articles: any[];
   allPrintables: any[];
   otherSubcategories: Subcategory[];
+  locale?: Locale;
 }
 
 const {
@@ -22,15 +25,19 @@ const {
   articles = [],
   allPrintables = [],
   otherSubcategories = [],
+  locale: explicitLocale,
 } = Astro.props;
 
-const subcategoryUrl = `${category.url}${subcategory.slug}/`;
+const locale = explicitLocale ?? getLocaleFromPath(Astro.url.pathname);
+const ui = getUI(locale);
+const subcategoryUrl = localizePath(`${category.url}${subcategory.slug}/`, locale);
+const localizedCategoryUrl = localizePath(category.url, locale);
 const canonicalUrl = `${config.site.base_url}${subcategoryUrl}`;
 
 // Breadcrumbs
 const breadcrumbs = [
-  { name: "Home", url: "/" },
-  { name: category.name, url: category.url },
+  { name: ui.common.home, url: localizePath("/", locale) },
+  { name: category.name, url: localizedCategoryUrl },
   { name: subcategory.name, url: subcategoryUrl },
 ];
 
@@ -77,7 +84,7 @@ const collectionSchema = {
     "itemListElement": articles.map((article, index) => ({
       "@type": "ListItem",
       "position": index + 1,
-      "url": `${config.site.base_url}${category.url}${article.data.slug}/`,
+      "url": `${config.site.base_url}${localizePath(`${category.url}${article.data.slug}/`, locale)}`,
       "name": article.data.title,
     })),
   },
@@ -89,6 +96,7 @@ const collectionSchema = {
   description={metaDescription}
   canonical={canonicalUrl}
   noindex={articles.length === 0}
+  locale={locale}
 >
   <Fragment slot="head">
     <script is:inline type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
@@ -113,7 +121,7 @@ const collectionSchema = {
         <div class="mt-4 max-w-3xl">
           <div class="flex flex-wrap items-center gap-2 mb-3">
             <a
-              href={category.url}
+              href={localizedCategoryUrl}
               class="inline-flex items-center gap-1.5 bg-white text-[#0D9488] font-mono text-xs font-bold uppercase tracking-wider px-3.5 py-1.5 rounded-full shadow-2xs hover:bg-[#FAFBFD] transition-colors"
             >
               <Icon name={category.icon} class="w-3.5 h-3.5 text-[#0D9488]" />
@@ -173,14 +181,14 @@ const collectionSchema = {
           <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 mb-8 pb-3 border-b border-[#E2E8F0]">
             <div>
               <span class="text-xs font-bold font-mono uppercase tracking-widest text-[#0D9488]">
-                Free Learning Packs
+                {ui.article.freePrintablePack}
               </span>
               <h2 class="font-display font-bold text-2xl sm:text-3xl text-[#1E293B] mt-0.5">
-                {formatWorksheetsHeading(subcategory.name)}
+                {locale === "en" ? formatWorksheetsHeading(subcategory.name) : subcategory.name}
               </h2>
             </div>
             <span class="text-xs font-mono font-bold text-white bg-[#0D9488] px-3.5 py-1.5 rounded-full shadow-xs">
-              {articles.length} {articles.length === 1 ? 'Pack Available' : 'Packs Available'}
+              {articles.length} {articles.length === 1 ? ui.common.pack : ui.common.packs}
             </span>
           </div>
 
@@ -192,24 +200,24 @@ const collectionSchema = {
             <Icon name={subcategory.icon || category.icon} class="w-8 h-8 text-[#0D9488]" />
           </div>
           <h2 class="font-display font-bold text-2xl md:text-3xl text-[#1E293B] mb-2">
-            New {subcategory.name} Packs In Development
+            {subcategory.name}
           </h2>
           <p class="text-sm md:text-base text-[#1E293B]/80 max-w-lg mx-auto leading-relaxed mb-6">
-            Our educational designers are actively illustrating and test-printing fresh worksheet packs for this theme. Explore active {category.name} printables below or search our complete library.
+            {ui.category.noSubcategoryPacks}
           </p>
           <div class="flex flex-wrap items-center justify-center gap-3">
-            <a href={category.url} class="btn btn-primary text-xs py-2.5 px-6">
-              Browse All {category.name} &rarr;
+            <a href={localizedCategoryUrl} class="btn btn-primary text-xs py-2.5 px-6">
+              {ui.header.browseAllPrefix} {category.name} &rarr;
             </a>
-            <a href="/search/" class="btn btn-outline text-xs py-2.5 px-6">
-              Search Printable Library
+            <a href={localizePath("/search/", locale)} class="btn btn-outline text-xs py-2.5 px-6">
+              {ui.header.search}
             </a>
           </div>
 
           {fallbackPrintables.length > 0 && (
             <div class="mt-12 pt-8 border-t border-[#E2E8F0] text-left">
               <h3 class="font-display font-bold text-xl text-[#1E293B] mb-6 text-center">
-                Popular Printables in {category.name}
+                {ui.category.popularAcrossSite}
               </h3>
               <ArticleGrid articles={fallbackPrintables} columns={3} />
             </div>
@@ -222,20 +230,17 @@ const collectionSchema = {
         <section id="other-themes">
           <div class="mb-6">
             <span class="text-xs font-bold font-mono uppercase tracking-widest text-[#0D9488]">
-              Discover More
+              {ui.category.popularInCategory}
             </span>
             <h2 class="font-display font-bold text-2xl sm:text-3xl text-[#1E293B] mt-1">
-              Explore More {category.name} Themes
+              {ui.category.exploreSubcategories}
             </h2>
-            <p class="text-sm text-[#1E293B]/75 mt-1">
-              Complement your preschool curriculum with these related activity themes:
-            </p>
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
             {otherSubcategories.map((sub) => (
               <a
-                href={`${category.url}${sub.slug}/`}
+                href={localizePath(`${category.url}${sub.slug}/`, locale)}
                 class="group p-5 rounded-[18px] bg-white border border-[#E2E8F0] hover:border-[#0D9488] shadow-xs hover:shadow-md hover:-translate-y-1 transition-all flex flex-col justify-between"
               >
                 <div>
@@ -262,8 +267,8 @@ const collectionSchema = {
                 </div>
 
                 <div class="pt-4 mt-4 border-t border-[#E2E8F0]/60 flex items-center justify-between text-xs font-bold text-[#0D9488]">
-                  <span>Explore Worksheets &rarr;</span>
-                  <span class="text-[#1E293B]/50 font-normal font-mono">Print Ready</span>
+                  <span>{ui.common.viewAndPrint} &rarr;</span>
+                  <span class="text-[#1E293B]/50 font-normal font-mono">{ui.common.printReady}</span>
                 </div>
               </a>
             ))}
