@@ -179,6 +179,22 @@ const websiteSchema = {
     <!-- Global Structured Data -->
     <script is:inline type="application/ld+json" set:html={JSON.stringify(websiteSchema)} />
 
+    <!-- Google Tag Manager / Google Tag -->
+    {config.google_tag_manager?.enable && config.google_tag_manager?.gtm_id && (
+      <>
+        <script
+          is:inline
+          async
+          src={`https://www.googletagmanager.com/gtm.js?id=${config.google_tag_manager.gtm_id}`}
+        />
+        <script is:inline>
+          window.dataLayer = window.dataLayer || [];
+          function gtag(){dataLayer.push(arguments);}
+          gtag('js', new Date());
+        </script>
+      </>
+    )}
+
     <ClientRouter />
     <slot name="head" />
   </head>

@@ -21,8 +21,8 @@
     "meta_description": "Explore free printable preschool worksheets, early learning activities, tracing, and coloring pages designed for parents, teachers, and kids."
   },
   "google_tag_manager": {
-    "enable": false,
-    "gtm_id": ""
+    "enable": true,
+    "gtm_id": "GTM-T9X28D34"
   },
   "params": {
     "contact_form_action": "",
