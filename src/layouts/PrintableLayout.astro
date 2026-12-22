@@ -43,7 +43,8 @@ const category = data.category;
 const subcategory = data.subcategory || (data.subcategories && data.subcategories[0]) || "";
 const publishedAt = data.publishedAt || data.publicationDate || new Date("2026-11-20");
 const updatedAt = data.updatedAt || data.updatedDate;
-const author = data.author || "Wondoodle";
+const rawAuthor = data.author || "Wondoodle";
+const author = rawAuthor === "Wondoodle" ? "Claire Bennett" : rawAuthor;
 const ageRange = data.ageRange && data.ageRange.length > 0 ? data.ageRange : [];
 const duration = data.duration;
 
@@ -57,17 +58,24 @@ const PROFILE_THEMES = {
     cardBorder: "#D7E3DF",
   },
   "playful-farm": {
-    accent: "#0D9488",
+    accent: "#1D4ED8",
     soft: "#FFF6DC",
-    pillBg: "#FBECE8",
-    pillText: "#9E3B2C",
+    pillBg: "#FFF0EE",
+    pillText: "#FF5C4D",
     cardBorder: "#EAE0C6",
   },
+  "playful-holiday": {
+    accent: "#FF5C4D",
+    soft: "#FFF0EE",
+    pillBg: "#EFF4FF",
+    pillText: "#1D4ED8",
+    cardBorder: "#FFC2BC",
+  },
   default: {
-    accent: "#0D9488",
-    soft: "#F1F5F9",
-    pillBg: "#F1F5F9",
-    pillText: "#0D9488",
+    accent: "#1D4ED8",
+    soft: "#F2F6FF",
+    pillBg: "#FFF0EE",
+    pillText: "#FF5C4D",
     cardBorder: "#E2E8F0",
   },
 } as const;
@@ -195,10 +203,11 @@ const articleSchema = {
   image: schemaImage,
   isAccessibleForFree: true,
   author: {
-    "@type": "Organization",
-    "@id": `${config.site.base_url}/#organization`,
+    "@type": "Person",
     name: author,
-    url: `${config.site.base_url}/`,
+    url: `${config.site.base_url}/about/`,
+    image: `${config.site.base_url}/images/brand/claire-bennett-author.webp`,
+    jobTitle: "Early Childhood Educator & Founder",
   },
   publisher: {
     "@type": "Organization",
@@ -287,7 +296,7 @@ const howToSchema =
     )}
   </Fragment>
 
-  <article class="w-full bg-[#FAFBFD] pb-16 md:pb-20" style={themeVars}>
+  <article class="w-full bg-[#FFF9F2] pb-16 md:pb-20" style={themeVars}>
     <div class="container mx-auto px-4 md:px-8 max-w-5xl pt-5 md:pt-12">
       <!-- 1. Product Hero: Title, Short Intro, Featured Pinterest Image & Prominent CTA Card -->
       <header class="mb-6 md:mb-10">
@@ -329,8 +338,17 @@ const howToSchema =
           {introText}
         </p>
 
-        <div class="flex flex-wrap items-center gap-2.5 text-xs text-[#1E293B]/60">
-          <span class="font-semibold text-[#1E293B]">By {author}</span>
+        <div class="flex flex-wrap items-center gap-2.5 text-xs text-[#475569]">
+          <a href={localizePath("/about/", locale)} class="inline-flex items-center gap-2 font-semibold text-[#132247] hover:text-[#1D4ED8] transition-colors">
+            <img
+              src="/images/brand/claire-bennett-author.webp"
+              alt={author}
+              class="w-6 h-6 rounded-full object-cover border border-[#FFD166]"
+              width="24"
+              height="24"
+            />
+            <span>By {author}</span>
+          </a>
           <span>•</span>
           <time datetime={new Date(publishedAt).toISOString()}>{formattedDate}</time>
           {updatedAt && (
@@ -609,9 +627,11 @@ const howToSchema =
       )}
 
       {hasBody && (
-        <div class="prose prose-lg max-w-none my-10 prose-headings:font-display prose-headings:font-bold prose-headings:text-[#1E293B] prose-p:text-[#1E293B] prose-p:leading-relaxed prose-a:text-[#0D9488] hover:prose-a:underline">
-          <slot />
-        </div>
+        <section class="bg-white p-6 sm:p-10 rounded-[24px] border border-[#E2E8F0] shadow-xs my-10">
+          <div class="prose prose-base sm:prose-lg max-w-none prose-headings:font-display prose-headings:font-bold prose-headings:text-[#132247] prose-p:text-[#475569] prose-p:leading-relaxed prose-li:text-[#475569] prose-strong:text-[#132247] prose-a:text-[#1D4ED8] prose-a:font-semibold hover:prose-a:underline">
+            <slot />
+          </div>
+        </section>
       )}
 
       {skills.length > 0 && <LearningBenefits skills={skills} />}
@@ -628,6 +648,33 @@ const howToSchema =
 
       <!-- 5. Compact FAQ Section at Bottom -->
       {faqList.length > 0 && <FAQ faqs={faqList} />}
+
+      <!-- Author Bio Box (E-E-A-T) -->
+      <aside class="my-10 p-6 rounded-[22px] bg-white border-2 border-[#BFDBFE] shadow-xs flex flex-col sm:flex-row items-center sm:items-start gap-5">
+        <a href={localizePath("/about/", locale)} class="shrink-0">
+          <img
+            src="/images/brand/claire-bennett-author.webp"
+            alt={author}
+            class="w-20 h-20 rounded-full object-cover border-2 border-[#FFD166] shadow-xs"
+            width="80"
+            height="80"
+            loading="lazy"
+          />
+        </a>
+        <div class="text-center sm:text-left space-y-1.5">
+          <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2">
+            <a href={localizePath("/about/", locale)} class="font-display font-bold text-lg text-[#132247] hover:text-[#1D4ED8]">
+              {author}
+            </a>
+            <span class="px-2.5 py-0.5 rounded-full bg-[#FFF0EE] text-[#FF5C4D] text-[11px] font-bold">
+              Pre-K Educator &amp; Mom of Two
+            </span>
+          </div>
+          <p class="text-xs sm:text-sm text-[#475569] leading-relaxed m-0">
+            Claire is the founder of Wondoodle at <strong>yarnideas.com</strong>. With 8 years of early childhood classroom experience, she creates free, ink-friendly printable worksheets and simple crafts for parents, teachers, and homeschoolers.
+          </p>
+        </div>
+      </aside>
 
       <!-- 6. Internal Cross-Links to Related Printables -->
       <RelatedPatterns category={category} currentPatternId={item.id} />

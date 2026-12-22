@@ -4,7 +4,6 @@ import react from "@astrojs/react";
 import cloudflare from "@astrojs/cloudflare";
 import sitemap from "@astrojs/sitemap";
 import tailwindcss from "@tailwindcss/vite";
-import AutoImport from "astro-auto-import";
 import gtm from "astro-gtm-lite";
 import { defineConfig, sharpImageService } from "astro/config";
 import fs from "node:fs";
@@ -57,6 +56,9 @@ const excludedExactPaths = new Set([
   "/copyright-and-dmca/",
 ]);
 const taxonomyCategories = new Set([
+  "toilet-roll-crafts",
+  "paper-crafts",
+  "coloring-pages",
   "animal-printables",
   "fine-motor-activities",
   "alphabet-and-numbers",
@@ -107,7 +109,7 @@ export default defineConfig({
         const segments = strippedPath.split("/").filter(Boolean);
         if (segments.length >= 1 && taxonomyCategories.has(segments[0])) {
           if (segments.length === 1) {
-            return populatedTaxonomyPaths.has(`/${segments[0]}/`);
+            return true;
           }
           if (segments.length === 2) {
             if (publishedArticlePaths.has(strippedPath)) return true;
@@ -118,17 +120,6 @@ export default defineConfig({
         }
         return true;
       },
-    }),
-    AutoImport({
-      imports: [
-        "@/shortcodes/Button",
-        "@/shortcodes/Accordion",
-        "@/shortcodes/Notice",
-        "@/shortcodes/Video",
-        "@/shortcodes/Youtube",
-        "@/shortcodes/Tabs",
-        "@/shortcodes/Tab",
-      ],
     }),
     mdx(),
     gtm({

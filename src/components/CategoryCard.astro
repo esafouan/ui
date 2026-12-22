@@ -6,25 +6,29 @@ import { getUI } from "@/i18n/ui";
 
 export interface Props {
   title: string;
-  description: string;
+  description?: string;
   url: string;
   icon?: string;
   illustration?: string;
   count?: number;
   bgColor?: string;
   borderColor?: string;
+  badgeColor?: string;
+  compact?: boolean;
   locale?: Locale;
 }
 
 const {
   title,
-  description,
+  description = "",
   url,
   icon,
   illustration,
   count,
-  bgColor = "#FAFBFD",
-  borderColor = "#E2E8F0",
+  bgColor = "#EFF4FF",
+  borderColor = "#BFDBFE",
+  badgeColor = "#1D4ED8",
+  compact = false,
   locale: explicitLocale,
 } = Astro.props;
 
@@ -33,67 +37,100 @@ const ui = getUI(locale);
 const localizedUrl = localizePath(url, locale);
 ---
 
-<a 
+<a
   href={localizedUrl}
-  class="group relative flex flex-col justify-between p-5 sm:p-6 rounded-[24px] border-2 bg-white transition-all duration-300 shadow-[0_6px_24px_rgba(15,23,42,0.04)] hover:shadow-[0_14px_34px_rgba(13,148,136,0.12)] hover:-translate-y-1.5 overflow-hidden"
-  style={{ borderColor }}
+  class={`group relative flex flex-col justify-between rounded-[22px] border-2 transition-all duration-200 shadow-xs hover:shadow-lg hover:-translate-y-1 overflow-hidden ${
+    compact ? "p-3.5 text-center items-center gap-2.5" : "p-5 bg-white"
+  }`}
+  style={`background-color: ${compact ? bgColor : "#FFFFFF"}; border-color: ${borderColor};`}
 >
-  <div class="relative z-10 flex flex-col flex-grow">
-    
-    {/* Category Illustration or Icon Box */}
-    {illustration ? (
-      <div
-        class="w-full h-44 sm:h-48 rounded-2xl overflow-hidden mb-5 border flex items-center justify-center group-hover:scale-[1.02] transition-transform duration-300 relative"
-        style={{ backgroundColor: bgColor, borderColor }}
-      >
-        <img 
-          src={withAssetVersion(illustration)} 
-          alt={`${title} educational printables`} 
-          class="w-full h-full object-contain p-1"
-          loading="lazy"
-          decoding="async"
-          width="400"
-          height="300"
-        />
-        {count !== undefined && count > 0 && (
-          <span class="absolute top-3 right-3 text-[11px] font-bold font-mono px-2.5 py-1 rounded-full bg-white/95 text-[#0F766E] border border-[#99F6E4] shadow-xs backdrop-blur-xs">
-            {count} {count === 1 ? ui.common.pack : ui.common.packs}
-          </span>
-        )}
-      </div>
-    ) : (
-      <div class="flex items-center justify-between mb-4">
-        {icon && (
-          <span class="p-3.5 rounded-xl inline-flex items-center justify-center text-[#1E293B]" style={{ backgroundColor: bgColor }}>
-            <Icon name={icon} class="w-8 h-8" />
-          </span>
-        )}
-        {count !== undefined && count > 0 ? (
-          <span class="text-xs font-bold font-mono px-3 py-1 rounded-full bg-[#F1F5F9] text-[#1E293B]">
-            {count} {count === 1 ? 'Pack' : 'Packs'}
-          </span>
+  {compact ? (
+    <>
+      <div class="w-full aspect-square rounded-2xl bg-white shadow-xs overflow-hidden flex items-center justify-center p-2">
+        {illustration ? (
+          <img
+            src={withAssetVersion(illustration)}
+            alt={`${title} printables`}
+            class="w-full h-full object-contain rounded-xl group-hover:scale-[1.04] transition-transform duration-300"
+            loading="lazy"
+            decoding="async"
+            width="280"
+            height="280"
+          />
         ) : (
-          <span class="text-xs font-semibold font-mono px-2.5 py-0.5 rounded-full bg-[#F1F5F9] text-[#475569]">
-            Curriculum Active
-          </span>
+          icon && <Icon name={icon} class="w-10 h-10 text-[#132247]" />
         )}
       </div>
-    )}
 
-    <h3 class="font-display font-bold text-xl sm:text-2xl text-[#1E293B] mb-2 group-hover:text-[#0D9488] transition-colors">
-      {title}
-    </h3>
-    <p class="text-sm text-[#475569] leading-relaxed mb-5 flex-grow">
-      {description}
-    </p>
-  </div>
+      <h3 class="font-display font-bold text-sm sm:text-[15px] text-[#132247] leading-tight">
+        {title}
+      </h3>
 
-  <div class="relative z-10 flex items-center justify-between font-bold text-sm text-[#0D9488] pt-3 border-t border-slate-100">
-    <span class="group-hover:translate-x-1 transition-transform inline-flex items-center">
-      <span>Explore Worksheets</span>
-      <svg class="w-4 h-4 ml-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3" />
-      </svg>
-    </span>
-  </div>
+      {count !== undefined && count > 0 && (
+        <span
+          class="px-2.5 py-0.5 rounded-full text-[11px] font-bold text-white shadow-2xs"
+          style={`background-color: ${badgeColor};`}
+        >
+          {count} {count === 1 ? ui.common.pack : ui.common.packs}
+        </span>
+      )}
+    </>
+  ) : (
+    <>
+      <div class="relative z-10 flex flex-col flex-grow">
+        {illustration ? (
+          <div
+            class="w-full h-44 sm:h-48 rounded-2xl overflow-hidden mb-5 border flex items-center justify-center group-hover:scale-[1.02] transition-transform duration-300 relative p-2"
+            style={{ backgroundColor: bgColor, borderColor }}
+          >
+            <div class="w-full h-full bg-white rounded-xl overflow-hidden flex items-center justify-center p-1.5">
+              <img
+                src={withAssetVersion(illustration)}
+                alt={`${title} educational printables`}
+                class="w-full h-full object-contain"
+                loading="lazy"
+                decoding="async"
+                width="400"
+                height="300"
+              />
+            </div>
+            {count !== undefined && count > 0 && (
+              <span
+                class="absolute top-3 right-3 text-[11px] font-bold px-2.5 py-1 rounded-full text-white shadow-xs"
+                style={`background-color: ${badgeColor};`}
+              >
+                {count} {count === 1 ? ui.common.pack : ui.common.packs}
+              </span>
+            )}
+          </div>
+        ) : (
+          <div class="flex items-center justify-between mb-4">
+            {icon && (
+              <span class="p-3.5 rounded-xl inline-flex items-center justify-center text-[#132247]" style={{ backgroundColor: bgColor }}>
+                <Icon name={icon} class="w-8 h-8" />
+              </span>
+            )}
+          </div>
+        )}
+
+        <h3 class="font-display font-bold text-xl text-[#132247] mb-2 transition-colors">
+          {title}
+        </h3>
+        {description && (
+          <p class="text-sm text-[#475569] leading-relaxed mb-5 flex-grow">
+            {description}
+          </p>
+        )}
+      </div>
+
+      <div class="relative z-10 flex items-center justify-between font-bold text-sm pt-3 border-t border-slate-100" style={`color: ${badgeColor};`}>
+        <span class="group-hover:translate-x-1 transition-transform inline-flex items-center gap-1.5">
+          <span>Explore Pack</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+          </svg>
+        </span>
+      </div>
+    </>
+  )}
 </a>

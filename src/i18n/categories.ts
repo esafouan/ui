@@ -1,4 +1,4 @@
-import { getAllCategories, getCategoryBySlug, type CategoryConfig } from "@/config/categories";
+import { getAllCategories, getPrimaryCategories, getCategoryBySlug, type CategoryConfig } from "@/config/categories";
 import { getCategorySlug } from "@/lib/utils/categoryMap";
 import type { Locale } from "./locales";
 
@@ -13,6 +13,43 @@ interface CategoryTranslation {
 
 const CATEGORY_TRANSLATIONS: Record<Exclude<Locale, "en">, Record<string, CategoryTranslation>> = {
   fr: {
+    "toilet-roll-crafts": {
+      name: "Bricolages Rouleau Papier",
+      seoTitle: "Bricolages Rouleau Papier Toilette Gratuits | Wondoodle",
+      shortDescription: "Animaux, dinosaures et personnages de Noël à assembler avec un rouleau en carton.",
+      metaDescription: "Téléchargez plus de 35 modèles gratuits de bricolages avec rouleaux de papier toilette pour enfants.",
+      heroIntro: "Transformez les rouleaux en carton en animaux de la ferme, dinosaures et personnages festifs prêts à découper et coller.",
+      subcategories: {
+        "animal-toilet-roll-crafts": { name: "Animaux en Rouleau", description: "Animaux de la ferme, forêt et savane à assembler." },
+        "dinosaur-toilet-roll-crafts": { name: "Dinosaures en Rouleau", description: "T-Rex, Tricératops, Stégosaure et Brontosaure." },
+        "christmas-winter-toilet-roll-crafts": { name: "Noël & Hiver en Rouleau", description: "Père Noël, lutin, renne, bonhomme de neige et pingouin." },
+        "valentine-toilet-roll-crafts": { name: "Saint-Valentin en Rouleau", description: "Cœurs et petits insectes amoureux pour la maternelle." },
+      },
+    },
+    "paper-crafts": {
+      name: "Bricolages Papier",
+      seoTitle: "Bricolages Assiette en Carton & Découper-Coller | Wondoodle",
+      shortDescription: "Assiettes en carton, bricolages découper-coller et activités papier faciles.",
+      metaDescription: "Modèles gratuits de bricolages en papier et assiettes en carton pour la maternelle.",
+      heroIntro: "Des bricolages simples réalisables avec du papier, une assiette en carton, des ciseaux et de la colle.",
+      subcategories: {
+        "paper-plate-crafts": { name: "Assiettes en Carton", description: "Chats, vaches, grenouilles et ours polaires en assiette." },
+        "cut-and-paste-crafts": { name: "Découper et Coller", description: "Pingouin, boule à neige, train de Noël et chaussette." },
+        "easy-paper-crafts": { name: "Bricolages Papier Faciles", description: "Spirales, cœurs mosaïque et squishies en papier." },
+      },
+    },
+    "coloring-pages": {
+      name: "Coloriages & Nombres",
+      seoTitle: "Coloriages & Coloriages Magiques Gratuits | Wondoodle",
+      shortDescription: "Coloriages aux contours épais, animaux et coloriages par numéros.",
+      metaDescription: "Téléchargez gratuitement des coloriages maternelle et coloriages magiques par numéros.",
+      heroIntro: "Des contours épais et coloriages codés par numéros parfaits pour les petites mains.",
+      subcategories: {
+        "color-by-number": { name: "Coloriages par Numéros", description: "Ornements, maisons en pain d'épices et moufles d'hiver." },
+        "animal-coloring-pages": { name: "Coloriages d'Animaux", description: "Animaux de la ferme aux traits épais." },
+        "holiday-coloring-pages": { name: "Coloriages de Fêtes", description: "Scènes festives de Noël et cheminées." },
+      },
+    },
     "animal-printables": {
       name: "Animaux à Imprimer",
       seoTitle: "Fiches et Coloriages Animaux Maternelle Gratuits | Wondoodle",
@@ -99,6 +136,43 @@ const CATEGORY_TRANSLATIONS: Record<Exclude<Locale, "en">, Record<string, Catego
   },
 
   de: {
+    "toilet-roll-crafts": {
+      name: "Klorollen-Basteln",
+      seoTitle: "Kostenlose Klorollen-Bastelvorlagen für Kinder | Wondoodle",
+      shortDescription: "Tiere, Dinosaurier und Weihnachtsfiguren aus Papprollen basteln.",
+      metaDescription: "Über 35 kostenlose Bastelvorlagen für Klorollen: Bauernhoftiere, Dinosaurier und Wintermotive.",
+      heroIntro: "Verwandeln Sie leere Papprollen in fröhliche Tiere, Dinos und festliche Figuren zum Ausschneiden und Aufkleben.",
+      subcategories: {
+        "animal-toilet-roll-crafts": { name: "Tiere aus Klorollen", description: "Bauernhof-, Wald- und Zootiere zum Zusammenbauen." },
+        "dinosaur-toilet-roll-crafts": { name: "Dinos aus Klorollen", description: "T-Rex, Triceratops, Stegosaurus und Brontosaurus." },
+        "christmas-winter-toilet-roll-crafts": { name: "Weihnachten & Winter", description: "Weihnachtsmann, Elf, Rentier, Schneemann und Pinguin." },
+        "valentine-toilet-roll-crafts": { name: "Valentinstag-Basteln", description: "Herzen und süße Käfer aus Papprollen." },
+      },
+    },
+    "paper-crafts": {
+      name: "Papier & Pappteller",
+      seoTitle: "Pappteller-Basteln & Ausschneidebögen Kostenlos | Wondoodle",
+      shortDescription: "Pappteller-Tiere, Schneide-Bastelbögen und schnelle Papierideen.",
+      metaDescription: "Kostenlose Bastelvorlagen für Pappteller-Tiere und einfache Papierbasteleien.",
+      heroIntro: "Kreative Bastelideen mit Papptellern, Schere und Klebestift – ohne komplizierte Vorbereitung.",
+      subcategories: {
+        "paper-plate-crafts": { name: "Pappteller-Basteln", description: "Katze, Kuh, Frosch, Eisbär und Faultier." },
+        "cut-and-paste-crafts": { name: "Ausschneiden & Kleben", description: "Pinguin, Schneekugel, Nikolausstiefel und Spielzeugzug." },
+        "easy-paper-crafts": { name: "Einfache Papierideen", description: "Spiral-Schneemann, Mosaik-Herz und Papier-Squishies." },
+      },
+    },
+    "coloring-pages": {
+      name: "Ausmalen & Malen nach Zahlen",
+      seoTitle: "Kostenlose Ausmalbilder & Malen nach Zahlen | Wondoodle",
+      shortDescription: "Ausmalbilder mit dicken Linien und Malen nach Zahlen für Kinder.",
+      metaDescription: "Kostenlose Ausmalbilder und Malen-nach-Zahlen-Vorlagen für Kindergarten und Vorschule.",
+      heroIntro: "Klare, dicke Konturen und motivierende Malen-nach-Zahlen-Blätter zum sofortigen Ausdrucken.",
+      subcategories: {
+        "color-by-number": { name: "Malen nach Zahlen", description: "Weihnachtskugeln, Lebkuchenhaus und Winterfäustlinge." },
+        "animal-coloring-pages": { name: "Tier-Ausmalbilder", description: "Bauernhoftiere mit klaren Konturen." },
+        "holiday-coloring-pages": { name: "Festtags-Ausmalbilder", description: "Weihnachtsschlitten, Engel und gemütliche Kamine." },
+      },
+    },
     "animal-printables": {
       name: "Tier-Vorlagen",
       seoTitle: "Kostenlose Tier-Arbeitsblätter & Ausmalbilder | Wondoodle",
@@ -185,6 +259,43 @@ const CATEGORY_TRANSLATIONS: Record<Exclude<Locale, "en">, Record<string, Catego
   },
 
   es: {
+    "toilet-roll-crafts": {
+      name: "Rollos de Papel",
+      seoTitle: "Manualidades con Rollos de Papel Gratis | Wondoodle",
+      shortDescription: "Animales, dinosaurios y personajes navideños con rollos de cartón.",
+      metaDescription: "Descarga más de 35 plantillas gratis de manualidades con rollos de papel higiénico.",
+      heroIntro: "Convierte rollos de cartón en animales, dinosaurios y personajes festivos fáciles de recortar y pegar.",
+      subcategories: {
+        "animal-toilet-roll-crafts": { name: "Animales con Rollos", description: "Animales de granja, selva y bosque para armar." },
+        "dinosaur-toilet-roll-crafts": { name: "Dinosaurios con Rollos", description: "T-Rex, Triceratops, Estegosaurio y Brontosaurio." },
+        "christmas-winter-toilet-roll-crafts": { name: "Navidad e Invierno", description: "Papá Noel, duende, reno, muñeco de nieve y pingüino." },
+        "valentine-toilet-roll-crafts": { name: "San Valentín con Rollos", description: "Corazones y bichitos cariñosos." },
+      },
+    },
+    "paper-crafts": {
+      name: "Papel y Platos",
+      seoTitle: "Manualidades con Platos de Papel y Recortables | Wondoodle",
+      shortDescription: "Animales con platos de cartón, recortables y manualidades fáciles.",
+      metaDescription: "Plantillas gratuitas para hacer manualidades con platos de papel y recortar y pegar.",
+      heroIntro: "Proyectos divertidos usando platos de cartón, papel, tijeras y pegamento escolar.",
+      subcategories: {
+        "paper-plate-crafts": { name: "Platos de Papel", description: "Gato, vaca, rana, oso polar y perezoso." },
+        "cut-and-paste-crafts": { name: "Recortar y Pegar", description: "Pingüino, bola de nieve, bota navideña y tren." },
+        "easy-paper-crafts": { name: "Manualidades Fáciles", description: "Espirales de nieve, corazón mosaico y squishies de papel." },
+      },
+    },
+    "coloring-pages": {
+      name: "Colorear y Números",
+      seoTitle: "Dibujos para Colorear y Colorear por Números | Wondoodle",
+      shortDescription: "Láminas de trazos gruesos y colorear por números para infantil.",
+      metaDescription: "Descarga dibujos gratis para colorear y fichas de colorear por números para niños.",
+      heroIntro: "Trazos gruesos y divertidos dibujos codificados por números para imprimir sin gastar tinta.",
+      subcategories: {
+        "color-by-number": { name: "Colorear por Números", description: "Adornos navideños, casita de jengibre y manoplas." },
+        "animal-coloring-pages": { name: "Animales para Colorear", description: "Animales de granja con líneas gruesas." },
+        "holiday-coloring-pages": { name: "Dibujos de Fiestas", description: "Trineo navideño, ángel y chimenea acogedora." },
+      },
+    },
     "animal-printables": {
       name: "Animales",
       seoTitle: "Fichas y Dibujos de Animales Gratis para Imprimir | Wondoodle",
@@ -291,6 +402,11 @@ export function getLocalizedCategories(locale: Locale): CategoryConfig[] {
       }),
     };
   });
+}
+
+export function getPrimaryLocalizedCategories(locale: Locale): CategoryConfig[] {
+  const primarySlugs = new Set(getPrimaryCategories().map((c) => c.slug));
+  return getLocalizedCategories(locale).filter((c) => primarySlugs.has(c.slug));
 }
 
 export function getLocalizedCategoryBySlug(slug: string, locale: Locale): CategoryConfig | undefined {

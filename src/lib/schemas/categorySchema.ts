@@ -1,12 +1,15 @@
 import { z } from "astro/zod";
 
 export const CANONICAL_CATEGORY_SLUGS = [
+  "toilet-roll-crafts",
+  "paper-crafts",
+  "coloring-pages",
+  "preschool-worksheets",
+  "alphabet-and-numbers",
+  "seasonal-activities",
   "animal-printables",
   "fine-motor-activities",
-  "alphabet-and-numbers",
-  "preschool-worksheets",
   "coloring-and-crafts",
-  "seasonal-activities",
 ] as const;
 
 export const categorySlugSchema = z.enum(CANONICAL_CATEGORY_SLUGS);
@@ -50,6 +53,8 @@ export const categoryConfigSchema = z.object({
   icon: z.string(),
   accentColor: z.string(),
   borderColor: z.string(),
+  badgeColor: z.string().optional(),
+  showInNav: z.boolean().optional(),
   subcategories: z.array(subcategorySchema),
   curriculumFocus: z.array(curriculumPointSchema),
   upcomingPacks: z.array(upcomingPackSchema).optional(),

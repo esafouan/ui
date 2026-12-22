@@ -1,12 +1,11 @@
 ---
 import Base from "@/layouts/Base.astro";
 import CategoryCard from "@/components/CategoryCard.astro";
-import ArticleGrid from "@/components/ArticleGrid.astro";
+import ArticleCard from "@/components/ArticleCard.astro";
 import Icon from "@/components/Icon.astro";
-import DecorativeShape from "@/components/DecorativeShape.astro";
 import { getCollection } from "astro:content";
-import { getArticlesForCategory } from "@/config/categories";
-import { getLocalizedCategories } from "@/i18n/categories";
+import { getArticlesForCategory, getCategoryUrl } from "@/config/categories";
+import { getPrimaryLocalizedCategories } from "@/i18n/categories";
 import { isPrintableForLocale } from "@/lib/utils/contentFilters";
 import { withAssetVersion } from "@/lib/utils/imageUrl";
 import { localizePath, type Locale } from "@/i18n/locales";
@@ -25,17 +24,104 @@ const sortedPrintables = [...allPrintables].sort(
   (a, b) => new Date(b.data.publishedAt).getTime() - new Date(a.data.publishedAt).getTime()
 );
 
-const allCategoriesList = getLocalizedCategories(locale);
-const categories = allCategoriesList.map((cat) => ({
+const primaryCategoriesList = getPrimaryLocalizedCategories(locale);
+const categories = primaryCategoriesList.map((cat) => ({
+  slug: cat.slug,
   title: cat.name,
   description: cat.shortDescription,
   url: cat.url,
   icon: cat.icon,
-  illustration: cat.illustration,
+  illustration: cat.illustration || cat.featuredImage,
   count: getArticlesForCategory(cat.slug, allPrintables).length,
   bgColor: cat.accentColor,
   borderColor: cat.borderColor,
+  badgeColor: cat.badgeColor || "#1D4ED8",
 }));
+
+// Build a balanced featured showcase across all 6 primary categories (up to 12 packs for live filtering)
+const showcaseMap = new Map<string, any>();
+for (const cat of primaryCategoriesList) {
+  const catMatches = getArticlesForCategory(cat.slug, sortedPrintables).slice(0, 3);
+  for (const item of catMatches) {
+    if (!showcaseMap.has(item.data.slug)) {
+      showcaseMap.set(item.data.slug, item);
+    }
+  }
+}
+for (const item of sortedPrintables) {
+  if (showcaseMap.size >= 12) break;
+  if (!showcaseMap.has(item.data.slug)) {
+    showcaseMap.set(item.data.slug, item);
+  }
+}
+const showcasePrintables = Array.from(showcaseMap.values()).slice(0, 12);
+
+// Helper to map an article to filter tags for instant client-side category + age filtering
+function getArticleFilterAttrs(article: any) {
+  const matchedCats = primaryCategoriesList
+    .filter((cat) => getArticlesForCategory(cat.slug, [article]).length > 0)
+    .map((cat) => cat.slug);
+
+  const ageText = (article.data.ageRange || []).join(" ").toLowerCase();
+  const ageBuckets: string[] = [];
+  if (ageText.includes("2") || ageText.includes("3") || ageText.includes("toddler")) ageBuckets.push("2-3");
+  if (ageText.includes("3") || ageText.includes("4") || ageText.includes("5") || ageText.includes("preschool")) ageBuckets.push("3-5");
+  if (ageText.includes("4") || ageText.includes("5") || ageText.includes("6") || ageText.includes("kinder")) ageBuckets.push("4-6");
+  if (ageBuckets.length === 0) ageBuckets.push("3-5");
+
+  return {
+    category: matchedCats.join(","),
+    ages: ageBuckets.join(","),
+  };
+}
+
+// Resolve real craft spotlight URLs safely
+function resolvePackUrl(slugToFind: string, fallbackUrl: string): string {
+  const found = allPrintables.find((p) => p.data.slug === slugToFind);
+  if (found) {
+    return localizePath(`${getCategoryUrl(found.data.category)}${found.data.slug}/`, locale);
+  }
+  return localizePath(fallbackUrl, locale);
+}
+
+const frogCraftUrl = resolvePackUrl("build-a-frog-toilet-roll-craft", "/toilet-roll-crafts/");
+const catPlateUrl = resolvePackUrl("paper-plate-cat-craft", "/paper-crafts/");
+const snowGlobeUrl = resolvePackUrl("winter-snow-globe-cut-and-paste-craft", "/seasonal-activities/");
+
+const bentoTiles = [
+  {
+    title: categories[0]?.title || "Toilet Roll Crafts",
+    badge: `${categories[0]?.count || 36} Packs`,
+    bg: "#1D4ED8",
+    text: "#FFFFFF",
+    url: localizePath(categories[0]?.url || "/toilet-roll-crafts/", locale),
+    img: "/images/content/build-a-brontosaurus-dinosaur-toilet-roll-craft/featured.webp",
+  },
+  {
+    title: categories[4]?.title || "Tracing, ABC & 123",
+    badge: "Ages 3–6",
+    bg: "#FFD166",
+    text: "#132247",
+    url: localizePath(categories[4]?.url || "/alphabet-and-numbers/", locale),
+    img: "/images/content/alphabet-tracing/featured.webp",
+  },
+  {
+    title: categories[1]?.title || "Paper & Cut-Paste",
+    badge: `${categories[1]?.count || 16} Packs`,
+    bg: "#FF5C4D",
+    text: "#FFFFFF",
+    url: localizePath(categories[1]?.url || "/paper-crafts/", locale),
+    img: "/images/content/baby-penguin-cut-and-paste-craft/featured.webp",
+  },
+  {
+    title: categories[3]?.title || "Preschool Worksheets",
+    badge: `${categories[3]?.count || 14} Packs`,
+    bg: "#10B981",
+    text: "#FFFFFF",
+    url: localizePath(categories[3]?.url || "/preschool-worksheets/", locale),
+    img: "/images/content/fine-motor-prewriting/featured.webp",
+  },
+];
 
 const pillarIcons = ["gift", "printer", "file", "leaf"];
 const valuePillars = ui.home.pillars.map((p, idx) => ({
@@ -76,24 +162,38 @@ const homeCollectionSchema = {
   <Fragment slot="head">
     <script is:inline type="application/ld+json" set:html={JSON.stringify(homeCollectionSchema)} />
   </Fragment>
-  <div class="w-full overflow-hidden bg-[#FAFBFD]">
-    <!-- ==================== SECTION 1: HERO ==================== -->
-    <section class="relative bg-gradient-to-br from-[#F0FDFA] via-[#FFFFFF] to-[#EFF6FF] pt-10 pb-14 md:pt-16 md:pb-20 border-b border-[#E2E8F0]">
+
+  <div class="w-full overflow-hidden bg-[#FFF9F2]">
+    <!-- ==================== SECTION 1: COLOR-BLOCKED BENTO HERO ==================== -->
+    <section class="relative bg-[#FFF9F2] pt-10 pb-14 md:pt-14 md:pb-20 border-b border-[#E2E8F0]" style="background-image: radial-gradient(rgba(19, 34, 71, 0.07) 1.5px, transparent 1.5px); background-size: 24px 24px;">
       <div class="container mx-auto px-4 sm:px-6 lg:px-8 max-w-6xl">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-          <div class="lg:col-span-7 space-y-5 text-center lg:text-left">
-            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#FEF9C3] border border-[#FDE047] text-[#854D0E] text-xs font-mono font-bold uppercase tracking-wider shadow-2xs">
-              <DecorativeShape name="sparkle" size={14} color="#D97706" />
-              <span>{ui.home.badge}</span>
+          <div class="lg:col-span-6 space-y-5 text-center lg:text-left">
+            <div class="flex flex-wrap items-center justify-center lg:justify-start gap-2.5">
+              <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-[#FFC2BC] text-[#132247] text-xs font-bold tracking-wide shadow-2xs">
+                <Icon name="sparkle" class="w-3.5 h-3.5 text-[#FF5C4D]" />
+                <span>{sortedPrintables.length} {ui.home.packsLive} • {ui.home.badge}</span>
+              </div>
+              <a
+                href={localizePath("/about/", locale)}
+                class="inline-flex items-center gap-2 pl-1.5 pr-3.5 py-1 rounded-full bg-white border border-[#BFDBFE] text-[#132247] text-xs font-semibold shadow-2xs hover:border-[#1D4ED8] transition-colors"
+              >
+                <img
+                  src="/images/brand/claire-bennett-author.webp"
+                  alt="Claire Bennett, Wondoodle founder"
+                  class="w-6 h-6 rounded-full object-cover border border-[#FFD166]"
+                  width="24"
+                  height="24"
+                  loading="eager"
+                />
+                <span>By Claire Bennett, Pre-K Teacher</span>
+              </a>
             </div>
 
-            <h1 class="font-display font-bold text-4xl sm:text-5xl lg:text-6xl text-[#1E293B] leading-[1.12] tracking-tight">
+            <h1 class="font-display font-bold text-4xl sm:text-5xl lg:text-[54px] text-[#132247] leading-[1.1] tracking-tight">
               {ui.home.heroTitleBefore}
-              <span class="text-[#0D9488] relative inline-block">
+              <span class="text-[#FF5C4D] underline decoration-[#FFD166] decoration-4 underline-offset-4">
                 {ui.home.heroTitleHighlight}
-                <svg class="absolute -bottom-2 left-0 w-full h-3 text-[#FBBF24]" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true">
-                  <path d="M0 6 Q 50 12 100 6" stroke="currentColor" stroke-width="6" fill="none" stroke-linecap="round" />
-                </svg>
               </span>
               {ui.home.heroTitleAfter}
             </h1>
@@ -102,9 +202,10 @@ const homeCollectionSchema = {
               {ui.home.heroSub}
             </p>
 
+            <!-- Clean Pill Search Bar -->
             <form action={localizePath("/search/", locale)} method="get" class="max-w-xl mx-auto lg:mx-0 pt-1">
-              <div class="flex items-center bg-white rounded-full border-2 border-[#E2E8F0] focus-within:border-[#0D9488] shadow-sm p-1.5 pl-4 gap-2 transition-colors">
-                <svg class="w-5 h-5 text-[#0D9488] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <div class="flex items-center bg-white rounded-full border-2 border-[#E2E8F0] focus-within:border-[#1D4ED8] shadow-md p-1.5 pl-4 gap-2 transition-colors">
+                <svg class="w-5 h-5 text-[#64748B] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
                 </svg>
                 <input
@@ -112,156 +213,86 @@ const homeCollectionSchema = {
                   name="q"
                   placeholder={ui.header.searchPlaceholder}
                   aria-label={ui.header.searchAria}
-                  class="w-full border-0 bg-transparent text-sm sm:text-base text-[#1E293B] placeholder-[#64748B] focus:outline-none focus:ring-0 py-1.5"
+                  class="w-full border-0 bg-transparent text-sm sm:text-base text-[#132247] placeholder-[#64748B] focus:outline-none focus:ring-0 py-1.5"
                 />
-                <button type="submit" class="btn btn-primary text-xs sm:text-sm px-5 py-2.5 shrink-0 min-h-[40px]">
+                <button type="submit" class="btn btn-secondary text-xs sm:text-sm px-5 py-2.5 shrink-0 min-h-[40px]">
                   {ui.home.searchBtn}
                 </button>
               </div>
             </form>
 
+            <!-- Cohesive Color-Coded Quick Topic Chips -->
             <div class="flex flex-wrap items-center justify-center lg:justify-start gap-2 pt-1">
-              <span class="text-xs font-mono font-bold text-[#64748B] mr-1">{ui.home.popularSearches}</span>
-              <a href={localizePath("/search/", locale) + `?q=${encodeURIComponent(ui.home.tagTracing)}`} class="inline-flex items-center min-h-[38px] px-3.5 py-1.5 rounded-full text-xs font-bold bg-[#EFF6FF] text-[#1D4ED8] border border-[#BFDBFE] hover:bg-[#DBEAFE] transition-colors">
-                {ui.home.tagTracing}
+              <span class="text-xs font-bold text-[#64748B] mr-1">{ui.home.popularSearches}</span>
+              <a href={localizePath(categories[0]?.url || "/toilet-roll-crafts/", locale)} class="inline-flex items-center min-h-[36px] px-3.5 py-1 rounded-full text-xs font-bold bg-[#EFF4FF] text-[#1D4ED8] border border-[#BFDBFE] hover:bg-[#DBEAFE] transition-colors">
+                {categories[0]?.title}
               </a>
-              <a href={localizePath("/search/", locale) + `?q=${encodeURIComponent(ui.home.tagNumbers)}`} class="inline-flex items-center min-h-[38px] px-3.5 py-1.5 rounded-full text-xs font-bold bg-[#ECFDF5] text-[#047857] border border-[#A7F3D0] hover:bg-[#D1FAE5] transition-colors">
-                {ui.home.tagNumbers}
+              <a href={localizePath(categories[1]?.url || "/paper-crafts/", locale)} class="inline-flex items-center min-h-[36px] px-3.5 py-1 rounded-full text-xs font-bold bg-[#FFF0EE] text-[#FF5C4D] border border-[#FFC2BC] hover:bg-[#FFE4E1] transition-colors">
+                {categories[1]?.title}
               </a>
-              <a href={localizePath("/search/", locale) + `?q=${encodeURIComponent(ui.home.tagAnimals)}`} class="inline-flex items-center min-h-[38px] px-3.5 py-1.5 rounded-full text-xs font-bold bg-[#FFF1F2] text-[#BE123C] border border-[#FECDD3] hover:bg-[#FFE4E6] transition-colors">
-                {ui.home.tagAnimals}
+              <a href={localizePath(categories[2]?.url || "/coloring-pages/", locale)} class="inline-flex items-center min-h-[36px] px-3.5 py-1 rounded-full text-xs font-bold bg-[#FFFBEB] text-[#B45309] border border-[#FDE68A] hover:bg-[#FEF3C7] transition-colors">
+                {categories[2]?.title}
               </a>
-              <a href={localizePath("/search/", locale) + `?q=${encodeURIComponent(ui.home.tagColoring)}`} class="inline-flex items-center min-h-[38px] px-3.5 py-1.5 rounded-full text-xs font-bold bg-[#F5F3FF] text-[#6D28D9] border border-[#DDD6FE] hover:bg-[#EDE9FE] transition-colors">
-                {ui.home.tagColoring}
-              </a>
-              <a href={localizePath("/search/", locale) + `?q=${encodeURIComponent(ui.home.tagShapes)}`} class="inline-flex items-center min-h-[38px] px-3.5 py-1.5 rounded-full text-xs font-bold bg-[#FEFCE8] text-[#B45309] border border-[#FDE68A] hover:bg-[#FEF3C7] transition-colors">
-                {ui.home.tagShapes}
+              <a href={localizePath(categories[3]?.url || "/preschool-worksheets/", locale)} class="inline-flex items-center min-h-[36px] px-3.5 py-1 rounded-full text-xs font-bold bg-[#ECFDF5] text-[#047857] border border-[#A7F3D0] hover:bg-[#D1FAE5] transition-colors">
+                {categories[3]?.title}
               </a>
             </div>
           </div>
 
-          <div class="lg:col-span-5 flex justify-center">
-            <div class="relative w-full max-w-[380px] sm:max-w-[430px] py-6 px-4">
-              <div class="absolute inset-4 rounded-[36px] bg-gradient-to-tr from-[#D1FAE5]/75 via-[#FEF9C3]/70 to-[#DBEAFE]/80 blur-xs pointer-events-none" aria-hidden="true"></div>
-              <div class="relative flex items-center justify-center">
+          <!-- Right 4-Tile Color-Blocked Bento Showcase -->
+          <div class="lg:col-span-6">
+            <div class="grid grid-cols-2 gap-3.5 sm:gap-4 max-w-[490px] mx-auto">
+              {bentoTiles.map((tile, idx) => (
                 <a
-                  href={localizePath("/animal-printables/farm-animal-matching-worksheets/", locale)}
-                  class="w-[44%] -mr-8 -rotate-6 rounded-2xl bg-white p-2 border border-[#E2E8F0] shadow-md hover:-translate-y-1 transition-transform duration-300 block"
-                  aria-label="Preview Farm Animal Matching Worksheets"
+                  href={tile.url}
+                  class={`group text-left rounded-[22px] p-3.5 shadow-md hover:shadow-xl hover:-translate-y-1 transition-all duration-200 block ${idx % 2 === 1 ? "sm:translate-y-4" : ""}`}
+                  style={`background-color: ${tile.bg}; color: ${tile.text};`}
                 >
-                  <img
-                    src={withAssetVersion("/images/content/farm-animal-matching-worksheets/previews/page-1.webp")}
-                    alt="Farm animal matching printable worksheet"
-                    class="w-full aspect-[8.5/11] object-contain rounded-xl bg-white"
-                    width="720"
-                    height="960"
-                    loading="eager"
-                    decoding="async"
-                  />
+                  <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold mb-2" style="background: rgba(255,255,255,0.24)">
+                    {tile.badge}
+                  </span>
+                  <div class="bg-white rounded-2xl overflow-hidden h-32 sm:h-36 mb-2.5 flex items-center justify-center p-1.5">
+                    <img
+                      src={withAssetVersion(tile.img)}
+                      alt={tile.title}
+                      class="w-full h-full object-contain rounded-xl group-hover:scale-[1.04] transition-transform duration-300"
+                      width="320"
+                      height="320"
+                      loading="eager"
+                      decoding="async"
+                    />
+                  </div>
+                  <div class="font-display font-bold text-sm flex items-center justify-between gap-1">
+                    <span class="truncate">{tile.title}</span>
+                    <svg class="w-4 h-4 shrink-0 group-hover:translate-x-0.5 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M5 12h14" />
+                      <path d="m12 5 7 7-7 7" />
+                    </svg>
+                  </div>
                 </a>
-                <a
-                  href={localizePath("/alphabet-and-numbers/number-tracing-worksheets/", locale)}
-                  class="w-[52%] z-10 rounded-2xl bg-white p-2.5 border-2 border-[#99F6E4] shadow-xl hover:-translate-y-1.5 transition-transform duration-300 block"
-                  aria-label="Preview Number Tracing Worksheets"
-                >
-                  <img
-                    src={withAssetVersion("/images/content/number-tracing-worksheets/previews/page-1.webp")}
-                    alt="Number tracing 1 to 10 preschool worksheet"
-                    class="w-full aspect-[8.5/11] object-contain rounded-xl bg-white"
-                    width="720"
-                    height="960"
-                    loading="eager"
-                    fetchpriority="high"
-                    decoding="async"
-                  />
-                </a>
-                <a
-                  href={localizePath("/animal-printables/farm-animal-coloring-pages/", locale)}
-                  class="w-[44%] -ml-8 rotate-6 rounded-2xl bg-white p-2 border border-[#E2E8F0] shadow-md hover:-translate-y-1 transition-transform duration-300 block"
-                  aria-label="Preview Farm Animal Coloring Pages"
-                >
-                  <img
-                    src={withAssetVersion("/images/content/farm-animal-coloring-pages/previews/page-1.webp")}
-                    alt="Cute farm animal coloring page printable"
-                    class="w-full aspect-[8.5/11] object-contain rounded-xl bg-white"
-                    width="720"
-                    height="960"
-                    loading="eager"
-                    decoding="async"
-                  />
-                </a>
-              </div>
-
-              <div class="relative z-20 flex items-center justify-center gap-2.5 mt-4">
-                <span class="px-3 py-1 rounded-full bg-white/95 border border-[#E2E8F0] text-[11px] font-mono font-bold text-[#1E293B] shadow-xs">
-                  {ui.common.usLetter}
-                </span>
-                <span class="px-3 py-1 rounded-full bg-white/95 border border-[#E2E8F0] text-[11px] font-mono font-bold text-[#0D9488] shadow-xs">
-                  {ui.common.inkFriendly}
-                </span>
-              </div>
+              ))}
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ==================== SECTION 2: FREE PRINTABLE PACKS ==================== -->
-    <section id="popular-printables" class="py-16 md:py-20 bg-white border-b border-[#E2E8F0]">
+    <!-- ==================== SECTION 2: 6 FOCUSED CATEGORIES ==================== -->
+    <section id="categories" class="py-14 md:py-16 bg-white">
       <div class="container mx-auto px-4 sm:px-6 lg:px-8 max-w-6xl">
-        <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-10">
-          <div>
-            <span class="text-xs font-mono font-bold uppercase tracking-widest text-[#0D9488]">
-              {ui.home.favKicker}
-            </span>
-            <h2 class="font-display font-bold text-3xl sm:text-4xl text-[#1E293B] mt-1">
-              {ui.home.favHeading}
-            </h2>
-            <p class="text-sm text-[#1E293B]/75 mt-1">
-              {ui.home.favSub}
-            </p>
-          </div>
-          <div class="flex items-center gap-3 shrink-0">
-            <span class="text-xs font-mono font-bold bg-[#0D9488] text-white px-3.5 py-1.5 rounded-full shadow-xs">
-              {sortedPrintables.length} {ui.home.packsLive}
-            </span>
-            <a href={localizePath("/search/", locale)} class="btn btn-outline text-sm">
-              {ui.home.searchAll} &rarr;
-            </a>
-          </div>
-        </div>
-
-        {sortedPrintables.length > 0 && (
-          <>
-            <ArticleGrid articles={sortedPrintables.slice(0, 6)} columns={3} />
-            {sortedPrintables.length > 6 && (
-              <div class="mt-10 text-center">
-                <a href={localizePath("/search/", locale)} class="btn btn-primary text-sm sm:text-base px-7 py-3">
-                  {ui.home.browseAllPacks(sortedPrintables.length)} &rarr;
-                </a>
-              </div>
-            )}
-          </>
-        )}
-      </div>
-    </section>
-
-    <!-- ==================== SECTION 3: BROWSE BY CATEGORY ==================== -->
-    <section id="categories" class="py-16 md:py-20 bg-[#FAFBFD]">
-      <div class="container mx-auto px-4 sm:px-6 lg:px-8 max-w-6xl">
-        <div class="text-center max-w-2xl mx-auto mb-12">
-          <span class="text-xs font-mono font-bold uppercase tracking-widest text-[#1E293B] bg-[#F1F5F9] px-4 py-1.5 rounded-full">
+        <div class="text-center max-w-2xl mx-auto mb-10">
+          <span class="inline-block text-xs font-bold uppercase tracking-widest text-[#132247] bg-[#FFFBEB] border border-[#FDE68A] px-4 py-1.5 rounded-full">
             {ui.home.catKicker}
           </span>
-          <h2 class="font-display font-bold text-3xl sm:text-4xl text-[#1E293B] mt-4 mb-3">
+          <h2 class="font-display font-bold text-3xl sm:text-4xl text-[#132247] mt-3 mb-2">
             {ui.home.catHeading}
           </h2>
-          <p class="text-base text-[#1E293B]/75">
+          <p class="text-sm sm:text-base text-[#475569]">
             {ui.home.catSub}
           </p>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
           {categories.map((cat) => (
             <CategoryCard
               title={cat.title}
@@ -272,6 +303,8 @@ const homeCollectionSchema = {
               count={cat.count}
               bgColor={cat.bgColor}
               borderColor={cat.borderColor}
+              badgeColor={cat.badgeColor}
+              compact={true}
               locale={locale}
             />
           ))}
@@ -279,34 +312,181 @@ const homeCollectionSchema = {
       </div>
     </section>
 
-    <!-- ==================== SECTION 4: ABOUT WONDOODLE ==================== -->
-    <section class="py-16 md:py-20 bg-[#F8FAFC] border-t border-[#E2E8F0]">
+    <!-- ==================== SECTION 3: INTERACTIVE AGE & CATEGORY FILTER + PACKS ==================== -->
+    <section id="popular-printables" class="py-14 md:py-18 bg-[#F2F6FF] border-y border-[#E2E8F0]">
+      <div class="container mx-auto px-4 sm:px-6 lg:px-8 max-w-6xl">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-5 mb-8">
+          <div>
+            <span class="inline-block text-xs font-bold uppercase tracking-widest text-[#1D4ED8] bg-[#EFF4FF] border border-[#BFDBFE] px-3 py-1 rounded-full">
+              {ui.home.favKicker}
+            </span>
+            <h2 class="font-display font-bold text-3xl sm:text-4xl text-[#132247] mt-2">
+              {ui.home.favHeading}
+            </h2>
+            <p class="text-sm text-[#475569] mt-1">
+              {ui.home.favSub}
+            </p>
+          </div>
+
+          <!-- Interactive Age Filter Pills -->
+          <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Filter packs by age">
+            <button type="button" data-age-filter="all" class="age-pill px-3.5 py-1.5 rounded-full text-xs font-bold border transition-colors cursor-pointer bg-[#132247] text-white border-[#132247]">
+              All Ages
+            </button>
+            <button type="button" data-age-filter="2-3" class="age-pill px-3.5 py-1.5 rounded-full text-xs font-bold border transition-colors cursor-pointer bg-white text-[#132247] border-[#CBD5E1] hover:border-[#132247]">
+              Toddlers (2–3)
+            </button>
+            <button type="button" data-age-filter="3-5" class="age-pill px-3.5 py-1.5 rounded-full text-xs font-bold border transition-colors cursor-pointer bg-white text-[#132247] border-[#CBD5E1] hover:border-[#132247]">
+              Preschool (3–5)
+            </button>
+            <button type="button" data-age-filter="4-6" class="age-pill px-3.5 py-1.5 rounded-full text-xs font-bold border transition-colors cursor-pointer bg-white text-[#132247] border-[#CBD5E1] hover:border-[#132247]">
+              Kindergarten (4–6)
+            </button>
+          </div>
+        </div>
+
+        <!-- Interactive Category Filter Strip -->
+        <div class="flex flex-wrap items-center gap-2 mb-8" role="group" aria-label="Filter packs by category">
+          <button type="button" data-cat-filter="all" class="cat-pill px-3.5 py-1.5 rounded-full text-xs font-bold border transition-colors cursor-pointer bg-[#FF5C4D] text-white border-[#FF5C4D]">
+            All Topics
+          </button>
+          {categories.map((cat) => (
+            <button
+              type="button"
+              data-cat-filter={cat.slug}
+              class="cat-pill px-3.5 py-1.5 rounded-full text-xs font-bold border transition-colors cursor-pointer bg-white text-[#132247] border-[#CBD5E1] hover:border-[#1D4ED8]"
+            >
+              {cat.title}
+            </button>
+          ))}
+        </div>
+
+        {showcasePrintables.length > 0 && (
+          <>
+            <div id="home-packs-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7">
+              {showcasePrintables.map((article) => (
+                <ArticleCard
+                  article={article}
+                  locale={locale}
+                  filterAttrs={getArticleFilterAttrs(article)}
+                />
+              ))}
+            </div>
+
+            <div id="home-filter-empty" class="hidden bg-white rounded-2xl border border-[#BFDBFE] p-8 text-center mt-6 space-y-3">
+              <p class="font-display font-bold text-lg text-[#132247]">
+                No featured packs match that exact filter combination here.
+              </p>
+              <div class="flex flex-wrap justify-center gap-3">
+                <button type="button" id="home-reset-filters" class="btn btn-primary text-xs px-5 py-2.5 cursor-pointer">
+                  Reset Filters
+                </button>
+                <a href={localizePath("/search/", locale)} class="btn btn-outline text-xs px-5 py-2.5">
+                  {ui.home.searchAll} &rarr;
+                </a>
+              </div>
+            </div>
+
+            <div class="mt-10 text-center">
+              <a href={localizePath("/search/", locale)} class="btn btn-primary text-sm sm:text-base px-8 py-3">
+                {ui.home.browseAllPacks(sortedPrintables.length)} &rarr;
+              </a>
+            </div>
+          </>
+        )}
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 4: BOLD SUNSHINE CRAFT SPOTLIGHT ==================== -->
+    <section class="py-14 md:py-18 bg-[#FFD166] text-[#132247]">
+      <div class="container mx-auto px-4 sm:px-6 lg:px-8 max-w-6xl">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-5 space-y-4 text-center lg:text-left">
+            <span class="inline-block px-3.5 py-1 rounded-full bg-[#FF5C4D] text-white text-xs font-bold uppercase tracking-wider shadow-2xs">
+              5-Minute Prep Crafts
+            </span>
+            <h2 class="font-display font-bold text-3xl sm:text-4xl text-[#132247] leading-tight">
+              Paper, Scissors &amp; Glue Projects Kids Love
+            </h2>
+            <p class="text-sm sm:text-base text-[#132247]/85 leading-relaxed">
+              Every template uses basic supplies you already have at home—print, snip, and build toilet roll animals, paper plates, and seasonal cutouts in minutes.
+            </p>
+            <div class="pt-1 flex flex-wrap justify-center lg:justify-start gap-3">
+              <a href={localizePath("/toilet-roll-crafts/", locale)} class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#132247] text-white text-xs sm:text-sm font-bold shadow-sm hover:opacity-95 transition-opacity">
+                <span>Browse Toilet Roll Crafts</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3" /></svg>
+              </a>
+              <a href={localizePath("/paper-crafts/", locale)} class="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-white text-[#132247] text-xs sm:text-sm font-bold shadow-xs hover:bg-[#FFF9F2] transition-colors">
+                <span>Paper &amp; Cut-Paste</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <a href={frogCraftUrl} class="group bg-white rounded-2xl p-3.5 shadow-md hover:-translate-y-1 transition-all text-center">
+              <div class="aspect-square rounded-xl bg-white border border-[#F1F5F9] overflow-hidden mb-2.5 flex items-center justify-center p-1">
+                <img src={withAssetVersion("/images/content/build-a-frog-toilet-roll-craft/featured.webp")} alt="Build-a-Frog Toilet Roll Craft" class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300" width="320" height="320" loading="lazy" decoding="async" />
+              </div>
+              <span class="text-[11px] font-bold text-[#1D4ED8] uppercase tracking-wide">Toilet Roll Crafts</span>
+              <p class="font-display font-bold text-sm text-[#132247] mt-0.5">Build-a-Frog Craft</p>
+            </a>
+
+            <a href={catPlateUrl} class="group bg-white rounded-2xl p-3.5 shadow-md hover:-translate-y-1 transition-all text-center">
+              <div class="aspect-square rounded-xl bg-white border border-[#F1F5F9] overflow-hidden mb-2.5 flex items-center justify-center p-1">
+                <img src={withAssetVersion("/images/content/paper-plate-cat-craft/featured.webp")} alt="Paper Plate Cat Craft" class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300" width="320" height="320" loading="lazy" decoding="async" />
+              </div>
+              <span class="text-[11px] font-bold text-[#FF5C4D] uppercase tracking-wide">Paper &amp; Cut-Paste</span>
+              <p class="font-display font-bold text-sm text-[#132247] mt-0.5">Paper Plate Cat</p>
+            </a>
+
+            <a href={snowGlobeUrl} class="group bg-white rounded-2xl p-3.5 shadow-md hover:-translate-y-1 transition-all text-center">
+              <div class="aspect-square rounded-xl bg-white border border-[#F1F5F9] overflow-hidden mb-2.5 flex items-center justify-center p-1">
+                <img src={withAssetVersion("/images/content/winter-snow-globe-cut-and-paste-craft/featured.webp")} alt="Winter Snow Globe Craft" class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300" width="320" height="320" loading="lazy" decoding="async" />
+              </div>
+              <span class="text-[11px] font-bold text-[#059669] uppercase tracking-wide">Holidays &amp; Seasons</span>
+              <p class="font-display font-bold text-sm text-[#132247] mt-0.5">Winter Snow Globe</p>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 5: ABOUT WONDOODLE & VALUE PILLARS ==================== -->
+    <section class="py-16 md:py-20 bg-white">
       <div class="container mx-auto px-4 sm:px-6 lg:px-8 max-w-6xl">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center mb-12">
           <div class="lg:col-span-5 flex justify-center">
-            <div class="grid grid-cols-2 gap-3 p-4 rounded-[28px] bg-white border border-[#E2E8F0] shadow-md max-w-[340px] w-full">
-              <div class="rounded-xl overflow-hidden bg-[#EFF6FF] p-1.5 border border-[#BFDBFE]">
-                <img src={withAssetVersion("/images/content/number-tracing-worksheets/previews/page-1.webp")} alt="Number tracing sheet preview" class="w-full aspect-[8.5/11] object-contain bg-white rounded-lg" width="720" height="960" loading="lazy" decoding="async" />
+            <div class="bg-[#FFF9F2] rounded-[28px] border-2 border-[#FFD166] p-5 shadow-md max-w-[360px] w-full text-center space-y-3.5">
+              <div class="w-28 h-28 mx-auto rounded-full overflow-hidden border-4 border-white shadow-md">
+                <img
+                  src="/images/brand/claire-bennett-author.webp"
+                  alt="Claire Bennett, founder of Wondoodle at yarnideas.com"
+                  class="w-full h-full object-cover"
+                  width="280"
+                  height="280"
+                  loading="lazy"
+                  decoding="async"
+                />
               </div>
-              <div class="rounded-xl overflow-hidden bg-[#ECFDF5] p-1.5 border border-[#A7F3D0]">
-                <img src={withAssetVersion("/images/content/farm-animal-matching-worksheets/previews/page-1.webp")} alt="Farm animal matching preview" class="w-full aspect-[8.5/11] object-contain bg-white rounded-lg" width="720" height="960" loading="lazy" decoding="async" />
+              <div>
+                <h3 class="font-display font-bold text-xl text-[#132247]">Claire Bennett</h3>
+                <p class="text-xs font-bold text-[#FF5C4D] uppercase tracking-wider mt-0.5">
+                  Former Pre-K Teacher &amp; Mom of Two
+                </p>
               </div>
-              <div class="rounded-xl overflow-hidden bg-[#F5F3FF] p-1.5 border border-[#DDD6FE]">
-                <img src={withAssetVersion("/images/content/farm-animal-coloring-pages/previews/page-1.webp")} alt="Farm animal coloring preview" class="w-full aspect-[8.5/11] object-contain bg-white rounded-lg" width="720" height="960" loading="lazy" decoding="async" />
-              </div>
-              <div class="rounded-xl overflow-hidden bg-[#FEFCE8] p-1.5 border border-[#FDE68A]">
-                <img src={withAssetVersion("/images/content/shape-recognition-preschool/previews/page-1.webp")} alt="Shape recognition sheet preview" class="w-full aspect-[8.5/11] object-contain bg-white rounded-lg" width="720" height="960" loading="lazy" decoding="async" />
-              </div>
+              <p class="text-xs sm:text-sm text-[#475569] leading-relaxed">
+                "I design classroom-tested worksheets and easy crafts so parents and teachers have stress-free, screen-free activities ready in minutes."
+              </p>
             </div>
           </div>
           <div class="lg:col-span-7 space-y-4 text-center lg:text-left">
-            <span class="inline-block text-xs font-mono font-bold uppercase tracking-widest text-[#1E293B] bg-[#F1F5F9] px-4 py-1.5 rounded-full">
+            <span class="inline-block text-xs font-bold uppercase tracking-widest text-[#1D4ED8] bg-[#EFF4FF] px-4 py-1.5 rounded-full">
               {ui.home.aboutKicker}
             </span>
-            <h2 class="font-display font-bold text-3xl sm:text-4xl text-[#1E293B] leading-tight">
+            <h2 class="font-display font-bold text-3xl sm:text-4xl text-[#132247] leading-tight">
               {ui.home.aboutHeading}
             </h2>
-            <p class="text-base sm:text-lg text-[#1E293B]/80 leading-relaxed">
+            <p class="text-base sm:text-lg text-[#475569] leading-relaxed">
               {ui.home.aboutBody}
             </p>
             <div class="pt-1">
@@ -318,17 +498,100 @@ const homeCollectionSchema = {
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {valuePillars.map((pillar) => (
-            <div class="p-6 rounded-[18px] bg-white border border-[#E2E8F0] shadow-xs text-center flex flex-col items-center">
-              <div class="w-12 h-12 rounded-2xl bg-[#FAFBFD] border border-[#E2E8F0] flex items-center justify-center text-[#1E293B] mb-3.5">
-                <Icon name={pillar.icon} class="w-6 h-6 text-[#0D9488]" />
+          {valuePillars.map((pillar, idx) => {
+            const pillarColors = ["#FF5C4D", "#1D4ED8", "#D97706", "#059669"];
+            const pillarBgs = ["#FFF0EE", "#EFF4FF", "#FFFBEB", "#ECFDF5"];
+            return (
+              <div class="p-6 rounded-[20px] bg-[#FFF9F2] border border-[#E2E8F0] shadow-xs text-center flex flex-col items-center">
+                <div class="w-12 h-12 rounded-2xl flex items-center justify-center mb-3.5" style={`background-color: ${pillarBgs[idx % 4]}; color: ${pillarColors[idx % 4]};`}>
+                  <Icon name={pillar.icon} class="w-6 h-6" />
+                </div>
+                <h3 class="font-display font-bold text-base text-[#132247] mb-1.5">{pillar.title}</h3>
+                <p class="text-xs text-[#475569] leading-relaxed">{pillar.desc}</p>
               </div>
-              <h3 class="font-display font-bold text-base text-[#1E293B] mb-1.5">{pillar.title}</h3>
-              <p class="text-xs text-[#1E293B]/70 leading-relaxed">{pillar.desc}</p>
-            </div>
-          ))}
+            );
+          })}
         </div>
       </div>
     </section>
   </div>
+
+  <script is:inline>
+    function setupHomeFilters() {
+      const grid = document.getElementById("home-packs-grid");
+      const empty = document.getElementById("home-filter-empty");
+      const resetBtn = document.getElementById("home-reset-filters");
+      if (!grid) return;
+
+      const cards = Array.from(grid.querySelectorAll("[data-pack-card='true']"));
+      const catButtons = Array.from(document.querySelectorAll("[data-cat-filter]"));
+      const ageButtons = Array.from(document.querySelectorAll("[data-age-filter]"));
+
+      let activeCat = "all";
+      let activeAge = "all";
+
+      function applyFilters() {
+        let visibleCount = 0;
+        cards.forEach((card) => {
+          const cats = (card.getAttribute("data-filter-cats") || "").split(",").filter(Boolean);
+          const ages = (card.getAttribute("data-filter-ages") || "").split(",").filter(Boolean);
+
+          const matchCat = activeCat === "all" || cats.includes(activeCat);
+          const matchAge = activeAge === "all" || ages.includes(activeAge);
+
+          if (matchCat && matchAge && (activeCat !== "all" || activeAge !== "all" || visibleCount < 9)) {
+            card.classList.remove("hidden");
+            visibleCount++;
+          } else {
+            card.classList.add("hidden");
+          }
+        });
+
+        if (empty) {
+          empty.classList.toggle("hidden", visibleCount > 0);
+        }
+
+        catButtons.forEach((btn) => {
+          const isActive = btn.getAttribute("data-cat-filter") === activeCat;
+          btn.className = isActive
+            ? "cat-pill px-3.5 py-1.5 rounded-full text-xs font-bold border transition-colors cursor-pointer bg-[#FF5C4D] text-white border-[#FF5C4D]"
+            : "cat-pill px-3.5 py-1.5 rounded-full text-xs font-bold border transition-colors cursor-pointer bg-white text-[#132247] border-[#CBD5E1] hover:border-[#1D4ED8]";
+        });
+
+        ageButtons.forEach((btn) => {
+          const isActive = btn.getAttribute("data-age-filter") === activeAge;
+          btn.className = isActive
+            ? "age-pill px-3.5 py-1.5 rounded-full text-xs font-bold border transition-colors cursor-pointer bg-[#132247] text-white border-[#132247]"
+            : "age-pill px-3.5 py-1.5 rounded-full text-xs font-bold border transition-colors cursor-pointer bg-white text-[#132247] border-[#CBD5E1] hover:border-[#132247]";
+        });
+      }
+
+      catButtons.forEach((btn) => {
+        btn.onclick = () => {
+          activeCat = btn.getAttribute("data-cat-filter") || "all";
+          applyFilters();
+        };
+      });
+
+      ageButtons.forEach((btn) => {
+        btn.onclick = () => {
+          activeAge = btn.getAttribute("data-age-filter") || "all";
+          applyFilters();
+        };
+      });
+
+      if (resetBtn) {
+        resetBtn.onclick = () => {
+          activeCat = "all";
+          activeAge = "all";
+          applyFilters();
+        };
+      }
+
+      applyFilters();
+    }
+
+    setupHomeFilters();
+    document.addEventListener("astro:page-load", setupHomeFilters);
+  </script>
 </Base>

@@ -38,36 +38,36 @@
   box-shadow: none;
 }
 
-/* Primary Button: Cheerful Teal (#0D9488) with White Text */
+/* Primary Button: Vibrant Coral (#FF5C4D) with White Text */
 .btn-primary {
-  background-color: var(--color-primary, #0D9488);
+  background-color: var(--color-primary, #FF5C4D);
   color: var(--color-white, #FFFFFF);
-  border-color: var(--color-primary, #0D9488);
-  box-shadow: 0 4px 14px rgba(13, 148, 136, 0.22);
+  border-color: var(--color-primary, #FF5C4D);
+  box-shadow: 0 4px 14px rgba(255, 92, 77, 0.24);
 }
 
 .btn-primary:hover:not(:disabled) {
-  background-color: var(--color-primary-hover, #0F766E);
-  border-color: var(--color-primary-hover, #0F766E);
+  background-color: var(--color-primary-hover, #E04436);
+  border-color: var(--color-primary-hover, #E04436);
   color: var(--color-white, #FFFFFF);
-  box-shadow: 0 6px 18px rgba(13, 148, 136, 0.28);
+  box-shadow: 0 6px 18px rgba(255, 92, 77, 0.32);
   transform: translateY(-1px);
 }
 
-/* Secondary Button: Soft Sage Green (#5EEAD4) with Dark Text (5.8:1 AA contrast) */
+/* Secondary Button: Cobalt Blue (#1D4ED8) with White Text */
 .btn-secondary,
 .btn-sage {
-  background-color: var(--color-sage, #5EEAD4);
-  color: var(--color-dark, #1E293B);
-  border-color: var(--color-sage, #5EEAD4);
-  box-shadow: 0 2px 6px rgba(169, 185, 139, 0.2);
+  background-color: var(--color-secondary, #1D4ED8);
+  color: var(--color-white, #FFFFFF);
+  border-color: var(--color-secondary, #1D4ED8);
+  box-shadow: 0 4px 12px rgba(29, 78, 216, 0.2);
 }
 
 .btn-secondary:hover:not(:disabled),
 .btn-sage:hover:not(:disabled) {
-  background-color: var(--color-sage-dark, #2DD4BF);
-  border-color: var(--color-sage-dark, #2DD4BF);
-  color: var(--color-dark, #1E293B);
+  background-color: var(--color-secondary-hover, #1E40AF);
+  border-color: var(--color-secondary-hover, #1E40AF);
+  color: var(--color-white, #FFFFFF);
   transform: translateY(-1px);
 }
 
@@ -92,9 +92,9 @@
 }
 
 .btn-outline:hover:not(:disabled) {
-  background-color: #F0FDFA;
-  border-color: var(--color-primary, #0D9488);
-  color: var(--color-primary, #0D9488);
+  background-color: #EFF4FF;
+  border-color: var(--color-secondary, #1D4ED8);
+  color: var(--color-secondary, #1D4ED8);
 }
 
 /* Accent Button: Warm Yellow (#FDE68A) with Dark Text (6.86:1 AA contrast) */

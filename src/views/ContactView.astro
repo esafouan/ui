@@ -45,19 +45,19 @@ const contactSchema = {
     <script is:inline type="application/ld+json" set:html={JSON.stringify(contactSchema)} />
   </Fragment>
 
-  <div class="w-full bg-[#FAFBFD] pb-24">
-    <section class="bg-[#F1F5F9] border-b border-[#E2E8F0] pt-8 pb-14 md:py-16 text-center">
+  <div class="w-full bg-[#FFF9F2] pb-24">
+    <section class="bg-[#F2F6FF] border-b border-[#E2E8F0] pt-8 pb-14 md:py-16 text-center">
       <div class="container mx-auto px-4 md:px-8 max-w-4xl">
         <div class="flex justify-center mb-2">
           <Breadcrumbs items={breadcrumbs} />
         </div>
-        <span class="inline-block bg-white text-[#0D9488] font-mono text-xs font-bold uppercase tracking-wider px-3.5 py-1.5 rounded-full mb-3 shadow-xs">
+        <span class="inline-block bg-white text-[#FF5C4D] font-mono text-xs font-bold uppercase tracking-wider px-3.5 py-1.5 rounded-full mb-3 shadow-xs">
           {ui.contact.badge}
         </span>
-        <h1 class="font-display font-bold text-3xl sm:text-4xl lg:text-5xl text-[#1E293B] mb-4">
+        <h1 class="font-display font-bold text-3xl sm:text-4xl lg:text-5xl text-[#132247] mb-4">
           {ui.contact.heading}
         </h1>
-        <p class="text-base sm:text-lg text-[#1E293B]/80 max-w-xl mx-auto leading-relaxed">
+        <p class="text-base sm:text-lg text-[#475569] max-w-xl mx-auto leading-relaxed">
           {ui.contact.intro}
         </p>
       </div>
@@ -73,14 +73,14 @@ const contactSchema = {
             {ui.contact.directEmailDesc}
           </p>
 
-          <div class="mt-6 p-6 rounded-2xl bg-[#F1F5F9] border border-[#5EEAD4]/50 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div class="mt-6 p-6 rounded-2xl bg-[#F2F6FF] border border-[#BFDBFE] flex flex-col sm:flex-row items-center justify-between gap-4">
             <div class="flex items-center gap-4">
-              <div class="w-12 h-12 rounded-xl bg-white flex items-center justify-center text-[#0D9488] shadow-xs shrink-0">
-                <Icon name="mail" class="w-6 h-6 text-[#0D9488]" />
+              <div class="w-12 h-12 rounded-xl bg-white flex items-center justify-center text-[#1D4ED8] shadow-xs shrink-0">
+                <Icon name="mail" class="w-6 h-6 text-[#1D4ED8]" />
               </div>
               <div>
-                <span class="text-xs font-mono font-bold uppercase text-[#1E293B]/70 block">{ui.contact.directEmailTitle}</span>
-                <span class="font-display font-bold text-xl text-[#1E293B]">{contactEmail}</span>
+                <span class="text-xs font-mono font-bold uppercase text-[#475569] block">{ui.contact.directEmailTitle}</span>
+                <span class="font-display font-bold text-xl text-[#132247]">{contactEmail}</span>
               </div>
             </div>
             <a
@@ -99,7 +99,7 @@ const contactSchema = {
           <ul class="space-y-2.5 text-sm text-[#1E293B]/80">
             {ui.contact.topics.map((topic) => (
               <li class="flex items-center gap-2.5 p-3.5 rounded-xl bg-[#FAFBFD] border border-[#E2E8F0]">
-                <span class="w-2 h-2 rounded-full bg-[#0D9488] shrink-0"></span>
+                <span class="w-2 h-2 rounded-full bg-[#FF5C4D] shrink-0"></span>
                 <span>{topic}</span>
               </li>
             ))}

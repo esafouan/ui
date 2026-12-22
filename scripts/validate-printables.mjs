@@ -25,6 +25,9 @@ try {
 }
 
 const CANONICAL_CATEGORIES = [
+  "toilet-roll-crafts",
+  "paper-crafts",
+  "coloring-pages",
   "animal-printables",
   "fine-motor-activities",
   "alphabet-and-numbers",

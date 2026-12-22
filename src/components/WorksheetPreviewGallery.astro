@@ -49,13 +49,13 @@ const ui = getUI(locale);
 
           <span
             class="absolute top-3 left-3 text-white font-mono text-[11px] font-bold px-2.5 py-1 rounded-full shadow-xs"
-            style="background-color: var(--article-accent, #0D9488);"
+            style="background-color: var(--article-accent, #1D4ED8);"
           >
             {index + 1} / {sheets.length}
           </span>
 
-          <span class="absolute bottom-3 right-3 bg-white/95 text-[#1E293B] text-xs font-bold font-mono px-3 py-1.5 rounded-full shadow-xs opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity flex items-center gap-1.5 border border-[#E2E8F0]">
-            <svg class="w-3.5 h-3.5 text-[#0D9488]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <span class="absolute bottom-3 right-3 bg-white/95 text-[#132247] text-xs font-bold font-mono px-3 py-1.5 rounded-full shadow-xs opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity flex items-center gap-1.5 border border-[#E2E8F0]">
+            <svg class="w-3.5 h-3.5 text-[#1D4ED8]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7" />
             </svg>
             <span>{ui.article.zoom}</span>
@@ -64,7 +64,7 @@ const ui = getUI(locale);
 
         {sheet.caption && (
           <figcaption class="px-4 py-3.5 border-t border-[#E2E8F0] bg-white">
-            <p class="text-sm font-medium text-[#1E293B] leading-snug m-0">
+            <p class="text-sm font-medium text-[#132247] leading-snug m-0">
               {sheet.caption}
             </p>
           </figcaption>
@@ -73,52 +73,52 @@ const ui = getUI(locale);
     ))}
   </div>
 
-  <!-- Accessible Image Zoom Lightbox Dialog -->
+  <!-- Accessible Image Zoom Lightbox Dialog (Poshap-Inspired Studio Modal) -->
   <dialog
     id="worksheet-lightbox-dialog"
-    class="p-0 bg-transparent backdrop:bg-black/80 max-w-4xl w-[95vw] rounded-[20px] shadow-2xl border-none outline-none overflow-hidden m-auto"
+    class="wd-modal p-0 bg-transparent backdrop:bg-[#132247]/75 backdrop:backdrop-blur-[3px] max-w-4xl w-[95vw] rounded-[24px] shadow-[0_28px_72px_rgba(19,34,71,0.42)] border-none outline-none overflow-hidden m-auto"
     aria-modal="true"
     aria-label="Worksheet Preview Zoom"
   >
-    <div class="bg-white rounded-[20px] overflow-hidden flex flex-col max-h-[90vh]">
+    <div class="bg-white rounded-[24px] border-2 border-[#E2E8F0] overflow-hidden flex flex-col max-h-[92vh]">
       <!-- Modal Header -->
-      <div class="flex items-center justify-between px-6 py-4 border-b border-[#E2E8F0] bg-[#FAFBFD]">
-        <div class="flex items-center gap-2">
-          <span id="lightbox-sheet-badge" class="bg-[#0D9488] text-white font-mono text-xs font-bold px-3 py-1 rounded-full">
+      <div class="flex items-center justify-between px-5 sm:px-6 py-3.5 border-b border-[#E2E8F0] bg-[#FFF9F2]">
+        <div class="flex items-center gap-2.5">
+          <span id="lightbox-sheet-badge" class="bg-[#1D4ED8] text-white font-display text-xs font-bold px-3.5 py-1 rounded-full shadow-2xs">
             {ui.article.sheetPreview}
           </span>
-          <span id="lightbox-counter" class="text-xs font-mono text-[#1E293B]/75 font-semibold"></span>
+          <span id="lightbox-counter" class="text-xs font-mono text-[#132247]/80 font-bold"></span>
         </div>
         
         <button
           id="lightbox-close-btn"
           type="button"
-          class="w-9 h-9 rounded-full bg-white border border-[#E2E8F0] text-[#1E293B] hover:bg-[#F1F5F9] flex items-center justify-center cursor-pointer transition-colors"
+          class="w-9 h-9 rounded-full bg-white border border-[#E2E8F0] text-[#132247] hover:bg-[#FF5C4D] hover:text-white hover:border-[#FF5C4D] flex items-center justify-center cursor-pointer transition-colors shadow-2xs"
           aria-label={ui.article.closePreview}
         >
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12" />
           </svg>
         </button>
       </div>
 
       <!-- Modal Image Viewport -->
-      <div class="relative p-4 md:p-8 flex items-center justify-center bg-[#FFFDF7] overflow-auto flex-grow min-h-[300px]">
+      <div class="relative p-4 md:p-8 flex items-center justify-center bg-[#F2F6FF]/65 overflow-auto flex-grow min-h-[300px]">
         <img
           id="lightbox-modal-img"
           src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
           alt="Worksheet preview"
-          class="max-h-[65vh] w-auto max-w-full object-contain rounded-lg border border-[#E2E8F0] shadow-xs"
+          class="max-h-[65vh] w-auto max-w-full object-contain rounded-xl border-2 border-white shadow-[0_10px_30px_rgba(19,34,71,0.14)] bg-white"
         />
 
         <!-- Prev / Next Navigation Arrows -->
         <button
           id="lightbox-prev-btn"
           type="button"
-          class="absolute left-4 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-white/95 border border-[#E2E8F0] text-[#1E293B] shadow-md hover:bg-white hover:scale-105 flex items-center justify-center cursor-pointer transition-all"
+          class="absolute left-2 sm:left-4 top-1/2 -translate-y-1/2 w-9 h-9 sm:w-11 sm:h-11 rounded-full bg-[#132247]/85 sm:bg-white border border-[#E2E8F0] text-white sm:text-[#132247] shadow-md hover:bg-[#1D4ED8] hover:text-white hover:border-[#1D4ED8] hover:scale-105 flex items-center justify-center cursor-pointer transition-all"
           aria-label="Previous sheet"
         >
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7" />
           </svg>
         </button>
@@ -126,27 +126,35 @@ const ui = getUI(locale);
         <button
           id="lightbox-next-btn"
           type="button"
-          class="absolute right-4 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-white/95 border border-[#E2E8F0] text-[#1E293B] shadow-md hover:bg-white hover:scale-105 flex items-center justify-center cursor-pointer transition-all"
+          class="absolute right-2 sm:right-4 top-1/2 -translate-y-1/2 w-9 h-9 sm:w-11 sm:h-11 rounded-full bg-[#132247]/85 sm:bg-white border border-[#E2E8F0] text-white sm:text-[#132247] shadow-md hover:bg-[#1D4ED8] hover:text-white hover:border-[#1D4ED8] hover:scale-105 flex items-center justify-center cursor-pointer transition-all"
           aria-label="Next sheet"
         >
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7" />
           </svg>
         </button>
       </div>
 
       <!-- Modal Footer -->
-      <div class="px-6 py-4 border-t border-[#E2E8F0] bg-[#FAFBFD] flex flex-col sm:flex-row items-center justify-between gap-3">
-        <p id="lightbox-modal-caption" class="text-xs sm:text-sm text-[#1E293B] font-medium m-0 truncate max-w-md"></p>
+      <div class="px-4 sm:px-6 py-3.5 sm:py-4 border-t border-[#E2E8F0] bg-white flex flex-col sm:flex-row items-center justify-between gap-2.5 sm:gap-4">
+        <p id="lightbox-modal-caption" class="w-full min-w-0 flex-1 text-center sm:text-left text-xs sm:text-sm text-[#132247] font-semibold m-0 line-clamp-2 sm:line-clamp-1 leading-snug"></p>
         
-        {pdfDownloadUrl && (
+        {pdfDownloadUrl ? (
           <a
             href={pdfDownloadUrl}
             download
-            class="btn btn-primary text-xs py-2 px-5 shrink-0"
+            class="inline-flex items-center justify-center gap-1.5 bg-[#FF5C4D] hover:bg-[#E04436] text-white font-display font-bold text-sm py-2.5 px-5 rounded-full shadow-sm hover:shadow-md transition-all shrink-0"
           >
             Download PDF Pack &rarr;
           </a>
+        ) : (
+          <button
+            id="lightbox-get-pdf-btn"
+            type="button"
+            class="inline-flex items-center justify-center gap-1.5 bg-[#FF5C4D] hover:bg-[#E04436] text-white font-display font-bold text-sm py-2.5 px-5 rounded-full shadow-sm hover:shadow-md transition-all cursor-pointer shrink-0"
+          >
+            {ui.article.getFreePrintable} &rarr;
+          </button>
         )}
       </div>
     </div>
@@ -166,6 +174,7 @@ const ui = getUI(locale);
     const closeBtn = document.getElementById("lightbox-close-btn");
     const prevBtn = document.getElementById("lightbox-prev-btn");
     const nextBtn = document.getElementById("lightbox-next-btn");
+    const getPdfBtn = document.getElementById("lightbox-get-pdf-btn");
 
     const triggers = Array.from(document.querySelectorAll(".gallery-trigger"));
     if (triggers.length === 0) return;
@@ -213,6 +222,11 @@ const ui = getUI(locale);
     closeBtn?.addEventListener("click", () => dialog.close());
     prevBtn?.addEventListener("click", () => showSheet(currentIndex - 1));
     nextBtn?.addEventListener("click", () => showSheet(currentIndex + 1));
+    getPdfBtn?.addEventListener("click", () => {
+      dialog.close();
+      const ctaBtn = document.getElementById("open-printable-cta-btn");
+      if (ctaBtn) ctaBtn.click();
+    });
 
     // Close when clicking dialog backdrop
     dialog.addEventListener("click", (e) => {

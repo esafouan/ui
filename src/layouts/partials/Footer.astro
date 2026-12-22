@@ -1,10 +1,9 @@
 ---
 import Logo from "@/components/Logo.astro";
-import Icon from "@/components/Icon.astro";
 import NewsletterForm from "@/components/NewsletterForm.astro";
 import menu from "@/config/menu.json";
 import config from "@/config/config.json";
-import { getLocalizedCategories } from "@/i18n/categories";
+import { getPrimaryLocalizedCategories } from "@/i18n/categories";
 import { getLocaleFromPath, localizePath, type Locale } from "@/i18n/locales";
 import { getUI } from "@/i18n/ui";
 
@@ -15,50 +14,70 @@ export interface Props {
 const { locale: explicitLocale } = Astro.props;
 const locale = explicitLocale ?? getLocaleFromPath(Astro.url.pathname);
 const ui = getUI(locale);
-const localizedCategories = getLocalizedCategories(locale);
+const primaryCategories = getPrimaryLocalizedCategories(locale);
 ---
 
-<footer class="w-full bg-white border-t border-[#E2E8F0] mt-20">
-  
-  {/* Newsletter Pre-Footer */}
-  <div class="w-full bg-gradient-to-br from-[#F0FDFA] via-[#F8FAFC] to-[#EFF6FF] py-12 px-4 md:px-8 border-b border-[#E2E8F0]">
-    <div class="container mx-auto max-w-4xl text-center">
-      <div class="w-12 h-12 rounded-2xl bg-white text-[#1E293B] flex items-center justify-center mx-auto mb-3 shadow-xs border border-[#E2E8F0]">
-        <Icon name="mail" class="w-6 h-6 text-[#0D9488]" />
-      </div>
-      <h3 class="font-display font-bold text-2xl md:text-3xl text-[#1E293B] mb-2">
-        {ui.footer.newsletterHeading}
-      </h3>
-      <p class="text-sm md:text-base text-[#475569] max-w-xl mx-auto mb-6">
-        {ui.footer.newsletterSub}
-      </p>
+<footer class="w-full bg-[#132247] text-white/85">
+  {/* Bold Cobalt Newsletter Pre-Footer Band */}
+  <div class="w-full bg-white py-12 px-4 sm:px-8 border-t border-[#E2E8F0]">
+    <div class="container mx-auto max-w-6xl">
+      <div class="rounded-[28px] bg-[#1D4ED8] text-white p-6 sm:p-10 shadow-lg flex flex-col lg:flex-row items-center justify-between gap-8">
+        <div class="space-y-2.5 text-center lg:text-left max-w-xl">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 text-xs font-bold uppercase tracking-wider">
+            <svg class="w-3.5 h-3.5 text-[#FFD166]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect width="20" height="16" x="2" y="4" rx="2" />
+              <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+            </svg>
+            <span>{ui.common.freePrintable}</span>
+          </div>
+          <h3 class="font-display font-bold text-2xl md:text-3xl text-white">
+            {ui.footer.newsletterHeading}
+          </h3>
+          <p class="text-sm text-white/90">
+            {ui.footer.newsletterSub}
+          </p>
+        </div>
 
-      <NewsletterForm variant="footer" locale={locale} />
-      <p class="text-xs text-[#475569] mt-3">
-        {ui.footer.privacyPrefix}<a href="/privacy-policy/" class="underline hover:text-[#1E293B]">{ui.footer.privacyLink}</a>{ui.footer.privacySuffix}
-      </p>
+        <div class="w-full max-w-md space-y-2">
+          <NewsletterForm variant="footer" locale={locale} />
+          <div class="flex flex-wrap items-center justify-center lg:justify-between gap-2 text-[11px] text-white/75">
+            <span>
+              {ui.footer.privacyPrefix}<a href="/privacy-policy/" class="underline hover:text-white">{ui.footer.privacyLink}</a>{ui.footer.privacySuffix}
+            </span>
+            <button
+              id="footer-open-newsletter-modal"
+              type="button"
+              onclick="window.openNewsletterModal && window.openNewsletterModal()"
+              class="font-bold text-[#FFD166] hover:text-white underline underline-offset-2 cursor-pointer"
+            >
+              {ui.popup.badge} &rarr;
+            </button>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 
-  {/* Main Footer Links */}
-  <div class="container mx-auto py-16 px-4 md:px-8">
+  {/* Main Deep Navy Footer */}
+  <div class="container mx-auto py-14 px-4 md:px-8 max-w-6xl">
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8">
-      
-      {/* Brand Column (Span 4) */}
+      {/* Brand Column */}
       <div class="lg:col-span-4 space-y-4">
-        <Logo locale={locale} />
-        <p class="text-xs font-bold text-[#0D9488] tracking-wider uppercase font-mono">
+        <div class="inline-block bg-white px-3.5 py-2 rounded-2xl shadow-xs">
+          <Logo locale={locale} imgClass="h-8 w-auto object-contain" />
+        </div>
+        <p class="text-xs font-bold text-[#FFD166] tracking-wider uppercase font-mono">
           {config.site.tagline}
         </p>
-        <p class="text-sm text-[#475569] leading-relaxed max-w-sm">
+        <p class="text-sm text-white/75 leading-relaxed max-w-sm">
           {ui.footer.brandDesc}
         </p>
-        <div class="pt-2">
-          <a 
-            href={`mailto:${config.contactinfo.email}`} 
-            class="inline-flex items-center gap-2 text-sm font-bold text-[#1E293B] hover:text-[#0D9488] hover:underline"
+        <div class="pt-1">
+          <a
+            href={`mailto:${config.contactinfo.email}`}
+            class="inline-flex items-center gap-2 text-sm font-bold text-white hover:text-[#FFD166] hover:underline"
           >
-            <svg class="w-4 h-4 text-[#0D9488]" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <svg class="w-4 h-4 text-[#FF5C4D]" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
             </svg>
             <span>{config.contactinfo.email}</span>
@@ -66,15 +85,15 @@ const localizedCategories = getLocalizedCategories(locale);
         </div>
       </div>
 
-      {/* Main Categories Column (Span 3) */}
+      {/* Primary Categories Column */}
       <div class="lg:col-span-3">
-        <h4 class="font-display font-bold text-base text-[#1E293B] mb-4 tracking-tight">
+        <h4 class="font-display font-bold text-base text-white mb-4 tracking-tight">
           {ui.footer.colCategories}
         </h4>
         <ul class="space-y-2.5 text-sm">
-          {localizedCategories.map((cat) => (
+          {primaryCategories.map((cat) => (
             <li>
-              <a href={localizePath(cat.url, locale)} class="text-[#475569] hover:text-[#0D9488] transition-colors">
+              <a href={localizePath(cat.url, locale)} class="text-white/75 hover:text-[#FFD166] transition-colors">
                 {cat.name}
               </a>
             </li>
@@ -82,72 +101,71 @@ const localizedCategories = getLocalizedCategories(locale);
         </ul>
       </div>
 
-      {/* Quick Links Column (Span 2) */}
+      {/* Explore Column */}
       <div class="lg:col-span-2">
-        <h4 class="font-display font-bold text-base text-[#1E293B] mb-4 tracking-tight">
+        <h4 class="font-display font-bold text-base text-white mb-4 tracking-tight">
           {ui.footer.colExplore}
         </h4>
         <ul class="space-y-2.5 text-sm">
           <li>
-            <a href={localizePath("/about/", locale)} class="text-[#475569] hover:text-[#0D9488] transition-colors">
+            <a href={localizePath("/about/", locale)} class="text-white/75 hover:text-[#FFD166] transition-colors">
               {ui.footer.aboutLink}
             </a>
           </li>
           <li>
-            <a href={localizePath("/search/", locale)} class="text-[#475569] hover:text-[#0D9488] transition-colors">
+            <a href={localizePath("/search/", locale)} class="text-white/75 hover:text-[#FFD166] transition-colors">
               {ui.footer.searchLink}
             </a>
           </li>
           <li>
-            <a href={localizePath("/#categories", locale)} class="text-[#475569] hover:text-[#0D9488] transition-colors">
+            <a href={localizePath("/#categories", locale)} class="text-white/75 hover:text-[#FFD166] transition-colors">
               {ui.footer.browseCategoriesLink}
             </a>
           </li>
           <li>
-            <a href={localizePath("/#popular-printables", locale)} class="text-[#475569] hover:text-[#0D9488] transition-colors">
+            <a href={localizePath("/#popular-printables", locale)} class="text-white/75 hover:text-[#FFD166] transition-colors">
               {ui.footer.popularLink}
             </a>
           </li>
           <li>
-            <a href={localizePath("/contact/", locale)} class="text-[#475569] hover:text-[#0D9488] transition-colors">
+            <a href={localizePath("/contact/", locale)} class="text-white/75 hover:text-[#FFD166] transition-colors">
               {ui.footer.contactLink}
             </a>
           </li>
         </ul>
       </div>
 
-      {/* Trust & Legal Column (Span 3) */}
+      {/* Trust & Legal Column */}
       <div class="lg:col-span-3">
-        <h4 class="font-display font-bold text-base text-[#1E293B] mb-4 tracking-tight">
+        <h4 class="font-display font-bold text-base text-white mb-4 tracking-tight">
           {ui.footer.colLegal}
         </h4>
         <ul class="space-y-2.5 text-sm">
           {menu.legal.map((item) => (
             <li>
-              <a href={item.url} class="text-[#475569] hover:text-[#0D9488] transition-colors">
+              <a href={item.url} class="text-white/75 hover:text-[#FFD166] transition-colors">
                 {ui.footer.legalLabels[item.url] || item.name}
               </a>
             </li>
           ))}
         </ul>
       </div>
-
     </div>
   </div>
 
   {/* Copyright Bar */}
-  <div class="w-full bg-[#F1F5F9] py-6 px-4 md:px-8 border-t border-[#E2E8F0]">
-    <div class="container mx-auto flex flex-col sm:flex-row items-center justify-between text-xs text-[#475569] gap-4">
+  <div class="w-full bg-[#0D1836] py-5 px-4 md:px-8 border-t border-white/10">
+    <div class="container mx-auto max-w-6xl flex flex-col sm:flex-row items-center justify-between text-xs text-white/70 gap-4">
       <p>
         {config.params.copyright} {ui.footer.copyrightSuffix}
       </p>
       <div class="flex items-center gap-6">
-        <a href="/privacy-policy/" class="hover:text-[#1E293B] transition-colors">{ui.footer.privacyShort}</a>
-        <a href="/terms-of-use/" class="hover:text-[#1E293B] transition-colors">{ui.footer.termsShort}</a>
-        <a href="/disclaimer/" class="hover:text-[#1E293B] transition-colors">{ui.footer.disclaimerShort}</a>
-        <button 
-          onclick="window.scrollTo({top: 0, behavior: 'smooth'})" 
-          class="font-bold text-[#1E293B] hover:text-[#0D9488] hover:underline flex items-center gap-1 cursor-pointer"
+        <a href="/privacy-policy/" class="hover:text-white transition-colors">{ui.footer.privacyShort}</a>
+        <a href="/terms-of-use/" class="hover:text-white transition-colors">{ui.footer.termsShort}</a>
+        <a href="/disclaimer/" class="hover:text-white transition-colors">{ui.footer.disclaimerShort}</a>
+        <button
+          onclick="window.scrollTo({top: 0, behavior: 'smooth'})"
+          class="font-bold text-[#FFD166] hover:text-white flex items-center gap-1 cursor-pointer"
         >
           <span>{ui.footer.top}</span>
           <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -157,5 +175,4 @@ const localizedCategories = getLocalizedCategories(locale);
       </div>
     </div>
   </div>
-
 </footer>

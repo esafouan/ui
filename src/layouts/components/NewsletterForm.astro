@@ -13,16 +13,16 @@ const ui = getUI(locale);
 
 const STYLES = {
   footer: {
-    form: "flex flex-col sm:flex-row items-center justify-center gap-3 max-w-md mx-auto",
+    form: "flex flex-col sm:flex-row items-center justify-center gap-2.5 max-w-md mx-auto lg:mx-0 bg-white rounded-full p-1.5 shadow-md",
     input:
-      "w-full px-5 py-3 rounded-full bg-white border border-[#E2E8F0] text-[#1E293B] placeholder:text-[#475569]/70 focus:outline-none focus:ring-2 focus:ring-[#0D9488] text-sm",
-    button: "btn btn-primary w-full sm:w-auto shrink-0 py-3 px-7 text-sm cursor-pointer disabled:opacity-60",
-    statusAlign: "text-center",
+      "w-full px-4 py-2 rounded-full bg-transparent text-[#132247] placeholder:text-[#64748B] focus:outline-none text-sm",
+    button: "btn btn-primary w-full sm:w-auto shrink-0 py-2.5 px-6 text-xs sm:text-sm cursor-pointer disabled:opacity-60",
+    statusAlign: "text-center lg:text-left text-white",
   },
   home: {
     form: "flex flex-col sm:flex-row items-center gap-2.5 pt-2",
     input:
-      "w-full px-4 py-2.5 rounded-full bg-[#FAFBFD] border border-[#E2E8F0] text-[#1E293B] placeholder:text-[#1E293B]/50 focus:outline-none focus:ring-2 focus:ring-[#0D9488] text-xs sm:text-sm",
+      "w-full px-4 py-2.5 rounded-full bg-[#FFF9F2] border border-[#E2E8F0] text-[#132247] placeholder:text-[#64748B] focus:outline-none focus:ring-2 focus:ring-[#1D4ED8] text-xs sm:text-sm",
     button:
       "btn btn-primary w-full sm:w-auto shrink-0 py-2.5 px-6 text-xs sm:text-sm font-bold cursor-pointer disabled:opacity-60",
     statusAlign: "text-center md:text-left",

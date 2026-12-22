@@ -5,8 +5,8 @@ import ArticleGrid from "@/components/ArticleGrid.astro";
 import FAQ from "@/components/FAQ.astro";
 import Icon from "@/components/Icon.astro";
 import type { CategoryConfig } from "@/config/categories";
-import { getLocalizedCategories, getLocalizedSubcategoryLabel } from "@/i18n/categories";
-import { getCategoryUrl } from "@/lib/utils/categoryMap";
+import { getPrimaryLocalizedCategories, getLocalizedSubcategoryLabel } from "@/i18n/categories";
+import { getCategoryUrl, getSubcategoryLabel } from "@/lib/utils/categoryMap";
 import { formatWorksheetsHeading, getPrintablePageCount } from "@/lib/utils/printableMeta";
 import { withAssetVersion } from "@/lib/utils/imageUrl";
 import { localizePath, type Locale } from "@/i18n/locales";
@@ -22,7 +22,7 @@ export interface Props {
 
 const { category, articles = [], allPrintables = [], locale = "en" } = Astro.props;
 const ui = getUI(locale);
-const allCategories = getLocalizedCategories(locale);
+const allCategories = getPrimaryLocalizedCategories(locale);
 
 const categoryPath = localizePath(category.url, locale);
 const canonicalUrl = `${config.site.base_url.replace(/\/$/, "")}${categoryPath}`;
@@ -114,7 +114,7 @@ const faqSchema =
     )}
   </Fragment>
 
-  <div class="w-full bg-[#FAFBFD] pb-24">
+  <div class="w-full bg-[#FFF9F2] pb-24">
     <section
       class="border-b pt-8 pb-14 md:py-16"
       style={`background-color: ${category.accentColor}; border-color: ${category.borderColor};`}
@@ -124,34 +124,36 @@ const faqSchema =
 
         <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center mt-4">
           <div class="md:col-span-8">
-            <span class="inline-flex items-center gap-2 bg-white text-[#1E293B] font-mono text-xs font-bold uppercase tracking-wider px-3.5 py-1.5 rounded-full mb-3 shadow-xs">
-              <Icon name={category.icon} class="w-3.5 h-3.5 text-[#0D9488]" />
+            <span class="inline-flex items-center gap-2 bg-white text-[#132247] font-mono text-xs font-bold uppercase tracking-wider px-3.5 py-1.5 rounded-full mb-3 shadow-xs border border-[#E2E8F0]">
+              <span style={`color: ${category.badgeColor || "#1D4ED8"};`}>
+                <Icon name={category.icon} class="w-3.5 h-3.5" />
+              </span>
               <span>{ui.common.freePrintable}</span>
             </span>
 
-            <h1 class="font-display font-bold text-3xl sm:text-4xl lg:text-5xl text-[#1E293B] mb-4">
+            <h1 class="font-display font-bold text-3xl sm:text-4xl lg:text-5xl text-[#132247] mb-4">
               {category.name}
             </h1>
 
-            <p class="text-base sm:text-lg text-[#1E293B]/80 leading-relaxed max-w-2xl mb-6">
+            <p class="text-base sm:text-lg text-[#475569] leading-relaxed max-w-2xl mb-6">
               {category.description}
             </p>
 
-            <div class="flex flex-wrap items-center gap-4 text-xs font-mono text-[#1E293B]/75 mb-6">
-              <span class="flex items-center gap-1.5">{ui.common.usLetter}</span>
-              <span class="flex items-center gap-1.5">{ui.common.inkFriendly}</span>
+            <div class="flex flex-wrap items-center gap-4 text-xs font-bold text-[#132247] mb-6">
+              <span class="inline-flex items-center gap-1.5 bg-white px-3 py-1.5 rounded-full border border-[#E2E8F0] shadow-2xs">{ui.common.usLetter}</span>
+              <span class="inline-flex items-center gap-1.5 bg-white px-3 py-1.5 rounded-full border border-[#E2E8F0] shadow-2xs">{ui.common.inkFriendly}</span>
             </div>
 
             {category.subcategories && category.subcategories.length > 0 && (
               <div class="pt-4 border-t border-[#E2E8F0]">
-                <span class="text-[11px] font-mono font-bold uppercase tracking-wider text-[#1E293B]/70 block mb-2">
+                <span class="text-[11px] font-mono font-bold uppercase tracking-wider text-[#475569] block mb-2">
                   {ui.category.popularInCategory}:
                 </span>
                 <div class="flex flex-wrap gap-2">
                   {category.subcategories.map((sub) => (
                     <a
                       href={localizePath(`${category.url}${sub.slug}/`, locale)}
-                      class="inline-flex items-center min-h-[38px] px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white border border-[#E2E8F0] text-[#1E293B] hover:bg-[#FAFBFD] hover:border-[#0D9488] transition-colors shadow-2xs"
+                      class="inline-flex items-center min-h-[38px] px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white border border-[#E2E8F0] text-[#132247] hover:bg-[#F2F6FF] hover:border-[#1D4ED8] transition-colors shadow-2xs"
                     >
                       {sub.name}
                     </a>
@@ -178,10 +180,10 @@ const faqSchema =
                 />
               ) : (
                 <div class="flex flex-col items-center justify-center text-center p-4">
-                  <div class="w-16 h-16 rounded-2xl bg-[#F1F5F9] text-[#1E293B] flex items-center justify-center mb-2">
-                    <Icon name={category.icon} class="w-8 h-8 text-[#0D9488]" />
+                  <div class="w-16 h-16 rounded-2xl bg-[#F2F6FF] text-[#1D4ED8] flex items-center justify-center mb-2">
+                    <Icon name={category.icon} class="w-8 h-8" />
                   </div>
-                  <span class="font-display font-bold text-base text-[#1E293B]">{category.name}</span>
+                  <span class="font-display font-bold text-base text-[#132247]">{category.name}</span>
                 </div>
               )}
             </div>
@@ -193,38 +195,41 @@ const faqSchema =
     <div class="container mx-auto px-4 md:px-8 max-w-5xl pt-12 space-y-16">
       <section id="subcategories">
         <div class="mb-6">
-          <span class="text-xs font-bold font-mono uppercase tracking-widest text-[#0D9488]">
+          <span class="text-xs font-bold font-mono uppercase tracking-widest text-[#FF5C4D]">
             {ui.category.popularInCategory}
           </span>
-          <h2 class="font-display font-bold text-2xl sm:text-3xl text-[#1E293B] mt-1">
+          <h2 class="font-display font-bold text-2xl sm:text-3xl text-[#132247] mt-1">
             {ui.category.exploreSubcategories}
           </h2>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <div class={`grid grid-cols-1 sm:grid-cols-2 ${category.subcategories.length === 4 ? "lg:grid-cols-4" : "lg:grid-cols-3"} gap-5`}>
           {category.subcategories.map((sub) => (
             <a
               href={localizePath(`${category.url}${sub.slug}/`, locale)}
               id={`sub-${sub.slug}`}
-              class="group p-5 rounded-[18px] bg-white border border-[#E2E8F0] hover:border-[#0D9488] shadow-xs hover:shadow-md hover:-translate-y-1 transition-all flex flex-col justify-between scroll-mt-24 cursor-pointer"
+              class="group p-5 rounded-[20px] bg-white border-2 border-[#E2E8F0] hover:border-[#1D4ED8] shadow-xs hover:shadow-md hover:-translate-y-1 transition-all flex flex-col justify-between scroll-mt-24 cursor-pointer"
             >
               <div>
                 <div class="flex items-center justify-between mb-3">
-                  <div class="w-9 h-9 rounded-lg bg-[#F1F5F9] text-[#1E293B] flex items-center justify-center">
-                    <Icon name={sub.icon || category.icon} class="w-5 h-5 text-[#0D9488]" />
+                  <div
+                    class="w-10 h-10 rounded-xl flex items-center justify-center"
+                    style={`background-color: ${category.accentColor}; color: ${category.badgeColor || "#1D4ED8"};`}
+                  >
+                    <Icon name={sub.icon || category.icon} class="w-5 h-5" />
                   </div>
                 </div>
-                <h3 class="font-display font-bold text-lg text-[#1E293B] mb-1.5">
+                <h3 class="font-display font-bold text-lg text-[#132247] group-hover:text-[#1D4ED8] transition-colors mb-1.5">
                   {sub.name}
                 </h3>
-                <p class="text-xs text-[#1E293B]/75 leading-relaxed">
+                <p class="text-xs text-[#475569] leading-relaxed">
                   {sub.description}
                 </p>
               </div>
               <div class="pt-4 mt-4 border-t border-[#E2E8F0]/60 flex items-center justify-between text-xs font-bold">
-                <span class="text-[#0D9488] flex items-center gap-1 group-hover:underline">
+                <span class="text-[#1D4ED8] flex items-center gap-1 group-hover:underline">
                   <span>{ui.common.viewAndPrint}</span>
-                  <svg class="w-3.5 h-3.5 text-[#0D9488] group-hover:translate-x-0.5 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" /></svg>
+                  <svg class="w-3.5 h-3.5 text-[#1D4ED8] group-hover:translate-x-0.5 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" /></svg>
                 </span>
               </div>
             </a>
@@ -240,12 +245,14 @@ const faqSchema =
                 <span class="bg-[#FDE68A] text-[#1E293B] font-mono text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full">
                   {ui.category.featuredResource}
                 </span>
-                <span class="text-xs font-mono font-bold text-[#0D9488]">
-                  {getLocalizedSubcategoryLabel(category.slug, featuredArticle.data.subcategory || "", locale) || category.name}
+                <span class="text-xs font-mono font-bold text-[#1D4ED8]">
+                  {getLocalizedSubcategoryLabel(category.slug, featuredArticle.data.subcategory || "", locale) !== (featuredArticle.data.subcategory || "")
+                    ? getLocalizedSubcategoryLabel(category.slug, featuredArticle.data.subcategory || "", locale)
+                    : getSubcategoryLabel(featuredArticle.data.category, featuredArticle.data.subcategory || "") || category.name}
                 </span>
               </div>
-              <h2 class="font-display font-bold text-2xl sm:text-3xl text-[#1E293B] leading-tight m-0">
-                <a href={featuredArticleUrl} class="hover:text-[#0D9488] transition-colors">
+              <h2 class="font-display font-bold text-2xl sm:text-3xl text-[#132247] leading-tight m-0">
+                <a href={featuredArticleUrl} class="hover:text-[#1D4ED8] transition-colors">
                   {featuredArticle.data.title}
                 </a>
               </h2>
@@ -287,14 +294,17 @@ const faqSchema =
         <section id="all-printables">
           <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 mb-8 pb-3 border-b border-[#E2E8F0]">
             <div>
-              <span class="text-xs font-bold font-mono uppercase tracking-widest text-[#0D9488]">
+              <span class="text-xs font-bold font-mono uppercase tracking-widest text-[#FF5C4D]">
                 {ui.category.morePublished}
               </span>
-              <h2 class="font-display font-bold text-2xl sm:text-3xl text-[#1E293B] mt-0.5">
+              <h2 class="font-display font-bold text-2xl sm:text-3xl text-[#132247] mt-0.5">
                 {locale === "en" ? formatWorksheetsHeading(category.name) : category.name}
               </h2>
             </div>
-            <span class="text-xs font-mono font-bold text-white bg-[#0D9488] px-3.5 py-1.5 rounded-full shadow-xs">
+            <span
+              class="text-xs font-mono font-bold text-white px-3.5 py-1.5 rounded-full shadow-xs"
+              style={`background-color: ${category.badgeColor || "#1D4ED8"};`}
+            >
               {ui.category.allPacks(articles.length)}
             </span>
           </div>
@@ -302,7 +312,7 @@ const faqSchema =
           <ArticleGrid articles={gridArticles} columns={3} />
           {totalPages > 1 && (
             <div class="mt-12 flex justify-center items-center gap-2">
-              <span class="px-4 py-2 rounded-xl bg-white border border-[#E2E8F0] text-xs font-bold font-mono text-[#1E293B]">
+              <span class="px-4 py-2 rounded-xl bg-white border border-[#E2E8F0] text-xs font-bold font-mono text-[#132247]">
                 1 / {totalPages}
               </span>
             </div>
@@ -311,14 +321,14 @@ const faqSchema =
       )}
 
       {articles.length === 0 && (
-        <section class="p-8 md:p-12 rounded-[20px] bg-white border border-dashed border-[#5EEAD4] shadow-xs text-center">
-          <div class="w-16 h-16 rounded-2xl bg-[#F1F5F9] flex items-center justify-center mx-auto mb-4 text-[#1E293B]">
-            <Icon name={category.icon} class="w-8 h-8 text-[#0D9488]" />
+        <section class="p-8 md:p-12 rounded-[20px] bg-white border-2 border-dashed border-[#BFDBFE] shadow-xs text-center">
+          <div class="w-16 h-16 rounded-2xl bg-[#F2F6FF] flex items-center justify-center mx-auto mb-4 text-[#1D4ED8]">
+            <Icon name={category.icon} class="w-8 h-8" />
           </div>
-          <h2 class="font-display font-bold text-2xl md:text-3xl text-[#1E293B] mb-2">
+          <h2 class="font-display font-bold text-2xl md:text-3xl text-[#132247] mb-2">
             {ui.category.comingSoonBadge}
           </h2>
-          <p class="text-sm md:text-base text-[#1E293B]/80 max-w-lg mx-auto leading-relaxed mb-6">
+          <p class="text-sm md:text-base text-[#475569] max-w-lg mx-auto leading-relaxed mb-6">
             {ui.category.comingSoonSub}
           </p>
           <a href={localizePath("/search/", locale)} class="btn btn-primary text-xs py-2.5 px-6">
@@ -348,23 +358,26 @@ const faqSchema =
       )}
 
       <section class="pt-8 border-t border-[#E2E8F0]">
-        <h2 class="font-display font-bold text-2xl text-[#1E293B] mb-6">
+        <h2 class="font-display font-bold text-2xl text-[#132247] mb-6">
           {ui.category.otherCategories}
         </h2>
         <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
           {otherCategories.map((c) => (
             <a
               href={localizePath(c.url, locale)}
-              class="p-5 rounded-[18px] bg-white border border-[#E2E8F0] hover:border-[#0D9488] hover:shadow-md transition-all flex items-center gap-3.5 group"
+              class="p-5 rounded-[18px] bg-white border-2 border-[#E2E8F0] hover:border-[#1D4ED8] hover:shadow-md transition-all flex items-center gap-3.5 group"
             >
-              <div class="w-10 h-10 rounded-xl bg-[#FAFBFD] border border-[#E2E8F0] text-[#1E293B] flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
-                <Icon name={c.icon} class="w-5 h-5 text-[#0D9488]" />
+              <div
+                class="w-10 h-10 rounded-xl border border-[#E2E8F0] flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform"
+                style={`background-color: ${c.accentColor}; color: ${c.badgeColor || "#1D4ED8"};`}
+              >
+                <Icon name={c.icon} class="w-5 h-5" />
               </div>
               <div class="overflow-hidden">
-                <h3 class="font-display font-bold text-sm text-[#1E293B] group-hover:text-[#0D9488] transition-colors truncate">
+                <h3 class="font-display font-bold text-sm text-[#132247] group-hover:text-[#1D4ED8] transition-colors truncate">
                   {c.name}
                 </h3>
-                <p class="text-[11px] text-[#1E293B]/60 line-clamp-1">
+                <p class="text-[11px] text-[#475569] line-clamp-1">
                   {c.shortDescription}
                 </p>
               </div>

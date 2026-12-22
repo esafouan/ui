@@ -68,9 +68,9 @@
 }
 
 .card-interactive:hover {
-  border-color: var(--color-primary, #0D9488);
+  border-color: var(--color-secondary, #1D4ED8);
   transform: translateY(-2px);
-  box-shadow: var(--shadow-card-hover, 0 8px 24px rgba(15, 23, 42, 0.08));
+  box-shadow: var(--shadow-card-hover, 0 8px 24px rgba(19, 34, 71, 0.08));
 }
 
 .card-interactive:focus-visible {
@@ -167,8 +167,8 @@
 .form-input:focus,
 .form-textarea:focus {
   outline: none;
-  border-color: var(--color-primary, #0D9488);
-  box-shadow: 0 0 0 3px rgba(54, 92, 75, 0.2);
+  border-color: var(--color-secondary, #1D4ED8);
+  box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.16);
 }
 
 /* --------------------------------------------------------------------------
@@ -189,12 +189,50 @@
 }
 
 .content a {
-  color: var(--color-primary, #0D9488);
+  color: var(--color-secondary, #1D4ED8);
   text-decoration: underline;
   text-underline-offset: 3px;
   transition: color var(--transition-fast, 150ms ease);
 }
 
 .content a:hover {
-  color: var(--color-primary-hover, #0F766E);
+  color: var(--color-primary, #FF5C4D);
+}
+
+/* --------------------------------------------------------------------------
+   7. Poshap-Inspired Dialog & Modal Transitions
+   -------------------------------------------------------------------------- */
+@keyframes wdDialogIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes wdBackdropIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+dialog[open].wd-modal {
+  animation: wdDialogIn 260ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+dialog[open].wd-modal::backdrop {
+  animation: wdBackdropIn 220ms ease forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  dialog[open].wd-modal,
+  dialog[open].wd-modal::backdrop {
+    animation: none;
+  }
 }

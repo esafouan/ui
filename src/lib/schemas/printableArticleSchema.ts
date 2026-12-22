@@ -131,7 +131,7 @@ export const printableArticleSchema = z.object({
   subcategory: z.string().optional(),
   subcategories: z.array(z.string()).default([]),
   tags: z.array(z.string()).default([]),
-  profileStyle: z.enum(["clean-educational", "playful-farm", "default"]).default("default"),
+  profileStyle: z.enum(["clean-educational", "playful-farm", "playful-holiday", "default"]).default("default"),
   ctaTitle: z.string().optional(),
   ctaDescription: z.string().optional(),
   downloadButton: z.string().optional(),

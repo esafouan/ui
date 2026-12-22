@@ -3,9 +3,9 @@ import Base from "@/layouts/Base.astro";
 import Breadcrumbs from "@/components/Breadcrumbs.astro";
 import ArticleGrid from "@/components/ArticleGrid.astro";
 import Icon from "@/components/Icon.astro";
-import DecorativeShape from "@/components/DecorativeShape.astro";
 import type { CategoryConfig, Subcategory } from "@/config/categories";
 import { formatWorksheetsHeading } from "@/lib/utils/printableMeta";
+import { withAssetVersion } from "@/lib/utils/imageUrl";
 import { getLocaleFromPath, localizePath, type Locale } from "@/i18n/locales";
 import { getUI } from "@/i18n/ui";
 import config from "@/config/config.json";
@@ -50,6 +50,12 @@ const metaDescription = fullMeta.length <= 155 ? fullMeta : `${fullMeta.slice(0,
 const fallbackPrintables = allPrintables
   .filter((p) => p.data.category === category.slug || p.data.category?.includes(category.slug))
   .slice(0, 3);
+
+const heroPreviewImage =
+  articles[0]?.data?.featuredImage?.src || category.illustration || category.featuredImage || "";
+const heroPreviewAlt =
+  articles[0]?.data?.title ? `${articles[0].data.title} preview` : `${subcategory.name} preview`;
+const catBadgeColor = category.badgeColor || "#1D4ED8";
 
 // BreadcrumbList JSON-LD Schema
 const breadcrumbSchema = {
@@ -103,70 +109,106 @@ const collectionSchema = {
     <script is:inline type="application/ld+json" set:html={JSON.stringify(collectionSchema)} />
   </Fragment>
 
-  <div class="w-full bg-[#FAFBFD] pb-24">
+  <div class="w-full bg-[#FFF9F2] pb-24">
     
-    <!-- Hero Header -->
-    <section class="bg-[#F1F5F9] border-b border-[#E2E8F0] pt-8 pb-14 md:py-16 relative overflow-hidden">
-      <!-- Decorative background doodles -->
-      <div class="absolute top-8 left-8 opacity-25 pointer-events-none hidden sm:block">
-        <DecorativeShape name="cloud" size="w-20 h-12" color="#5EEAD4" />
-      </div>
-      <div class="absolute bottom-6 right-10 opacity-30 pointer-events-none hidden md:block">
-        <DecorativeShape name="flower" size="w-14 h-14" color="#FDE68A" />
-      </div>
-
+    <!-- Modern Category-Matched Hero Header -->
+    <section
+      class="border-b pt-8 pb-14 md:py-16 relative overflow-hidden"
+      style={`background-color: ${category.accentColor || "#F2F6FF"}; border-color: ${category.borderColor || "#BFDBFE"};`}
+    >
       <div class="container mx-auto px-4 md:px-8 max-w-5xl relative z-10">
         <Breadcrumbs items={breadcrumbs} />
 
-        <div class="mt-4 max-w-3xl">
-          <div class="flex flex-wrap items-center gap-2 mb-3">
-            <a
-              href={localizedCategoryUrl}
-              class="inline-flex items-center gap-1.5 bg-white text-[#0D9488] font-mono text-xs font-bold uppercase tracking-wider px-3.5 py-1.5 rounded-full shadow-2xs hover:bg-[#FAFBFD] transition-colors"
-            >
-              <Icon name={category.icon} class="w-3.5 h-3.5 text-[#0D9488]" />
-              <span>{category.name}</span>
-            </a>
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center mt-4">
+          <div class="md:col-span-8">
+            <div class="flex flex-wrap items-center gap-2 mb-3.5">
+              <a
+                href={localizedCategoryUrl}
+                class="inline-flex items-center gap-1.5 bg-white text-[#132247] font-mono text-xs font-bold uppercase tracking-wider px-3.5 py-1.5 rounded-full shadow-xs border border-[#E2E8F0] hover:border-[#1D4ED8] transition-colors"
+              >
+                <span style={`color: ${catBadgeColor};`}>
+                  <Icon name={category.icon} class="w-3.5 h-3.5" />
+                </span>
+                <span>{category.name}</span>
+              </a>
 
-            {subcategory.status === "available" ? (
-              <span class="inline-flex items-center gap-1 text-[11px] font-mono font-bold bg-[#0D9488] text-white px-3 py-1 rounded-full shadow-2xs">
-                <span>Active Curriculum</span>
+              {articles.length > 0 ? (
+                <span
+                  class="inline-flex items-center gap-1.5 text-[11px] font-mono font-bold text-white px-3.5 py-1.5 rounded-full shadow-xs"
+                  style={`background-color: ${catBadgeColor};`}
+                >
+                  <span>{articles.length} {articles.length === 1 ? ui.common.pack : ui.common.packs}</span>
+                </span>
+              ) : subcategory.status === "available" ? (
+                <span class="inline-flex items-center gap-1 text-[11px] font-mono font-bold bg-[#1D4ED8] text-white px-3.5 py-1.5 rounded-full shadow-xs">
+                  <span>{ui.common.printReady}</span>
+                </span>
+              ) : (
+                <span class="inline-flex items-center gap-1 text-[11px] font-mono font-bold bg-white/90 text-[#475569] px-3.5 py-1.5 rounded-full border border-[#E2E8F0]">
+                  <span>In Development</span>
+                </span>
+              )}
+            </div>
+
+            <h1 class="font-display font-bold text-3xl sm:text-4xl lg:text-5xl text-[#132247] leading-tight mb-4">
+              {subcategory.name}
+            </h1>
+
+            <p class="text-base sm:text-lg text-[#475569] leading-relaxed max-w-2xl mb-6">
+              {subcategory.description}
+            </p>
+
+            <!-- Crisp Value Proposition Chips -->
+            <div class="flex flex-wrap items-center gap-2.5 text-xs font-bold text-[#132247]">
+              <span class="inline-flex items-center gap-1.5 bg-white px-3.5 py-1.5 rounded-full border border-[#E2E8F0] shadow-2xs">
+                <svg class="w-4 h-4 text-[#10B981] shrink-0" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+                  <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+                </svg>
+                100% Free Print-Ready
               </span>
-            ) : (
-              <span class="inline-flex items-center gap-1 text-[11px] font-mono font-bold bg-[#F1F5F9] text-[#1E293B]/80 px-3 py-1 rounded-full border border-[#E2E8F0]">
-                <span>In Development</span>
+              <span class="inline-flex items-center gap-1.5 bg-white px-3.5 py-1.5 rounded-full border border-[#E2E8F0] shadow-2xs">
+                <svg class="w-4 h-4 text-[#10B981] shrink-0" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+                  <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+                </svg>
+                US Letter (8.5 × 11 in)
               </span>
-            )}
+              <span class="inline-flex items-center gap-1.5 bg-white px-3.5 py-1.5 rounded-full border border-[#E2E8F0] shadow-2xs">
+                <svg class="w-4 h-4 text-[#10B981] shrink-0" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+                  <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+                </svg>
+                Ink-Friendly Clean Outlines
+              </span>
+            </div>
           </div>
 
-          <h1 class="font-display font-bold text-3xl sm:text-4xl lg:text-5xl text-[#1E293B] mb-4">
-            {subcategory.name}
-          </h1>
-
-          <p class="text-base sm:text-lg text-[#1E293B]/85 leading-relaxed mb-6">
-            {subcategory.description}
-          </p>
-
-          <!-- Key Value Proposition Highlights -->
-          <div class="flex flex-wrap items-center gap-2 sm:gap-4 text-xs font-bold text-[#1E293B]">
-            <span class="flex items-center gap-1.5 bg-white/80 px-3 py-1.5 rounded-full border border-[#E2E8F0]">
-              <svg class="w-4 h-4 text-[#0D9488]" fill="currentColor" viewBox="0 0 20 20">
-                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
-              </svg>
-              100% Free Print-Ready
-            </span>
-            <span class="flex items-center gap-1.5 bg-white/80 px-3 py-1.5 rounded-full border border-[#E2E8F0]">
-              <svg class="w-4 h-4 text-[#0D9488]" fill="currentColor" viewBox="0 0 20 20">
-                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
-              </svg>
-              US Letter (8.5 × 11 in)
-            </span>
-            <span class="flex items-center gap-1.5 bg-white/80 px-3 py-1.5 rounded-full border border-[#E2E8F0]">
-              <svg class="w-4 h-4 text-[#0D9488]" fill="currentColor" viewBox="0 0 20 20">
-                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
-              </svg>
-              Ink-Friendly Clean Outlines
-            </span>
+          <!-- Right Visual Showcase Card -->
+          <div class="md:col-span-4 flex justify-center">
+            <div
+              class="w-full max-w-[250px] aspect-square rounded-[28px] bg-white overflow-hidden shadow-md border-2 p-3 flex items-center justify-center hover:scale-[1.02] transition-transform"
+              style={`border-color: ${category.borderColor || "#BFDBFE"};`}
+            >
+              {heroPreviewImage ? (
+                <img
+                  src={withAssetVersion(heroPreviewImage)}
+                  alt={heroPreviewAlt}
+                  class="w-full h-full object-contain rounded-2xl"
+                  width="360"
+                  height="360"
+                  loading="eager"
+                  decoding="async"
+                />
+              ) : (
+                <div class="flex flex-col items-center justify-center text-center p-4">
+                  <div
+                    class="w-16 h-16 rounded-2xl flex items-center justify-center mb-2"
+                    style={`background-color: ${category.accentColor || "#F2F6FF"}; color: ${catBadgeColor};`}
+                  >
+                    <Icon name={subcategory.icon || category.icon} class="w-8 h-8" />
+                  </div>
+                  <span class="font-display font-bold text-base text-[#132247]">{subcategory.name}</span>
+                </div>
+              )}
+            </div>
           </div>
         </div>
       </div>
@@ -180,14 +222,17 @@ const collectionSchema = {
         <section id="published-worksheets">
           <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 mb-8 pb-3 border-b border-[#E2E8F0]">
             <div>
-              <span class="text-xs font-bold font-mono uppercase tracking-widest text-[#0D9488]">
+              <span class="text-xs font-bold font-mono uppercase tracking-widest text-[#FF5C4D]">
                 {ui.article.freePrintablePack}
               </span>
-              <h2 class="font-display font-bold text-2xl sm:text-3xl text-[#1E293B] mt-0.5">
+              <h2 class="font-display font-bold text-2xl sm:text-3xl text-[#132247] mt-0.5">
                 {locale === "en" ? formatWorksheetsHeading(subcategory.name) : subcategory.name}
               </h2>
             </div>
-            <span class="text-xs font-mono font-bold text-white bg-[#0D9488] px-3.5 py-1.5 rounded-full shadow-xs">
+            <span
+              class="text-xs font-mono font-bold text-white px-3.5 py-1.5 rounded-full shadow-xs"
+              style={`background-color: ${catBadgeColor};`}
+            >
               {articles.length} {articles.length === 1 ? ui.common.pack : ui.common.packs}
             </span>
           </div>
@@ -195,14 +240,17 @@ const collectionSchema = {
           <ArticleGrid articles={articles} columns={3} />
         </section>
       ) : (
-        <section class="p-8 md:p-12 rounded-[20px] bg-white border border-[#E2E8F0] shadow-xs text-center">
-          <div class="w-16 h-16 rounded-2xl bg-[#F1F5F9] flex items-center justify-center mx-auto mb-4 text-[#0D9488]">
-            <Icon name={subcategory.icon || category.icon} class="w-8 h-8 text-[#0D9488]" />
+        <section class="p-8 md:p-12 rounded-[24px] bg-white border-2 border-[#E2E8F0] shadow-xs text-center">
+          <div
+            class="w-16 h-16 rounded-2xl flex items-center justify-center mx-auto mb-4"
+            style={`background-color: ${category.accentColor || "#F2F6FF"}; color: ${catBadgeColor};`}
+          >
+            <Icon name={subcategory.icon || category.icon} class="w-8 h-8" />
           </div>
-          <h2 class="font-display font-bold text-2xl md:text-3xl text-[#1E293B] mb-2">
+          <h2 class="font-display font-bold text-2xl md:text-3xl text-[#132247] mb-2">
             {subcategory.name}
           </h2>
-          <p class="text-sm md:text-base text-[#1E293B]/80 max-w-lg mx-auto leading-relaxed mb-6">
+          <p class="text-sm md:text-base text-[#475569] max-w-lg mx-auto leading-relaxed mb-6">
             {ui.category.noSubcategoryPacks}
           </p>
           <div class="flex flex-wrap items-center justify-center gap-3">
@@ -216,7 +264,7 @@ const collectionSchema = {
 
           {fallbackPrintables.length > 0 && (
             <div class="mt-12 pt-8 border-t border-[#E2E8F0] text-left">
-              <h3 class="font-display font-bold text-xl text-[#1E293B] mb-6 text-center">
+              <h3 class="font-display font-bold text-xl text-[#132247] mb-6 text-center">
                 {ui.category.popularAcrossSite}
               </h3>
               <ArticleGrid articles={fallbackPrintables} columns={3} />
@@ -229,10 +277,10 @@ const collectionSchema = {
       {otherSubcategories.length > 0 && (
         <section id="other-themes">
           <div class="mb-6">
-            <span class="text-xs font-bold font-mono uppercase tracking-widest text-[#0D9488]">
+            <span class="text-xs font-bold font-mono uppercase tracking-widest text-[#1D4ED8]">
               {ui.category.popularInCategory}
             </span>
-            <h2 class="font-display font-bold text-2xl sm:text-3xl text-[#1E293B] mt-1">
+            <h2 class="font-display font-bold text-2xl sm:text-3xl text-[#132247] mt-1">
               {ui.category.exploreSubcategories}
             </h2>
           </div>
@@ -241,34 +289,37 @@ const collectionSchema = {
             {otherSubcategories.map((sub) => (
               <a
                 href={localizePath(`${category.url}${sub.slug}/`, locale)}
-                class="group p-5 rounded-[18px] bg-white border border-[#E2E8F0] hover:border-[#0D9488] shadow-xs hover:shadow-md hover:-translate-y-1 transition-all flex flex-col justify-between"
+                class="group p-5 rounded-[20px] bg-white border-2 border-[#E2E8F0] hover:border-[#1D4ED8] shadow-xs hover:shadow-md hover:-translate-y-1 transition-all flex flex-col justify-between"
               >
                 <div>
                   <div class="flex items-center justify-between mb-3">
-                    <div class="w-9 h-9 rounded-lg bg-[#F1F5F9] text-[#0D9488] flex items-center justify-center group-hover:scale-110 transition-transform">
-                      <Icon name={sub.icon || category.icon} class="w-5 h-5 text-[#0D9488]" />
+                    <div
+                      class="w-10 h-10 rounded-xl flex items-center justify-center group-hover:scale-110 transition-transform"
+                      style={`background-color: ${category.accentColor || "#F2F6FF"}; color: ${catBadgeColor};`}
+                    >
+                      <Icon name={sub.icon || category.icon} class="w-5 h-5" />
                     </div>
                     {sub.status === "available" ? (
-                      <span class="badge badge-sage text-[10px] py-0.5 px-2.5">
+                      <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-[#ECFDF5] text-[#059669] border border-[#10B981]/25 text-[10px] font-bold uppercase tracking-wider">
                         Available
                       </span>
                     ) : (
-                      <span class="badge badge-beige text-[10px] py-0.5 px-2.5 text-[#1E293B]/60 font-mono">
+                      <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-[#F1F5F9] text-[#475569] text-[10px] font-mono font-bold">
                         Coming Soon
                       </span>
                     )}
                   </div>
-                  <h3 class="font-display font-bold text-lg text-[#1E293B] group-hover:text-[#0D9488] transition-colors mb-1.5">
+                  <h3 class="font-display font-bold text-lg text-[#132247] group-hover:text-[#1D4ED8] transition-colors mb-1.5">
                     {sub.name}
                   </h3>
-                  <p class="text-xs text-[#1E293B]/75 leading-relaxed">
+                  <p class="text-xs text-[#475569] leading-relaxed">
                     {sub.description}
                   </p>
                 </div>
 
-                <div class="pt-4 mt-4 border-t border-[#E2E8F0]/60 flex items-center justify-between text-xs font-bold text-[#0D9488]">
+                <div class="pt-4 mt-4 border-t border-[#E2E8F0]/60 flex items-center justify-between text-xs font-bold text-[#1D4ED8]">
                   <span>{ui.common.viewAndPrint} &rarr;</span>
-                  <span class="text-[#1E293B]/50 font-normal font-mono">{ui.common.printReady}</span>
+                  <span class="text-[#64748B] font-normal font-mono">{ui.common.printReady}</span>
                 </div>
               </a>
             ))}
@@ -278,32 +329,32 @@ const collectionSchema = {
 
       <!-- Pedagogical & Teacher Guidance (shown alongside published worksheets) -->
       {articles.length > 0 && (
-        <section class="p-6 md:p-8 rounded-[20px] bg-white border border-[#E2E8F0] shadow-xs space-y-4">
+        <section class="p-6 md:p-8 rounded-[24px] bg-white border-2 border-[#E2E8F0] shadow-xs space-y-4">
           <div class="flex items-center gap-3">
-            <div class="w-10 h-10 rounded-xl bg-[#F1F5F9] text-[#0D9488] flex items-center justify-center shrink-0">
-              <Icon name="pencil" class="w-5 h-5 text-[#0D9488]" />
+            <div class="w-10 h-10 rounded-xl bg-[#FFF4EF] text-[#FF5C4D] border border-[#FF5C4D]/20 flex items-center justify-center shrink-0">
+              <Icon name="pencil" class="w-5 h-5" />
             </div>
             <div>
-              <h3 class="font-display font-bold text-xl text-[#1E293B] m-0">
+              <h3 class="font-display font-bold text-xl text-[#132247] m-0">
                 Tips for Using {subcategory.name} at Home &amp; School
               </h3>
-              <p class="text-xs text-[#1E293B]/70 mt-0.5 m-0">
+              <p class="text-xs text-[#475569] mt-0.5 m-0">
                 Ideas for engaging little hands and reinforcing early learning milestones.
               </p>
             </div>
           </div>
 
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2 text-xs sm:text-sm text-[#1E293B]/80 leading-relaxed">
-            <div class="p-4 rounded-xl bg-[#FAFBFD] border border-[#E2E8F0]">
-              <strong class="text-[#1E293B] font-display block mb-1">Print on Heavy Paper</strong>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2 text-xs sm:text-sm text-[#475569] leading-relaxed">
+            <div class="p-4 rounded-xl bg-[#FFF9F2] border border-[#F3E8D8]">
+              <strong class="text-[#132247] font-display block mb-1">Print on Heavy Paper</strong>
               <p>For cutting, painting, or heavy coloring, 28 lb to 65 lb paper prevents marker bleed and makes cutting lines easier for little fingers.</p>
             </div>
-            <div class="p-4 rounded-xl bg-[#FAFBFD] border border-[#E2E8F0]">
-              <strong class="text-[#1E293B] font-display block mb-1">Make Reusable Tracing Centers</strong>
+            <div class="p-4 rounded-xl bg-[#F2F6FF] border border-[#DBEAFE]">
+              <strong class="text-[#132247] font-display block mb-1">Make Reusable Tracing Centers</strong>
               <p>Slip pages into transparent dry-erase pouches so children can practice lines, letters, or matching over and over with washable dry-erase markers.</p>
             </div>
-            <div class="p-4 rounded-xl bg-[#FAFBFD] border border-[#E2E8F0]">
-              <strong class="text-[#1E293B] font-display block mb-1">Focus on Progress, Not Perfection</strong>
+            <div class="p-4 rounded-xl bg-[#ECFDF5] border border-[#D1FAE5]">
+              <strong class="text-[#132247] font-display block mb-1">Focus on Progress, Not Perfection</strong>
               <p>Celebrate scissors grip, curiosity, and effort rather than cutting exactly along the dotted lines. Early motor confidence flourishes with encouragement.</p>
             </div>
           </div>

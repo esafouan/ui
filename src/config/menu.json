@@ -1,39 +1,34 @@
 {
   "main": [
     {
-      "name": "Animal Printables",
-      "url": "/animal-printables/",
+      "name": "Toilet Roll Crafts",
+      "url": "/toilet-roll-crafts/",
       "hasChildren": true,
       "children": [
-        { "name": "Farm Animal Worksheets", "url": "/animal-printables/farm-animal-worksheets/" },
-        { "name": "Dinosaur Worksheets", "url": "/animal-printables/dinosaur-worksheets/" },
-        { "name": "Ocean Animal Worksheets", "url": "/animal-printables/ocean-animal-worksheets/" },
-        { "name": "Animal Coloring Pages", "url": "/animal-printables/animal-coloring-pages/" },
-        { "name": "Animal Matching Activities", "url": "/animal-printables/animal-matching-activities/" }
+        { "name": "Animal Toilet Roll Crafts", "url": "/toilet-roll-crafts/animal-toilet-roll-crafts/" },
+        { "name": "Dinosaur Toilet Roll Crafts", "url": "/toilet-roll-crafts/dinosaur-toilet-roll-crafts/" },
+        { "name": "Christmas & Winter Crafts", "url": "/toilet-roll-crafts/christmas-winter-toilet-roll-crafts/" },
+        { "name": "Valentine Toilet Roll Crafts", "url": "/toilet-roll-crafts/valentine-toilet-roll-crafts/" }
       ]
     },
     {
-      "name": "Fine Motor Activities",
-      "url": "/fine-motor-activities/",
+      "name": "Paper & Cut-Paste",
+      "url": "/paper-crafts/",
       "hasChildren": true,
       "children": [
-        { "name": "Cutting Practice Worksheets", "url": "/fine-motor-activities/cutting-practice-worksheets/" },
-        { "name": "Scissor Skills", "url": "/fine-motor-activities/scissor-skills/" },
-        { "name": "Tracing Worksheets", "url": "/fine-motor-activities/tracing-worksheets/" },
-        { "name": "Pre-Writing Activities", "url": "/fine-motor-activities/pre-writing-activities/" },
-        { "name": "Cut and Paste Worksheets", "url": "/fine-motor-activities/cut-and-paste-worksheets/" }
+        { "name": "Paper Plate Crafts", "url": "/paper-crafts/paper-plate-crafts/" },
+        { "name": "Cut and Paste Crafts", "url": "/paper-crafts/cut-and-paste-crafts/" },
+        { "name": "Easy Paper Crafts", "url": "/paper-crafts/easy-paper-crafts/" }
       ]
     },
     {
-      "name": "Alphabet & Numbers",
-      "url": "/alphabet-and-numbers/",
+      "name": "Coloring & Color By #",
+      "url": "/coloring-pages/",
       "hasChildren": true,
       "children": [
-        { "name": "Alphabet Worksheets", "url": "/alphabet-and-numbers/alphabet-worksheets/" },
-        { "name": "Letter Tracing", "url": "/alphabet-and-numbers/letter-tracing/" },
-        { "name": "Number Tracing", "url": "/alphabet-and-numbers/number-tracing/" },
-        { "name": "Counting Worksheets", "url": "/alphabet-and-numbers/counting-worksheets/" },
-        { "name": "Number Recognition", "url": "/alphabet-and-numbers/number-recognition/" }
+        { "name": "Color By Number", "url": "/coloring-pages/color-by-number/" },
+        { "name": "Animal Coloring Pages", "url": "/coloring-pages/animal-coloring-pages/" },
+        { "name": "Holiday Coloring Pages", "url": "/coloring-pages/holiday-coloring-pages/" }
       ]
     },
     {
@@ -41,91 +36,49 @@
       "url": "/preschool-worksheets/",
       "hasChildren": true,
       "children": [
-        { "name": "Matching Worksheets", "url": "/preschool-worksheets/matching-worksheets/" },
-        { "name": "Sorting Activities", "url": "/preschool-worksheets/sorting-activities/" },
+        { "name": "Matching & Sorting", "url": "/preschool-worksheets/matching-worksheets/" },
         { "name": "Shapes & Patterns", "url": "/preschool-worksheets/shapes-and-patterns/" },
         { "name": "Visual Recognition", "url": "/preschool-worksheets/visual-recognition/" },
         { "name": "Early Learning Activities", "url": "/preschool-worksheets/early-learning-activities/" }
       ]
     },
     {
-      "name": "Coloring & Crafts",
-      "url": "/coloring-and-crafts/",
+      "name": "Tracing, ABC & 123",
+      "url": "/alphabet-and-numbers/",
       "hasChildren": true,
       "children": [
-        { "name": "Preschool Coloring Pages", "url": "/coloring-and-crafts/preschool-coloring-pages/" },
-        { "name": "Printable Crafts", "url": "/coloring-and-crafts/printable-crafts/" },
-        { "name": "Cut and Paste Crafts", "url": "/coloring-and-crafts/cut-and-paste-crafts/" },
-        { "name": "Easy Paper Crafts", "url": "/coloring-and-crafts/easy-paper-crafts/" }
+        { "name": "Alphabet Tracing", "url": "/alphabet-and-numbers/alphabet-worksheets/" },
+        { "name": "Number Tracing", "url": "/alphabet-and-numbers/number-tracing/" },
+        { "name": "Counting Worksheets", "url": "/alphabet-and-numbers/counting-worksheets/" },
+        { "name": "Pre-Writing & Fine Motor", "url": "/alphabet-and-numbers/pre-writing-activities/" }
       ]
     },
     {
-      "name": "Seasonal Activities",
+      "name": "Holidays & Seasons",
       "url": "/seasonal-activities/",
       "hasChildren": true,
       "children": [
         { "name": "Christmas Printables", "url": "/seasonal-activities/christmas-printables/" },
-        { "name": "Halloween Worksheets", "url": "/seasonal-activities/halloween-worksheets/" },
-        { "name": "Easter Activities", "url": "/seasonal-activities/easter-activities/" },
-        { "name": "Valentine's Day Printables", "url": "/seasonal-activities/valentines-day-printables/" },
-        { "name": "Spring & Summer Activities", "url": "/seasonal-activities/spring-and-summer-activities/" }
+        { "name": "Winter Crafts & Sheets", "url": "/seasonal-activities/winter-activities/" },
+        { "name": "Valentine's Day Printables", "url": "/seasonal-activities/valentines-day-printables/" }
       ]
     }
   ],
   "footer": [
-    {
-      "name": "Animal Printables",
-      "url": "/animal-printables/"
-    },
-    {
-      "name": "Fine Motor Activities",
-      "url": "/fine-motor-activities/"
-    },
-    {
-      "name": "Alphabet & Numbers",
-      "url": "/alphabet-and-numbers/"
-    },
-    {
-      "name": "Preschool Worksheets",
-      "url": "/preschool-worksheets/"
-    },
-    {
-      "name": "Coloring & Crafts",
-      "url": "/coloring-and-crafts/"
-    },
-    {
-      "name": "Seasonal Activities",
-      "url": "/seasonal-activities/"
-    },
-    {
-      "name": "About Wondoodle",
-      "url": "/about/"
-    },
-    {
-      "name": "Contact",
-      "url": "/contact/"
-    }
+    { "name": "Toilet Roll Crafts", "url": "/toilet-roll-crafts/" },
+    { "name": "Paper & Cut-Paste", "url": "/paper-crafts/" },
+    { "name": "Coloring & Color By #", "url": "/coloring-pages/" },
+    { "name": "Preschool Worksheets", "url": "/preschool-worksheets/" },
+    { "name": "Tracing, ABC & 123", "url": "/alphabet-and-numbers/" },
+    { "name": "Holidays & Seasons", "url": "/seasonal-activities/" },
+    { "name": "About Wondoodle", "url": "/about/" },
+    { "name": "Contact", "url": "/contact/" }
   ],
   "legal": [
-    {
-      "name": "Privacy Policy",
-      "url": "/privacy-policy/"
-    },
-    {
-      "name": "Terms of Use",
-      "url": "/terms-of-use/"
-    },
-    {
-      "name": "Disclaimer",
-      "url": "/disclaimer/"
-    },
-    {
-      "name": "Copyright & DMCA",
-      "url": "/copyright-and-dmca/"
-    },
-    {
-      "name": "Affiliate Disclosure",
-      "url": "/affiliate-disclosure/"
-    }
+    { "name": "Privacy Policy", "url": "/privacy-policy/" },
+    { "name": "Terms of Use", "url": "/terms-of-use/" },
+    { "name": "Disclaimer", "url": "/disclaimer/" },
+    { "name": "Copyright & DMCA", "url": "/copyright-and-dmca/" },
+    { "name": "Affiliate Disclosure", "url": "/affiliate-disclosure/" }
   ]
 }

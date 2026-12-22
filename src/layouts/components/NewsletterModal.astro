@@ -16,15 +16,16 @@ const ui = getUI(locale);
 <dialog
   id="newsletter-modal"
   data-submitting-label={ui.popup.submittingBtn}
-  class="bg-white rounded-[28px] p-0 backdrop:bg-[#0F172A]/65 backdrop:backdrop-blur-xs shadow-2xl w-[94vw] max-w-2xl border border-[#E2E8F0] m-auto overflow-hidden"
+  class="wd-modal bg-white rounded-[26px] p-0 backdrop:bg-[#132247]/65 backdrop:backdrop-blur-[3px] shadow-[0_30px_80px_rgba(19,34,71,0.38)] w-[94vw] max-w-[780px] border-2 border-[#E2E8F0] m-auto overflow-hidden"
   aria-modal="true"
   aria-labelledby="newsletter-modal-title"
 >
   <div class="relative grid grid-cols-1 md:grid-cols-12">
+    {/* Poshap-Style Circular Close Button */}
     <button
       id="close-modal"
       type="button"
-      class="absolute top-3.5 right-3.5 z-30 w-9 h-9 flex items-center justify-center rounded-full bg-white/95 border border-[#E2E8F0] text-[#1E293B] hover:bg-[#F1F5F9] transition-colors focus:outline-none focus:ring-2 focus:ring-[#0D9488] shadow-xs cursor-pointer"
+      class="absolute top-3.5 right-3.5 z-30 w-10 h-10 flex items-center justify-center rounded-full bg-white/95 border border-[#E2E8F0] text-[#132247] hover:bg-[#FF5C4D] hover:text-white hover:border-[#FF5C4D] transition-colors focus:outline-none focus:ring-2 focus:ring-[#1D4ED8] shadow-sm cursor-pointer"
       aria-label={ui.article.modalClose}
     >
       <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
@@ -32,80 +33,103 @@ const ui = getUI(locale);
       </svg>
     </button>
 
-    {/* Left / Top Visual Worksheet Stack (Matches Site Hero Pattern) */}
-    <div class="md:col-span-5 bg-gradient-to-br from-[#F0FDFA] via-[#FEF9C3]/70 to-[#EFF6FF] border-b md:border-b-0 md:border-r border-[#E2E8F0] p-5 sm:p-6 flex flex-col items-center justify-center relative overflow-hidden">
-      <div class="mb-3 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FEF9C3] border border-[#FDE047] text-[#854D0E] text-[11px] font-mono font-bold uppercase tracking-wider shadow-2xs">
-        <Icon name="sparkle" class="w-3.5 h-3.5 text-[#D97706]" />
+    {/* Left Column: Poshap-Inspired Cobalt Doodle Showcase + Tilted Polaroid Worksheets */}
+    <div
+      class="md:col-span-5 bg-[#1D4ED8] p-6 sm:p-7 flex flex-col items-center justify-center relative overflow-hidden"
+      style={`background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='130' height='130' viewBox='0 0 130 130'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='.14' stroke-width='2.1' stroke-linejoin='round'%3E%3Cpath transform='translate(14 18) rotate(-25)' d='M0 0h26v8H0zM26 0l8 4-8 4M5 0v8'/%3E%3Cpath transform='translate(78 88) rotate(24)' d='M0 0h26v8H0zM26 0l8 4-8 4M5 0v8'/%3E%3Cpath d='M98 16l3 6 6.5.9-4.7 4.5 1.1 6.6-5.9-3.1-5.9 3.1 1.1-6.6-4.7-4.5 6.5-.9z'/%3E%3Cpath d='M24 96c-3.5-3.5-9.5 0-6 5.2l6 6 6-6c3.5-5.2-2.5-8.7-6-5.2z'/%3E%3C/g%3E%3C/svg%3E");`}
+    >
+      {/* Tilted Sunshine Burst Tag */}
+      <div class="mb-4 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#FFD166] text-[#132247] -rotate-2 font-display font-bold text-xs uppercase tracking-wider shadow-md border border-[#F59E0B]/30">
+        <Icon name="sparkle" class="w-3.5 h-3.5 text-[#132247]" />
         <span>{ui.popup.packLabel}</span>
       </div>
 
-      {/* Fanned Real Worksheet Previews */}
-      <div class="relative flex items-center justify-center w-full max-w-[230px] sm:max-w-[250px] py-2">
-        <div class="w-[42%] -mr-6 -rotate-6 rounded-xl bg-white p-1.5 border border-[#E2E8F0] shadow-md">
-          <img
-            src={withAssetVersion("/images/content/farm-animal-matching-worksheets/previews/page-1.webp")}
-            alt="Farm animal matching worksheet preview"
-            class="w-full aspect-[8.5/11] object-contain rounded-lg bg-white"
-            width="240"
-            height="310"
-            loading="lazy"
-            decoding="async"
-          />
-        </div>
-        <div class="w-[50%] z-10 rounded-xl bg-white p-1.5 border-2 border-[#99F6E4] shadow-xl">
-          <img
-            src={withAssetVersion("/images/content/number-tracing-worksheets/previews/page-1.webp")}
-            alt="Number tracing 1 to 10 worksheet preview"
-            class="w-full aspect-[8.5/11] object-contain rounded-lg bg-white"
-            width="280"
-            height="362"
-            loading="lazy"
-            decoding="async"
-          />
-        </div>
-        <div class="w-[42%] -ml-6 rotate-6 rounded-xl bg-white p-1.5 border border-[#E2E8F0] shadow-md">
-          <img
-            src={withAssetVersion("/images/content/farm-animal-coloring-pages/previews/page-1.webp")}
-            alt="Farm animal coloring page preview"
-            class="w-full aspect-[8.5/11] object-contain rounded-lg bg-white"
-            width="240"
-            height="310"
-            loading="lazy"
-            decoding="async"
-          />
-        </div>
+      {/* Fanned Polaroid Craft & Printable Showcase */}
+      <div class="relative flex items-center justify-center w-full max-w-[270px] sm:max-w-[285px] py-2">
+        <figure class="w-[38%] -mr-5 -rotate-6 rounded-xl bg-white p-1.5 pb-2 border border-white/90 shadow-lg m-0">
+          <div class="w-full aspect-[4/5] rounded-lg bg-[#F2F6FF] overflow-hidden flex items-center justify-center p-1">
+            <img
+              src={withAssetVersion("/images/content/build-a-brontosaurus-dinosaur-toilet-roll-craft/featured.webp")}
+              alt="Brontosaurus dinosaur toilet roll craft"
+              class="w-full h-full object-contain"
+              width="240"
+              height="300"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+          <figcaption class="font-display italic text-[10px] font-bold text-[#132247] text-center mt-1 leading-none">
+            Crafts
+          </figcaption>
+        </figure>
+
+        <figure class="w-[46%] z-10 rounded-xl bg-white p-1.5 pb-2.5 border-[3px] border-[#FFD166] shadow-2xl m-0">
+          <div class="w-full aspect-[4/5] rounded-lg bg-[#FFF4EF] overflow-hidden flex items-center justify-center p-1">
+            <img
+              src={withAssetVersion("/images/content/baby-penguin-cut-and-paste-craft/featured.webp")}
+              alt="Baby penguin cut and paste craft"
+              class="w-full h-full object-contain"
+              width="280"
+              height="350"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+          <figcaption class="font-display italic text-[11px] font-bold text-[#FF5C4D] text-center mt-1 leading-none">
+            Cut &amp; Paste
+          </figcaption>
+        </figure>
+
+        <figure class="w-[38%] -ml-5 rotate-6 rounded-xl bg-white p-1.5 pb-2 border border-white/90 shadow-lg m-0">
+          <div class="w-full aspect-[4/5] rounded-lg bg-[#FFFDFB] overflow-hidden flex items-center justify-center">
+            <img
+              src={withAssetVersion("/images/content/number-tracing-worksheets/featured.webp")}
+              alt="Number tracing preschool worksheet"
+              class="w-full h-full object-cover object-top"
+              width="240"
+              height="300"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+          <figcaption class="font-display italic text-[10px] font-bold text-[#132247] text-center mt-1 leading-none">
+            Worksheets
+          </figcaption>
+        </figure>
       </div>
 
-      <div class="mt-3 flex flex-wrap items-center justify-center gap-1.5 text-[10px] font-mono font-bold text-[#1E293B]">
-        <span class="px-2.5 py-1 rounded-full bg-white/95 border border-[#E2E8F0] shadow-2xs">
+      <div class="mt-4 flex flex-wrap items-center justify-center gap-2 text-[11px] font-bold text-[#132247]">
+        <span class="px-3 py-1 rounded-full bg-white shadow-sm">
           {ui.common.usLetter}
         </span>
-        <span class="px-2.5 py-1 rounded-full bg-white/95 border border-[#E2E8F0] text-[#0D9488] shadow-2xs">
+        <span class="px-3 py-1 rounded-full bg-[#F2F6FF] text-[#1D4ED8] shadow-sm">
           {ui.common.inkFriendly}
         </span>
       </div>
     </div>
 
-    {/* Right Column: Free Offer + Form */}
+    {/* Right Column: Bold Free Offer + Form */}
     <div class="md:col-span-7 p-6 sm:p-8 flex flex-col justify-center bg-white">
       <div id="newsletter-modal-body">
-        <span class="inline-flex items-center gap-1.5 font-mono text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-[#F0FDFA] text-[#0D9488] border border-[#99F6E4] mb-3">
+        <span class="inline-flex items-center gap-1.5 font-display text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-[#FFF4EF] text-[#FF5C4D] border border-[#FF5C4D]/25 mb-2.5">
           {ui.popup.badge}
         </span>
 
-        <h3 id="newsletter-modal-title" class="font-display font-bold text-2xl sm:text-[26px] text-[#1E293B] leading-tight mb-2">
+        <h3 id="newsletter-modal-title" class="font-display font-bold text-2xl sm:text-[28px] text-[#132247] leading-[1.15] mb-2">
           {ui.popup.title}
         </h3>
         <p class="text-sm text-[#475569] leading-relaxed mb-4">
           {ui.popup.subtitle}
         </p>
 
-        <ul class="space-y-1.5 mb-5 text-xs font-medium text-[#1E293B]">
+        <ul class="space-y-2 mb-5 text-[13px] font-medium text-[#132247]">
           {ui.popup.freeBullets.map((item) => (
-            <li class="flex items-center gap-2">
-              <svg class="w-4 h-4 text-[#0D9488] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
-              </svg>
+            <li class="flex items-start gap-2.5">
+              <span class="w-5 h-5 rounded-full bg-[#10B981]/15 text-[#059669] flex items-center justify-center shrink-0 mt-0.5">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.75" d="M5 13l4 4L19 7" />
+                </svg>
+              </span>
               <span>{item}</span>
             </li>
           ))}
@@ -115,7 +139,7 @@ const ui = getUI(locale);
           <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="sr-only" />
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
             <div>
-              <label for="popup-first-name" class="block text-[10px] font-bold font-mono text-[#1E293B]/75 uppercase tracking-wider mb-1">
+              <label for="popup-first-name" class="block text-[11px] font-bold text-[#475569] uppercase tracking-wider mb-1">
                 {ui.popup.firstNameLabel}
               </label>
               <input
@@ -123,12 +147,12 @@ const ui = getUI(locale);
                 name="firstName"
                 id="popup-first-name"
                 autocomplete="given-name"
-                class="w-full bg-[#FAFBFD] border border-[#E2E8F0] rounded-xl px-3.5 py-2.5 text-sm text-[#1E293B] placeholder-[#64748B] focus:outline-none focus:ring-2 focus:ring-[#0D9488] focus:border-transparent"
+                class="w-full bg-[#FFFDFB] border-2 border-[#CBD5E1] rounded-xl px-3.5 py-2.5 text-sm font-medium text-[#132247] placeholder-[#64748B] focus:outline-none focus:border-[#1D4ED8] focus:ring-3 focus:ring-[#1D4ED8]/15 transition-all"
                 placeholder={ui.popup.firstNamePlaceholder}
               />
             </div>
             <div>
-              <label for="popup-email" class="block text-[10px] font-bold font-mono text-[#1E293B]/75 uppercase tracking-wider mb-1">
+              <label for="popup-email" class="block text-[11px] font-bold text-[#475569] uppercase tracking-wider mb-1">
                 {ui.popup.emailLabel}
               </label>
               <input
@@ -137,7 +161,7 @@ const ui = getUI(locale);
                 id="popup-email"
                 required
                 autocomplete="email"
-                class="w-full bg-[#FAFBFD] border border-[#E2E8F0] rounded-xl px-3.5 py-2.5 text-sm text-[#1E293B] placeholder-[#64748B] focus:outline-none focus:ring-2 focus:ring-[#0D9488] focus:border-transparent"
+                class="w-full bg-[#FFFDFB] border-2 border-[#CBD5E1] rounded-xl px-3.5 py-2.5 text-sm font-medium text-[#132247] placeholder-[#64748B] focus:outline-none focus:border-[#1D4ED8] focus:ring-3 focus:ring-[#1D4ED8]/15 transition-all"
                 placeholder={ui.popup.emailPlaceholder}
               />
             </div>
@@ -147,17 +171,17 @@ const ui = getUI(locale);
 
           <button
             type="submit"
-            class="w-full bg-[#0D9488] hover:bg-[#0F766E] text-white font-display font-bold text-base py-3.5 px-6 rounded-full shadow-md hover:shadow-lg transition-all cursor-pointer disabled:opacity-60"
+            class="w-full bg-[#FF5C4D] hover:bg-[#E04436] text-white font-display font-bold text-lg py-3.5 px-6 rounded-full shadow-[0_8px_20px_rgba(255,92,77,0.32)] hover:shadow-[0_10px_24px_rgba(255,92,77,0.4)] hover:-translate-y-0.5 transition-all cursor-pointer disabled:opacity-60"
           >
             {ui.popup.submitBtn} &rarr;
           </button>
 
-          <div class="flex flex-wrap items-center justify-between gap-2 pt-1 text-[11px] text-[#64748B]">
-            <span>{ui.popup.privacyNote} <a href="/privacy-policy/" class="underline hover:text-[#1E293B]">{ui.footer.privacyShort}</a></span>
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-1 text-[11.5px] text-[#64748B]">
+            <span>{ui.popup.privacyNote} <a href="/privacy-policy/" class="underline hover:text-[#132247]">{ui.footer.privacyShort}</a></span>
             <button
               type="button"
               id="newsletter-dismiss-btn"
-              class="font-semibold text-[#475569] hover:text-[#1E293B] underline underline-offset-2 cursor-pointer"
+              class="font-semibold text-[#475569] hover:text-[#132247] underline underline-offset-2 cursor-pointer"
             >
               {ui.popup.dismissBtn}
             </button>
@@ -167,17 +191,17 @@ const ui = getUI(locale);
 
       {/* Success View */}
       <div id="newsletter-success" class="hidden flex-col items-center justify-center py-6 text-center space-y-3">
-        <div class="w-14 h-14 bg-[#F0FDFA] text-[#0D9488] border border-[#99F6E4] rounded-full flex items-center justify-center">
-          <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+        <div class="w-16 h-16 bg-[#10B981]/15 text-[#059669] border-2 border-[#10B981]/30 rounded-full flex items-center justify-center shadow-xs">
+          <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
           </svg>
         </div>
-        <h3 class="font-display text-2xl font-bold text-[#1E293B] m-0">{ui.popup.successTitle}</h3>
+        <h3 class="font-display text-2xl font-bold text-[#132247] m-0">{ui.popup.successTitle}</h3>
         <p class="text-sm text-[#475569] max-w-sm m-0">{ui.popup.successBody}</p>
         <button
           type="button"
           id="newsletter-success-close"
-          class="mt-2 btn btn-primary text-sm px-6 py-2.5 cursor-pointer"
+          class="mt-2 bg-[#FF5C4D] hover:bg-[#E04436] text-white font-display font-bold rounded-full text-sm px-6 py-2.5 shadow-sm cursor-pointer transition-colors"
         >
           {ui.popup.closeBtn}
         </button>

@@ -1,17 +1,9 @@
 import { getCollection } from "astro:content";
-import { getArticlesForCategory } from "@/config/categories";
+import { getArticlesForCategory, getArticlesForSubcategory } from "@/config/categories";
 import { getLocalizedCategories } from "@/i18n/categories";
 import type { Locale } from "@/i18n/locales";
 import { isPrintableForLocale, isPrintablePublished } from "@/lib/utils/contentFilters";
 import { getCategorySlug } from "@/lib/utils/categoryMap";
-
-function normalizeSlug(str: string): string {
-  return (str || "")
-    .toLowerCase()
-    .replace(/[^a-z0-9]/g, "-")
-    .replace(/-+/g, "-")
-    .replace(/^-|-$/g, "");
-}
 
 /**
  * Generates static route definitions for articles, print views, and subcategories for a locale.
@@ -65,12 +57,7 @@ export async function buildCategorySlugProps(locale: Locale, isDev: boolean) {
   for (const cat of categories) {
     const catArticles = getArticlesForCategory(cat.slug, printables);
     for (const sub of cat.subcategories) {
-      const subArticles = catArticles.filter((article) => {
-        const artSub = normalizeSlug(article.data.subcategory || "");
-        const artSubs = (article.data.subcategories || []).map((s: string) => normalizeSlug(s));
-        const artCat = normalizeSlug(article.data.category);
-        return artSub === sub.slug || artSubs.includes(sub.slug) || artCat === sub.slug;
-      });
+      const subArticles = getArticlesForSubcategory(sub.slug, catArticles);
 
       subcategoryPaths.push({
         category: cat.slug,

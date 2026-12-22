@@ -5,19 +5,19 @@
 
 :root {
   /* ------------------------------------------------------------------------
-     1. Brand Color Tokens (Clean White & Playful Pastel)
+     1. Brand Color Tokens (Coral, Cobalt & Sunshine)
      ------------------------------------------------------------------------ */
-  --color-cream: #FAFBFD;
-  --color-beige: #F1F5F9;
-  --color-dark-green: #0D9488;
-  --color-dark-green-hover: #0F766E;
-  --color-sage: #5EEAD4;
-  --color-sage-dark: #2DD4BF;
-  --color-yellow: #FDE68A;
-  --color-yellow-dark: #FBBF24;
-  --color-coral: #FB7185;
-  --color-coral-dark: #F43F5E;
-  --color-dark: #1E293B;
+  --color-cream: #FFF9F2;
+  --color-beige: #F2F6FF;
+  --color-dark-green: #1D4ED8;
+  --color-dark-green-hover: #1E40AF;
+  --color-sage: #10B981;
+  --color-sage-dark: #059669;
+  --color-yellow: #FFD166;
+  --color-yellow-dark: #F59E0B;
+  --color-coral: #FF5C4D;
+  --color-coral-dark: #E04436;
+  --color-dark: #132247;
   --color-dark-subtle: #475569;
   --color-white: #FFFFFF;
 
@@ -28,11 +28,11 @@
   --color-surface: var(--color-white);
   --color-surface-alt: var(--color-beige);
   --color-border: #E2E8F0;
-  --color-border-hover: #5EEAD4;
-  --color-primary: var(--color-dark-green);
-  --color-primary-hover: var(--color-dark-green-hover);
-  --color-secondary: var(--color-sage);
-  --color-secondary-hover: var(--color-sage-dark);
+  --color-border-hover: #93C5FD;
+  --color-primary: var(--color-coral);
+  --color-primary-hover: var(--color-coral-dark);
+  --color-secondary: var(--color-dark-green);
+  --color-secondary-hover: var(--color-dark-green-hover);
   --color-accent: var(--color-yellow);
   --color-text: var(--color-dark);
   --color-text-light: var(--color-dark-subtle);
@@ -86,7 +86,7 @@
      ------------------------------------------------------------------------ */
   --transition-fast: 150ms cubic-bezier(0.16, 1, 0.3, 1);
   --transition-base: 220ms cubic-bezier(0.16, 1, 0.3, 1);
-  --focus-ring: 0 0 0 2px var(--color-cream), 0 0 0 4px var(--color-sage);
+  --focus-ring: 0 0 0 2px var(--color-cream), 0 0 0 4px var(--color-secondary);
 }
 
 /* Base HTML & Body */

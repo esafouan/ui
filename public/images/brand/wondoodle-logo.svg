@@ -1,31 +1,22 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 250 50" width="250" height="50" fill="none">
-  <!-- Doodle Pencil &amp; Sparkle Icon -->
-  <g transform="translate(6, 7)">
-    <!-- Playful curl under pencil -->
-    <path d="M4 30 C12 36, 26 34, 28 26 C30 18, 20 16, 22 8" stroke="#F3CB72" stroke-width="3" stroke-linecap="round" fill="none" />
-    
-    <!-- Pencil Body (Angled) -->
-    <g transform="translate(14, 2) rotate(25)">
-      <!-- Eraser -->
-      <rect x="0" y="0" width="8" height="6" rx="2" fill="#E99580" />
-      <!-- Ferrule (metal band) -->
-      <rect x="0" y="6" width="8" height="2.5" fill="#DCECF3" />
-      <!-- Wood barrel -->
-      <rect x="0" y="8.5" width="8" height="15" fill="#F3CB72" />
-      <!-- Wood sharpened tip -->
-      <polygon points="0,23.5 8,23.5 4,29" fill="#F5EBDD" />
-      <!-- Lead tip -->
-      <polygon points="2,26.5 6,26.5 4,29" fill="#0D9488" />
+  <!-- Playful Craft Pencil Badge -->
+  <g transform="translate(4, 5)">
+    <rect width="40" height="40" rx="12" fill="#FF5C4D" />
+    <path d="M9 28 C14 32, 24 30, 25 24 C26 19, 19 17, 21 12" stroke="#FFD166" stroke-width="2.5" stroke-linecap="round" fill="none" />
+    <g transform="translate(18, 7) rotate(25)">
+      <rect x="0" y="0" width="7" height="5" rx="1.5" fill="#FFE4E6" />
+      <rect x="0" y="5" width="7" height="2.5" fill="#E2E8F0" />
+      <rect x="0" y="7.5" width="7" height="12" fill="#FFD166" />
+      <polygon points="0,19.5 7,19.5 3.5,24.5" fill="#FFFDF9" />
+      <polygon points="2,22 5,22 3.5,24.5" fill="#132247" />
     </g>
-
-    <!-- Tiny Star Sparkle -->
-    <path d="M33 5 L34.5 9 L38.5 10.5 L34.5 12 L33 16 L31.5 12 L27.5 10.5 L31.5 9 Z" fill="#FBBF24" />
+    <path d="M32 6 L33.2 9.2 L36.5 10.5 L33.2 11.8 L32 15 L30.8 11.8 L27.5 10.5 L30.8 9.2 Z" fill="#FFD166" />
   </g>
 
-  <!-- Brand Typography -->
-  <text x="56" y="34" font-family="'Fredoka', 'Nunito', 'Segoe UI', system-ui, sans-serif" font-weight="700" font-size="29" fill="#1E293B" letter-spacing="-0.5">Won</text>
-  <text x="116" y="34" font-family="'Fredoka', 'Nunito', 'Segoe UI', system-ui, sans-serif" font-weight="600" font-size="29" fill="#0D9488" letter-spacing="-0.5">doodle</text>
+  <!-- Cohesive 2-Tone Brand Typography -->
+  <text x="54" y="34" font-family="'Fredoka', 'Nunito', 'Segoe UI', system-ui, sans-serif" font-weight="700" font-size="29" fill="#132247" letter-spacing="-0.5">Won</text>
+  <text x="114" y="34" font-family="'Fredoka', 'Nunito', 'Segoe UI', system-ui, sans-serif" font-weight="700" font-size="29" fill="#FF5C4D" letter-spacing="-0.5">doodle</text>
 
-  <!-- Playful dotted doodle accent under "doodle" -->
-  <path d="M120 40 Q160 44 205 39" stroke="#FB7185" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="0.5 4" fill="none" />
+  <!-- Sunshine Marker Underline Accent -->
+  <path d="M117 40 Q158 44 203 39" stroke="#FFD166" stroke-width="3" stroke-linecap="round" fill="none" />
 </svg>

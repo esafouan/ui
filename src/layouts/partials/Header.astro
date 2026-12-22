@@ -2,7 +2,7 @@
 import Logo from "@/components/Logo.astro";
 import Icon from "@/components/Icon.astro";
 import { IoSearch, IoClose, IoMenu } from "react-icons/io5";
-import { getLocalizedCategories } from "@/i18n/categories";
+import { getPrimaryLocalizedCategories } from "@/i18n/categories";
 import {
   getLocaleFromPath,
   LOCALE_META,
@@ -20,24 +20,38 @@ const { locale: explicitLocale } = Astro.props;
 const locale = explicitLocale ?? getLocaleFromPath(Astro.url.pathname);
 const ui = getUI(locale);
 const currentPath = Astro.url.pathname.endsWith("/") ? Astro.url.pathname : `${Astro.url.pathname}/`;
-const mainMenu = getLocalizedCategories(locale).map((cat) => ({
+const NAV_SHORT_LABELS: Record<string, string> = {
+  "toilet-roll-crafts": "Toilet Roll",
+  "paper-crafts": "Paper Crafts",
+  "coloring-pages": "Coloring",
+  "preschool-worksheets": "Preschool",
+  "alphabet-and-numbers": "ABC & 123",
+  "seasonal-activities": "Holidays",
+};
+
+const mainMenu = getPrimaryLocalizedCategories(locale).map((cat) => ({
   name: cat.name,
+  shortName: locale === "en" ? (NAV_SHORT_LABELS[cat.slug] || cat.name) : cat.name,
+  slug: cat.slug,
+  icon: cat.icon,
+  badgeColor: cat.badgeColor || "#1D4ED8",
+  accentColor: cat.accentColor || "#F2F6FF",
   url: localizePath(cat.url, locale),
   hasChildren: cat.subcategories.length > 0,
   children: cat.subcategories.map((sub) => ({
     name: sub.name,
+    icon: sub.icon || cat.icon,
     url: localizePath(`${cat.url}${sub.slug}/`, locale),
   })),
 }));
 ---
 
 <header class="w-full bg-white/95 backdrop-blur-md border-b border-[#E2E8F0] sticky top-0 z-40 transition-shadow duration-200">
-  
-  {/* Top Announcement Bar - Vertically Centered & Responsive */}
-  <div class="w-full bg-gradient-to-r from-[#EFF6FF] via-[#F0FDFA] to-[#FEFCE8] text-[#1E293B] border-b border-[#E2E8F0] text-xs font-semibold leading-normal">
+  {/* Top Announcement Bar */}
+  <div class="w-full bg-[#FFF9F2] text-[#132247] border-b border-[#F3E8D8] text-xs font-semibold leading-normal">
     <div class="w-full max-w-[1600px] 2xl:max-w-[1720px] mx-auto px-4 sm:px-6 lg:px-8 py-1.5 min-h-[34px] flex items-center justify-between gap-3">
       <div class="flex items-center gap-2 text-left min-w-0">
-        <Icon name="sparkle" class="w-3.5 h-3.5 text-[#FB7185] shrink-0 animate-pulse inline-block" />
+        <Icon name="sparkle" class="w-3.5 h-3.5 text-[#FF5C4D] shrink-0 inline-block" />
         <span class="truncate sm:overflow-visible">
           <span class="hidden md:inline">{ui.header.barDesktop}</span>
           <span class="hidden sm:inline md:hidden">{ui.header.barTablet}</span>
@@ -45,24 +59,21 @@ const mainMenu = getLocalizedCategories(locale).map((cat) => ({
         </span>
       </div>
       <div class="hidden sm:flex items-center gap-2 text-xs font-medium shrink-0">
-        <span class="text-[#0D9488] font-bold">•</span>
-        <span class="font-bold text-[#1E293B]">{ui.header.barRight}</span>
+        <span class="text-[#1D4ED8] font-bold">•</span>
+        <span class="font-bold text-[#132247]">{ui.header.barRight}</span>
       </div>
     </div>
   </div>
 
-  {/* Main Navbar */}
+  {/* Main Sticky Navbar */}
   <div class="w-full">
-    <div class="w-full max-w-[1600px] 2xl:max-w-[1720px] mx-auto px-4 sm:px-6 lg:px-8 h-14 sm:h-16 flex items-center justify-between gap-3">
-      
-      {/* Left Cluster: Logo + Desktop Navigation */}
-      <div class="flex items-center gap-3 xl:gap-5 2xl:gap-7 min-w-0">
-        
-        {/* Mobile Toggle Button (Visible on < 1280px) */}
+    <div class="w-full max-w-[1600px] 2xl:max-w-[1720px] mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+      {/* Left Cluster: Mobile Toggle + Logo + Desktop Navigation */}
+      <div class="flex items-center gap-3 xl:gap-5 min-w-0">
         <button
           id="mobile-menu-toggle"
           type="button"
-          class="xl:hidden p-2 text-[#1E293B] hover:text-[#0F172A] hover:bg-[#F1F5F9] rounded-xl transition-colors shrink-0 cursor-pointer"
+          class="xl:hidden p-2 text-[#132247] hover:bg-[#F2F6FF] rounded-xl transition-colors shrink-0 cursor-pointer"
           aria-label="Toggle navigation menu"
           aria-expanded="false"
           aria-controls="mobile-nav"
@@ -71,15 +82,14 @@ const mainMenu = getLocalizedCategories(locale).map((cat) => ({
           <IoClose id="icon-close" className="w-6 h-6 hidden" />
         </button>
 
-        {/* Brand Logo */}
         <div class="shrink-0 flex items-center">
-          <Logo locale={locale} imgClass="h-7.5 sm:h-8.5 xl:h-9 w-auto object-contain" />
+          <Logo locale={locale} imgClass="h-8 sm:h-9 w-auto object-contain" />
         </div>
 
-        {/* Desktop Navigation (6 Main Categories, strictly single line) */}
+        {/* Desktop Navigation (6 Optimized Categories with Crisp Vector Icons) */}
         <nav
           id="desktop-nav"
-          class="hidden xl:flex items-center gap-1 xl:gap-1.5 2xl:gap-2 font-heading text-[#1E293B]"
+          class="hidden xl:flex items-center gap-0.5 font-heading text-[#132247]"
           aria-label="Main Navigation"
         >
           {mainMenu.map((item) => (
@@ -87,12 +97,16 @@ const mainMenu = getLocalizedCategories(locale).map((cat) => ({
               <div class="relative group">
                 <a
                   href={item.url}
-                  class="inline-flex items-center gap-1 px-2.5 py-1.5 xl:px-3 2xl:px-3.5 rounded-full text-[13px] xl:text-[13.5px] 2xl:text-[14px] font-bold text-[#1E293B] hover:bg-[#F1F5F9] hover:text-[#0F172A] transition-colors whitespace-nowrap"
+                  class="inline-flex items-center gap-1 px-2 py-1.5 2xl:px-2.5 rounded-full text-[12.5px] 2xl:text-[13px] font-bold text-[#132247] hover:bg-[#F2F6FF] hover:text-[#1D4ED8] transition-colors whitespace-nowrap"
                   aria-haspopup="true"
                 >
-                  <span>{item.name}</span>
+                  <span style={`color: ${item.badgeColor}`}>
+                    <Icon name={item.icon} class="w-3.5 h-3.5 shrink-0" />
+                  </span>
+                  <span class="2xl:hidden">{item.shortName}</span>
+                  <span class="hidden 2xl:inline">{item.name}</span>
                   <svg
-                    class="w-3.5 h-3.5 text-[#1E293B]/70 group-hover:rotate-180 group-focus-within:rotate-180 transition-transform duration-200 origin-center shrink-0"
+                    class="w-3 h-3 text-[#64748B] group-hover:rotate-180 group-focus-within:rotate-180 transition-transform duration-200 origin-center shrink-0"
                     fill="none"
                     stroke="currentColor"
                     viewBox="0 0 24 24"
@@ -102,26 +116,33 @@ const mainMenu = getLocalizedCategories(locale).map((cat) => ({
                   </svg>
                 </a>
 
-                {/* Dropdown Menu */}
                 <div class="absolute top-full left-0 pt-2 hidden group-hover:block group-focus-within:block z-50">
-                  <div class="bg-white rounded-2xl border border-[#E2E8F0] shadow-xl p-2.5 min-w-[240px] animate-fadeIn">
-                    <div class="px-3 py-1.5 text-[11px] font-mono font-bold uppercase tracking-wider text-[#0D9488] border-b border-[#E2E8F0]/60 mb-1">
-                      {item.name}
+                  <div class="bg-white rounded-2xl border-2 border-[#E2E8F0] shadow-xl p-2.5 min-w-[250px] animate-fadeIn">
+                    <div
+                      class="px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider rounded-lg mb-1.5 flex items-center gap-2"
+                      style={`background-color: ${item.accentColor}; color: ${item.badgeColor};`}
+                    >
+                      <Icon name={item.icon} class="w-3.5 h-3.5 shrink-0" />
+                      <span>{item.name}</span>
                     </div>
                     <div class="space-y-0.5">
                       {item.children.map((sub) => (
                         <a
                           href={sub.url}
-                          class="block px-3 py-1.5 rounded-lg text-xs font-semibold text-[#1E293B] hover:bg-[#F1F5F9] hover:text-[#0F172A] transition-colors whitespace-nowrap"
+                          class="flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-semibold text-[#132247] hover:bg-[#F2F6FF] hover:text-[#1D4ED8] transition-colors whitespace-nowrap"
                         >
-                          {sub.name}
+                          <span style={`color: ${item.badgeColor}`}>
+                            <Icon name={sub.icon} class="w-3.5 h-3.5 shrink-0" />
+                          </span>
+                          <span>{sub.name}</span>
                         </a>
                       ))}
                     </div>
-                    <div class="pt-1.5 mt-1.5 border-t border-[#E2E8F0]/60">
+                    <div class="pt-1.5 mt-1.5 border-t border-[#E2E8F0]/70">
                       <a
                         href={item.url}
-                        class="block px-3 py-1.5 text-xs font-bold text-[#0D9488] hover:text-[#0F172A] transition-colors"
+                        class="block px-3 py-1.5 text-xs font-bold hover:underline transition-colors"
+                        style={`color: ${item.badgeColor};`}
                       >
                         {ui.header.browseAllPrefix} {item.name} &rarr;
                       </a>
@@ -132,19 +153,20 @@ const mainMenu = getLocalizedCategories(locale).map((cat) => ({
             ) : (
               <a
                 href={item.url}
-                class="inline-flex items-center px-2.5 py-1.5 xl:px-3 2xl:px-3.5 rounded-full text-[13px] xl:text-[13.5px] 2xl:text-[14px] font-bold text-[#1E293B] hover:bg-[#F1F5F9] hover:text-[#0F172A] transition-colors whitespace-nowrap"
+                class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-[13px] font-bold text-[#132247] hover:bg-[#F2F6FF] transition-colors whitespace-nowrap"
               >
-                {item.name}
+                <Icon name={item.icon} class="w-4 h-4 shrink-0" />
+                <span>{item.name}</span>
               </a>
             )
           ))}
         </nav>
       </div>
 
-      {/* Right Cluster: Language Switcher + Search Button */}
+      {/* Right Cluster: Language Switcher + Coral Search Pill */}
       <div class="flex items-center gap-2 shrink-0">
         <div
-          class="hidden sm:inline-flex items-center rounded-full border border-[#E2E8F0] bg-[#FAFBFD] p-0.5 text-[11px] font-mono font-bold"
+          class="hidden sm:inline-flex items-center rounded-full border border-[#E2E8F0] bg-[#FFF9F2] p-0.5 text-[11px] font-bold"
           role="group"
           aria-label={ui.header.languageLabel}
         >
@@ -153,8 +175,8 @@ const mainMenu = getLocalizedCategories(locale).map((cat) => ({
               href={localizePath(currentPath, loc)}
               class={`px-2 py-1 rounded-full transition-colors ${
                 loc === locale
-                  ? "bg-[#0D9488] text-white"
-                  : "text-[#1E293B]/75 hover:text-[#0F172A] hover:bg-white"
+                  ? "bg-[#132247] text-white"
+                  : "text-[#475569] hover:text-[#132247] hover:bg-white"
               }`}
               hreflang={LOCALE_META[loc].htmlLang}
               aria-current={loc === locale ? "page" : undefined}
@@ -165,45 +187,104 @@ const mainMenu = getLocalizedCategories(locale).map((cat) => ({
           ))}
         </div>
 
-        <a
-          href={localizePath("/search/", locale)}
-          class="inline-flex items-center justify-center gap-2 min-w-[40px] min-h-[40px] px-2.5 sm:px-3.5 py-2 rounded-full border border-[#E2E8F0] bg-[#FAFBFD] text-[#1E293B] hover:border-[#5EEAD4] hover:bg-[#F1F5F9] text-xs sm:text-sm font-bold transition-all shadow-xs shrink-0"
+        <button
+          id="header-search-toggle"
+          type="button"
+          class="inline-flex items-center justify-center gap-1.5 min-w-[40px] min-h-[40px] px-3 sm:px-4 py-2 rounded-full bg-[#FF5C4D] hover:bg-[#E04436] text-white text-xs sm:text-sm font-bold transition-all shadow-xs shrink-0 cursor-pointer"
           aria-label={ui.header.searchAria}
+          aria-expanded="false"
+          aria-controls="header-search-popover"
         >
-          <IoSearch className="w-4 h-4 text-[#1E293B] shrink-0" />
+          <IoSearch className="w-4 h-4 text-white shrink-0" />
           <span class="hidden sm:inline">{ui.header.search}</span>
-        </a>
+        </button>
       </div>
-
     </div>
 
-    {/* Accessible Mobile Navigation Drawer (< 1280px) */}
+    {/* Poshap-Inspired Floating Pill Search Overlay */}
+    <div
+      id="header-search-popover"
+      hidden
+      class="absolute left-1/2 -translate-x-1/2 top-[calc(100%-6px)] w-[min(680px,92vw)] z-50 px-4 py-4 sm:px-5 rounded-[24px] bg-white border-2 border-[#E2E8F0] shadow-[0_20px_50px_rgba(19,34,71,0.2)] animate-fadeIn"
+      role="dialog"
+      aria-label={ui.header.searchAria}
+    >
+      <div class="flex items-center gap-2">
+        <form
+          action={localizePath("/search/", locale)}
+          method="get"
+          class="flex-1 flex items-center gap-1.5 p-1.5 rounded-full border-2 border-[#CBD5E1] bg-[#FFFDFB] focus-within:border-[#1D4ED8] focus-within:ring-3 focus-within:ring-[#1D4ED8]/15 transition-all"
+        >
+          <IoSearch className="w-4 h-4 text-[#64748B] ml-3 shrink-0" />
+          <input
+            id="header-search-input"
+            type="search"
+            name="q"
+            placeholder={ui.header.searchPlaceholder}
+            class="flex-1 min-w-0 bg-transparent border-0 px-2 py-2 text-sm sm:text-[15px] font-medium text-[#132247] placeholder-[#64748B] focus:outline-none focus-visible:outline-none focus:ring-0"
+            style="outline: none; box-shadow: none;"
+          />
+          <button
+            type="submit"
+            class="h-10 px-5 rounded-full bg-[#1D4ED8] hover:bg-[#1E40AF] text-white font-display font-bold text-sm transition-colors cursor-pointer shrink-0"
+          >
+            {ui.header.search}
+          </button>
+        </form>
+        <button
+          id="header-search-close"
+          type="button"
+          class="w-10 h-10 rounded-full bg-[#FFF9F2] border border-[#E2E8F0] text-[#132247] hover:bg-[#FF5C4D] hover:text-white hover:border-[#FF5C4D] flex items-center justify-center transition-colors cursor-pointer shrink-0"
+          aria-label={ui.article.modalClose}
+        >
+          <IoClose className="w-5 h-5" />
+        </button>
+      </div>
+
+      <div class="mt-3 flex flex-wrap items-center gap-1.5 text-xs">
+        <span class="font-bold text-[#64748B] mr-1">{ui.home.popularSearches}</span>
+        {[
+          { label: ui.home.tagTracing, q: "tracing" },
+          { label: ui.home.tagNumbers, q: "counting" },
+          { label: ui.home.tagAnimals, q: "farm" },
+          { label: ui.home.tagColoring, q: "coloring" },
+          { label: ui.home.tagShapes, q: "shapes" },
+        ].map((chip) => (
+          <a
+            href={`${localizePath("/search/", locale)}?q=${encodeURIComponent(chip.q)}`}
+            class="px-3 py-1 rounded-full bg-[#F2F6FF] hover:bg-[#FFD166] text-[#132247] font-semibold transition-colors"
+          >
+            {chip.label}
+          </a>
+        ))}
+      </div>
+    </div>
+
+    {/* Mobile Navigation Drawer (< 1280px) */}
     <div
       id="mobile-nav"
       class="hidden xl:hidden border-t border-[#E2E8F0] bg-white px-4 sm:px-6 py-4 shadow-lg animate-fadeIn max-h-[calc(100dvh-96px)] overflow-y-auto"
     >
-      {/* Mobile Search Form */}
       <div class="mb-4">
         <form action={localizePath("/search/", locale)} method="get" class="relative flex items-center">
           <input
             type="search"
             name="q"
             placeholder={ui.header.searchPlaceholder}
-            class="w-full px-4 py-2.5 pl-10 rounded-xl border border-[#E2E8F0] bg-[#FAFBFD] text-xs sm:text-sm text-[#1E293B] placeholder-[#1E293B]/50 focus:outline-hidden focus:border-[#0D9488]"
+            class="w-full px-4 py-2.5 pl-10 rounded-xl border border-[#E2E8F0] bg-[#FFF9F2] text-xs sm:text-sm text-[#132247] placeholder-[#64748B] focus:outline-hidden focus:border-[#1D4ED8]"
           />
-          <IoSearch className="w-4 h-4 text-[#1E293B]/60 absolute left-3 pointer-events-none" />
+          <IoSearch className="w-4 h-4 text-[#64748B] absolute left-3 pointer-events-none" />
         </form>
       </div>
 
-      {/* Mobile Language Switcher */}
-      <div class="mb-4 flex items-center justify-between gap-2 px-2 py-2 rounded-xl bg-[#FAFBFD] border border-[#E2E8F0]">
-        <span class="text-xs font-semibold text-[#1E293B]/75">{ui.header.languageLabel}</span>
-        <div class="flex items-center gap-1 text-[11px] font-mono font-bold">
+      <div class="mb-4 flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-[#F2F6FF] border border-[#BFDBFE]">
+        <span class="text-xs font-semibold text-[#132247]">{ui.header.languageLabel}</span>
+        <div class="flex items-center gap-1 text-[11px] font-bold">
           {SUPPORTED_LOCALES.map((loc) => (
             <a
               href={localizePath(currentPath, loc)}
               class={`px-2 py-1 rounded-lg transition-colors ${
-                loc === locale ? "bg-[#0D9488] text-white" : "bg-white text-[#1E293B] border border-[#E2E8F0]"
+                loc === locale ? "bg-[#132247] text-white" : "bg-white text-[#132247] border border-[#E2E8F0]"
               }`}
               hreflang={LOCALE_META[loc].htmlLang}
             >
@@ -215,24 +296,30 @@ const mainMenu = getLocalizedCategories(locale).map((cat) => ({
 
       <div class="flex flex-col gap-1 font-heading max-h-[70vh] overflow-y-auto">
         {mainMenu.map((item) => (
-          <div class="py-1 border-b border-[#E2E8F0]/50 last:border-none">
+          <div class="py-1 border-b border-[#E2E8F0]/60 last:border-none">
             <a
               href={item.url}
-              class="flex items-center justify-between px-3 py-2 rounded-xl text-sm sm:text-base font-bold text-[#1E293B] hover:bg-[#FAFBFD] transition-colors min-h-[44px]"
+              class="flex items-center justify-between px-3 py-2 rounded-xl text-sm sm:text-base font-bold text-[#132247] hover:bg-[#F2F6FF] transition-colors min-h-[44px]"
             >
-              <span>{item.name}</span>
+              <span class="flex items-center gap-2">
+                <span style={`color: ${item.badgeColor}`}>
+                  <Icon name={item.icon} class="w-4 h-4" />
+                </span>
+                <span>{item.name}</span>
+              </span>
               {item.hasChildren && (
-                <span class="text-xs font-mono text-[#0D9488] font-semibold">{ui.header.view} &rarr;</span>
+                <span class="text-xs font-bold" style={`color: ${item.badgeColor}`}>{ui.header.view} &rarr;</span>
               )}
             </a>
             {item.hasChildren && item.children && (
-              <div class="pl-4 pr-2 pb-2 pt-0.5 grid grid-cols-1 gap-1">
+              <div class="pl-5 pr-2 pb-2 pt-0.5 grid grid-cols-1 gap-1">
                 {item.children.map((sub) => (
                   <a
                     href={sub.url}
-                    class="block px-3 py-1.5 rounded-lg text-xs font-medium text-[#1E293B]/80 hover:text-[#1E293B] hover:bg-[#FAFBFD] transition-colors min-h-[36px] flex items-center"
+                    class="flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-medium text-[#475569] hover:text-[#132247] hover:bg-[#FFF9F2] transition-colors min-h-[36px]"
                   >
-                    • {sub.name}
+                    <span class="w-1.5 h-1.5 rounded-full" style={`background-color: ${item.badgeColor}`}></span>
+                    <span>{sub.name}</span>
                   </a>
                 ))}
               </div>
@@ -240,9 +327,9 @@ const mainMenu = getLocalizedCategories(locale).map((cat) => ({
           </div>
         ))}
 
-        <div class="pt-3 mt-1 border-t border-[#E2E8F0] flex items-center justify-between text-xs font-bold text-[#1E293B]/70 px-3">
-          <a href={localizePath("/about/", locale)} class="hover:text-[#1E293B]">{ui.header.aboutLink}</a>
-          <a href={localizePath("/contact/", locale)} class="hover:text-[#1E293B]">{ui.header.contactLink}</a>
+        <div class="pt-3 mt-1 border-t border-[#E2E8F0] flex items-center justify-between text-xs font-bold text-[#475569] px-3">
+          <a href={localizePath("/about/", locale)} class="hover:text-[#132247]">{ui.header.aboutLink}</a>
+          <a href={localizePath("/contact/", locale)} class="hover:text-[#132247]">{ui.header.contactLink}</a>
         </div>
       </div>
     </div>
@@ -257,7 +344,6 @@ const mainMenu = getLocalizedCategories(locale).map((cat) => ({
 
       if (!toggleBtn || !mobileNav) return;
 
-      // Remove any existing click handler to prevent double firing
       toggleBtn.onclick = function(e) {
         e.preventDefault();
         const isHidden = mobileNav.classList.contains("hidden");
@@ -282,6 +368,64 @@ const mainMenu = getLocalizedCategories(locale).map((cat) => ({
           toggleBtn.setAttribute("aria-expanded", "false");
         };
       });
+
+      const searchToggle = document.getElementById("header-search-toggle");
+      const searchPopover = document.getElementById("header-search-popover");
+      const searchClose = document.getElementById("header-search-close");
+      const searchInput = document.getElementById("header-search-input");
+
+      if (searchToggle && searchPopover && searchPopover.dataset.bound !== "true") {
+        searchPopover.dataset.bound = "true";
+
+        const setSearchOpen = function(open) {
+          searchPopover.hidden = !open;
+          searchToggle.setAttribute("aria-expanded", open ? "true" : "false");
+          if (open) {
+            window.setTimeout(function() {
+              if (searchInput && typeof searchInput.focus === "function") searchInput.focus();
+            }, 30);
+          }
+        };
+
+        searchToggle.addEventListener("click", function(e) {
+          e.preventDefault();
+          setSearchOpen(searchPopover.hidden);
+        });
+
+        searchClose?.addEventListener("click", function() {
+          setSearchOpen(false);
+          searchToggle.focus();
+        });
+
+        if (!window.__wdHeaderSearchDocBound) {
+          window.__wdHeaderSearchDocBound = true;
+          document.addEventListener("keydown", function(e) {
+            if (e.key !== "Escape") return;
+            const activePopover = document.getElementById("header-search-popover");
+            const activeToggle = document.getElementById("header-search-toggle");
+            if (activePopover && !activePopover.hidden) {
+              activePopover.hidden = true;
+              activeToggle?.setAttribute("aria-expanded", "false");
+              activeToggle?.focus();
+            }
+          });
+
+          document.addEventListener("click", function(e) {
+            const activePopover = document.getElementById("header-search-popover");
+            const activeToggle = document.getElementById("header-search-toggle");
+            if (!activePopover || activePopover.hidden) return;
+            const target = e.target;
+            if (
+              target instanceof Node &&
+              !activePopover.contains(target) &&
+              !(activeToggle && activeToggle.contains(target))
+            ) {
+              activePopover.hidden = true;
+              activeToggle?.setAttribute("aria-expanded", "false");
+            }
+          });
+        }
+      }
     }
 
     setupMobileMenu();

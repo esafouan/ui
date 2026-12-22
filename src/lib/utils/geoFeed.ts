@@ -39,7 +39,7 @@ export async function getGeoPrintables(locale: Locale = "en"): Promise<Printable
   );
 
   return sorted.map((entry) => {
-    const { title, description, slug, category, ageRange, ageGroup, publishedAt } = entry.data;
+    const { title, description, slug, category, ageRange, publishedAt } = entry.data;
     const catPath = getCategoryUrl(category);
     const articlePath = localizePath(`${catPath}${slug}/`, locale);
     const localizedCatPath = localizePath(catPath, locale);
@@ -47,7 +47,7 @@ export async function getGeoPrintables(locale: Locale = "en"): Promise<Printable
     const ageRangeText =
       Array.isArray(ageRange) && ageRange.length > 0
         ? ageRange.join(", ")
-        : ageGroup || ui.common.defaultAge;
+        : ui.common.defaultAge;
 
     return {
       entry,
